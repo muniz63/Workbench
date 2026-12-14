@@ -190,7 +190,7 @@ app.post('/api/auth/register', (req, res) => {
   }
 
   const presetNum = Math.floor(Math.random() * 8) + 1;
-  const defaultAvatar = `/uploads/avatars/presets/avatar-${presetNum}.svg`;
+  const defaultAvatar = `/avatars/presets/avatar-${presetNum}.svg`;
 
   const result = userRepo.createUser(trimmed, password, defaultAvatar);
   if (!result.success) {

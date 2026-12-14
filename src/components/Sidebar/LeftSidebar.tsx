@@ -12,8 +12,7 @@ import {
   Lock,
   ChevronDown,
   LogOut,
-  Download,
-  Crosshair
+  Download
 } from 'lucide-react';
 import { useTimer } from '../../contexts/TimerContext';
 import { usePWAInstall } from '../../hooks/usePWAInstall';
@@ -45,6 +44,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
 }) => {
   const { remainingSeconds, isRunning } = useTimer();
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const [avatarBroken, setAvatarBroken] = useState(false);
   const { isInstallable, isStandalone, isIOS, showGuideModal, setShowGuideModal, installApp } = usePWAInstall();
 
   useEffect(() => {
@@ -98,9 +98,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
     <aside className="w-[204px] h-screen bg-[#10201F] text-[#DCE8E6] flex flex-col flex-shrink-0 select-none px-3 py-5 z-20">
       {/* Brand */}
       <div className="flex items-center gap-2.5 px-2 mb-6">
-        <div className="w-[30px] h-[30px] rounded-[9px] bg-[#176C6B] flex items-center justify-center text-white flex-shrink-0">
-          <Crosshair size={16} strokeWidth={1.9} />
-        </div>
+        <img src="/logo.svg" alt="个人工作台" className="w-[34px] h-[34px] rounded-[8px] flex-shrink-0" />
         <div className="min-w-0">
           <div className="text-[15px] font-semibold tracking-tight text-white truncate leading-tight">个人工作台</div>
         </div>
@@ -189,9 +187,14 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
             className="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer select-none"
             title="个人选项"
           >
-            <div className="w-7 h-7 rounded-full bg-[#2A423F] text-[#BFE0DB] flex items-center justify-center text-[12.5px] font-semibold overflow-hidden flex-shrink-0">
-              {currentUser?.avatar_url ? (
-                <img src={currentUser.avatar_url} alt={currentUser.username} className="w-full h-full object-cover" />
+            <div className="w-8 h-8 rounded-full bg-[#176C6B] text-white flex items-center justify-center text-[13px] font-semibold overflow-hidden flex-shrink-0 ring-1 ring-white/20">
+              {currentUser?.avatar_url && !avatarBroken ? (
+                <img
+                  src={currentUser.avatar_url.replace('/uploads/avatars/presets/', '/avatars/presets/')}
+                  alt={currentUser.username}
+                  className="w-full h-full object-cover"
+                  onError={() => setAvatarBroken(true)}
+                />
               ) : (
                 <span>{currentUser?.username ? currentUser.username.slice(0, 1) : '用'}</span>
               )}

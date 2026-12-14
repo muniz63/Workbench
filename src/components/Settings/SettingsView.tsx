@@ -36,14 +36,14 @@ interface SettingsViewProps {
 type SettingSection = 'profile' | 'security' | 'ai' | 'about';
 
 const PRESET_AVATARS = [
-  { id: 1, title: '灵动小猫', url: '/uploads/avatars/presets/avatar-1.svg' },
-  { id: 2, title: '暖心柴犬', url: '/uploads/avatars/presets/avatar-2.svg' },
-  { id: 3, title: '憨态熊猫', url: '/uploads/avatars/presets/avatar-3.svg' },
-  { id: 4, title: '聪慧小狐', url: '/uploads/avatars/presets/avatar-4.svg' },
-  { id: 5, title: '乖巧白兔', url: '/uploads/avatars/presets/avatar-5.svg' },
-  { id: 6, title: '悠闲考拉', url: '/uploads/avatars/presets/avatar-6.svg' },
-  { id: 7, title: '活力小狮', url: '/uploads/avatars/presets/avatar-7.svg' },
-  { id: 8, title: '暖心小熊', url: '/uploads/avatars/presets/avatar-8.svg' },
+  { id: 1, title: '灵动小猫', url: '/avatars/presets/avatar-1.svg' },
+  { id: 2, title: '暖心柴犬', url: '/avatars/presets/avatar-2.svg' },
+  { id: 3, title: '憨态熊猫', url: '/avatars/presets/avatar-3.svg' },
+  { id: 4, title: '聪慧小狐', url: '/avatars/presets/avatar-4.svg' },
+  { id: 5, title: '乖巧白兔', url: '/avatars/presets/avatar-5.svg' },
+  { id: 6, title: '悠闲考拉', url: '/avatars/presets/avatar-6.svg' },
+  { id: 7, title: '活力小狮', url: '/avatars/presets/avatar-7.svg' },
+  { id: 8, title: '暖心小熊', url: '/avatars/presets/avatar-8.svg' },
 ];
 
 const AI_PRESETS = [
@@ -308,7 +308,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 } flex items-center justify-center flex-shrink-0`}>
                   {currentUser?.avatar_url ? (
                     <img
-                      src={currentUser.avatar_url}
+                      src={currentUser.avatar_url.replace('/uploads/avatars/presets/', '/avatars/presets/')}
                       alt={currentUser.username}
                       className="w-full h-full object-cover"
                     />

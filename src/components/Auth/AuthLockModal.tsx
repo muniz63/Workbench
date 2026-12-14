@@ -182,7 +182,7 @@ export const AuthLockModal: React.FC<AuthLockModalProps> = ({
                 <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-lg border-2 border-white bg-slate-100 flex items-center justify-center">
                   {currentUser.avatar_url ? (
                     <img
-                      src={currentUser.avatar_url}
+                      src={currentUser.avatar_url.replace('/uploads/avatars/presets/', '/avatars/presets/')}
                       alt={currentUser.username}
                       className="w-full h-full object-cover"
                     />
