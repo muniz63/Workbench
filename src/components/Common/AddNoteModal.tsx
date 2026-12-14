@@ -54,7 +54,7 @@ const TYPE_CONFIGS: Record<NoteType, { label: string; icon: any; color: string; 
   idea: {
     label: '灵感',
     icon: Sparkles,
-    color: 'text-[#3A4B4A]',
+    color: 'text-[#43474F]',
     bg: 'bg-slate-100',
     activeColor: 'bg-slate-600 text-white shadow-slate-1000/25',
   },
@@ -179,7 +179,7 @@ export const AddNoteModal: React.FC<AddNoteModalProps> = ({
         time,
         tags: [selectedTag],
         isPinned,
-        bg: type === 'daily_report' ? 'bg-emerald-50/60 border-emerald-100' : 'bg-[#FDFEFE]',
+        bg: type === 'daily_report' ? 'bg-emerald-50/60 border-emerald-100' : 'bg-[#FFFFFF]',
         dailyReportData: type === 'daily_report' ? {
           deliverables: deliverables || finalContent,
           blockers: blockers || '无',
@@ -201,20 +201,20 @@ export const AddNoteModal: React.FC<AddNoteModalProps> = ({
       className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/40 animate-fadeIn select-none"
     >
       <div 
-        className="w-full max-w-2xl bg-[#FDFEFE] rounded-2xl shadow-2xl border border-[rgba(16,38,38,0.08)] p-6 flex flex-col gap-4 relative animate-scaleUp text-left max-h-[90vh] overflow-y-auto custom-scrollbar"
+        className="w-full max-w-2xl bg-[#FFFFFF] rounded-2xl shadow-2xl border border-[rgba(28,29,33,0.08)] p-6 flex flex-col gap-4 relative animate-scaleUp text-left max-h-[90vh] overflow-y-auto custom-scrollbar"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[rgba(16,38,38,0.08)]">
+        <div className="flex items-center justify-between pb-3 border-b border-[rgba(28,29,33,0.08)]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-teal-50 text-[#176C6B] flex items-center justify-center shadow-xs">
+            <div className="w-10 h-10 rounded-2xl bg-teal-50 text-[#5E6AD2] flex items-center justify-center shadow-xs">
               <Feather size={20} />
             </div>
             <div>
-              <h3 className="text-[18px] font-semibold text-[#0F2322]">
+              <h3 className="text-[18px] font-semibold text-[#1C1D21]">
                 {noteToEdit ? '查看与修改记录' : '添加记录'}
               </h3>
-              <p className="text-[13px] text-[#3A4B4A] mt-0.5">
+              <p className="text-[13px] text-[#43474F] mt-0.5">
                 {noteToEdit ? '放大查看完整记录，支持直接编辑修改并保存' : '记录随手想法、会议或工作总结'}
               </p>
             </div>
@@ -222,7 +222,7 @@ export const AddNoteModal: React.FC<AddNoteModalProps> = ({
           <button 
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-[#3A4B4A] hover:text-[#0F2322] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-[#43474F] hover:text-[#1C1D21] flex items-center justify-center transition-colors cursor-pointer"
           >
             <X size={16} />
           </button>
@@ -231,7 +231,7 @@ export const AddNoteModal: React.FC<AddNoteModalProps> = ({
         {/* Type Selection Tabs */}
         {typeKeys.length > 1 && (
           <div>
-            <label className="block text-[14px] font-medium text-[#0F2322] mb-1.5">类型</label>
+            <label className="block text-[14px] font-medium text-[#1C1D21] mb-1.5">类型</label>
             <div className={`grid gap-2 ${typeKeys.length === 4 ? 'grid-cols-4' : 'grid-cols-5'}`}>
               {typeKeys.map((tKey) => {
                 const cfg = TYPE_CONFIGS[tKey];
@@ -254,7 +254,7 @@ export const AddNoteModal: React.FC<AddNoteModalProps> = ({
                     className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-[13px] font-medium transition-all cursor-pointer ${
                       isSelected
                         ? `${cfg.activeColor} shadow-sm`
-                        : `bg-transparent text-[#3A4B4A] hover:bg-slate-100 border border-[rgba(16,38,38,0.08)]`
+                        : `bg-transparent text-[#43474F] hover:bg-slate-100 border border-[rgba(28,29,33,0.08)]`
                     }`}
                   >
                     <IconComponent size={14} />
@@ -269,8 +269,8 @@ export const AddNoteModal: React.FC<AddNoteModalProps> = ({
         {/* Date & Time Row */}
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label className="text-[14px] font-medium text-[#0F2322] flex items-center gap-1.5">
-              <CalendarIcon size={14} className="text-[#176C6B]" />
+            <label className="text-[14px] font-medium text-[#1C1D21] flex items-center gap-1.5">
+              <CalendarIcon size={14} className="text-[#5E6AD2]" />
               <span>日期与时间</span>
             </label>
             <div className="flex items-center gap-1">
@@ -278,7 +278,7 @@ export const AddNoteModal: React.FC<AddNoteModalProps> = ({
                 type="button"
                 onClick={() => setDate(todayStr)}
                 className={`px-2 py-0.5 text-[11px] rounded-md transition-colors cursor-pointer ${
-                  date === todayStr ? 'bg-[#176C6B] text-white font-medium' : 'bg-slate-100 text-[#3A4B4A] hover:bg-slate-200'
+                  date === todayStr ? 'bg-[#5E6AD2] text-white font-medium' : 'bg-slate-100 text-[#43474F] hover:bg-slate-200'
                 }`}
               >
                 今天
@@ -287,7 +287,7 @@ export const AddNoteModal: React.FC<AddNoteModalProps> = ({
                 type="button"
                 onClick={() => setDate(yesterdayStr)}
                 className={`px-2 py-0.5 text-[11px] rounded-md transition-colors cursor-pointer ${
-                  date === yesterdayStr ? 'bg-[#176C6B] text-white font-medium' : 'bg-slate-100 text-[#3A4B4A] hover:bg-slate-200'
+                  date === yesterdayStr ? 'bg-[#5E6AD2] text-white font-medium' : 'bg-slate-100 text-[#43474F] hover:bg-slate-200'
                 }`}
               >
                 昨天
@@ -300,28 +300,28 @@ export const AddNoteModal: React.FC<AddNoteModalProps> = ({
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full px-3 py-2 text-[14px] font-mono tabular-nums bg-transparent border border-[rgba(16,38,38,0.08)] rounded-xl text-[#0F2322] focus:outline-none focus:border-[#176C6B] cursor-pointer shadow-2xs"
+              className="w-full px-3 py-2 text-[14px] font-mono tabular-nums bg-transparent border border-[rgba(28,29,33,0.08)] rounded-xl text-[#1C1D21] focus:outline-none focus:border-[#5E6AD2] cursor-pointer shadow-2xs"
             />
             <input
               type="time"
               value={time}
               onChange={(e) => setTime(e.target.value)}
-              className="w-full px-3 py-2 text-[14px] font-mono tabular-nums bg-transparent border border-[rgba(16,38,38,0.08)] rounded-xl text-[#0F2322] focus:outline-none focus:border-[#176C6B] cursor-pointer shadow-2xs"
+              className="w-full px-3 py-2 text-[14px] font-mono tabular-nums bg-transparent border border-[rgba(28,29,33,0.08)] rounded-xl text-[#1C1D21] focus:outline-none focus:border-[#5E6AD2] cursor-pointer shadow-2xs"
             />
           </div>
         </div>
 
         {/* Title Input */}
         <div>
-          <label className="block text-[14px] font-medium text-[#0F2322] mb-1.5">
-            标题 <span className="text-[#647674] font-normal">(可选)</span>
+          <label className="block text-[14px] font-medium text-[#1C1D21] mb-1.5">
+            标题 <span className="text-[#6B7280] font-normal">(可选)</span>
           </label>
           <input
             type="text"
             placeholder={type === 'daily_report' ? `${date} 工作日报` : '例如: 讨论要点...'}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full px-3.5 py-2 text-[14px] bg-transparent border border-[rgba(16,38,38,0.08)] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#176C6B]/20 focus:border-[#176C6B] text-[#0F2322] placeholder-[#647674] shadow-2xs"
+            className="w-full px-3.5 py-2 text-[14px] bg-transparent border border-[rgba(28,29,33,0.08)] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5E6AD2]/20 focus:border-[#5E6AD2] text-[#1C1D21] placeholder-[#6B7280] shadow-2xs"
           />
         </div>
 
@@ -338,7 +338,7 @@ export const AddNoteModal: React.FC<AddNoteModalProps> = ({
                 type="button"
                 onClick={handleAutoImportDaily}
                 disabled={isLoadingAuto}
-                className="flex items-center gap-1 px-2.5 py-1 text-[12px] font-medium text-emerald-700 hover:text-emerald-800 bg-[#FDFEFE] border border-emerald-200 hover:border-emerald-300 rounded-lg shadow-2xs transition-all cursor-pointer"
+                className="flex items-center gap-1 px-2.5 py-1 text-[12px] font-medium text-emerald-700 hover:text-emerald-800 bg-[#FFFFFF] border border-emerald-200 hover:border-emerald-300 rounded-lg shadow-2xs transition-all cursor-pointer"
               >
                 <Zap size={12} className="text-amber-500" />
                 <span>{isLoadingAuto ? '汇总中...' : '同步今天待办'}</span>
@@ -348,17 +348,17 @@ export const AddNoteModal: React.FC<AddNoteModalProps> = ({
             {/* Deliverables */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-[14px] font-medium text-[#3A4B4A]">
+                <label className="block text-[14px] font-medium text-[#43474F]">
                   今日工作
                 </label>
-                <span className="text-[12px] text-[#647674]">分行记录</span>
+                <span className="text-[12px] text-[#6B7280]">分行记录</span>
               </div>
               <textarea
                 rows={8}
                 placeholder="1. XXXXX&#10;2. XXXXX"
                 value={deliverables}
                 onChange={(e) => setDeliverables(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-[15px] leading-[24px] bg-[#FDFEFE] border border-emerald-200/80 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 text-[#0F2322] placeholder-[#647674] min-h-[180px] resize-y shadow-2xs"
+                className="w-full px-3.5 py-2.5 text-[15px] leading-[24px] bg-[#FFFFFF] border border-emerald-200/80 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 text-[#1C1D21] placeholder-[#6B7280] min-h-[180px] resize-y shadow-2xs"
               />
             </div>
 
@@ -366,7 +366,7 @@ export const AddNoteModal: React.FC<AddNoteModalProps> = ({
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-[14px] font-medium text-[#3A4B4A]">
+                  <label className="block text-[14px] font-medium text-[#43474F]">
                     明日计划:
                   </label>
                   <button
@@ -393,11 +393,11 @@ export const AddNoteModal: React.FC<AddNoteModalProps> = ({
                   placeholder="1. xxx&#10;2. xxx"
                   value={tomorrowPlan}
                   onChange={(e) => setTomorrowPlan(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-[15px] leading-[24px] bg-[#FDFEFE] border border-emerald-200/80 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 text-[#0F2322] placeholder-[#647674] min-h-[100px] resize-y shadow-2xs"
+                  className="w-full px-3.5 py-2.5 text-[15px] leading-[24px] bg-[#FFFFFF] border border-emerald-200/80 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 text-[#1C1D21] placeholder-[#6B7280] min-h-[100px] resize-y shadow-2xs"
                 />
               </div>
               <div>
-                <label className="block text-[14px] font-medium text-[#3A4B4A] mb-1.5">
+                <label className="block text-[14px] font-medium text-[#43474F] mb-1.5">
                   遇到问题 (可选)
                 </label>
                 <textarea
@@ -405,7 +405,7 @@ export const AddNoteModal: React.FC<AddNoteModalProps> = ({
                   placeholder="无..."
                   value={blockers}
                   onChange={(e) => setBlockers(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-[15px] leading-[24px] bg-[#FDFEFE] border border-emerald-200/80 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 text-[#0F2322] placeholder-[#647674] min-h-[100px] resize-y shadow-2xs"
+                  className="w-full px-3.5 py-2.5 text-[15px] leading-[24px] bg-[#FFFFFF] border border-emerald-200/80 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 text-[#1C1D21] placeholder-[#6B7280] min-h-[100px] resize-y shadow-2xs"
                 />
               </div>
             </div>
@@ -413,11 +413,11 @@ export const AddNoteModal: React.FC<AddNoteModalProps> = ({
         ) : (
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-[14px] font-medium text-[#0F2322]">
+              <label className="block text-[14px] font-medium text-[#1C1D21]">
                 内容 <span className="text-rose-500">*</span>
               </label>
               {content.length > 0 && (
-                <span className="text-[12px] text-[#647674] font-mono tabular-nums">
+                <span className="text-[12px] text-[#6B7280] font-mono tabular-nums">
                   {content.length} 字
                 </span>
               )}
@@ -433,7 +433,7 @@ export const AddNoteModal: React.FC<AddNoteModalProps> = ({
               }
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-[15px] leading-[24px] bg-transparent border border-[rgba(16,38,38,0.08)] rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#176C6B]/20 focus:border-[#176C6B] text-[#0F2322] placeholder-[#647674] shadow-2xs min-h-[200px] resize-y"
+              className="w-full px-3.5 py-2.5 text-[15px] leading-[24px] bg-transparent border border-[rgba(28,29,33,0.08)] rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#5E6AD2]/20 focus:border-[#5E6AD2] text-[#1C1D21] placeholder-[#6B7280] shadow-2xs min-h-[200px] resize-y"
             />
           </div>
         )}
@@ -442,14 +442,14 @@ export const AddNoteModal: React.FC<AddNoteModalProps> = ({
         <div className="flex items-center justify-between gap-3 pt-1">
           {/* Tags */}
           <div className="flex items-center gap-1.5 flex-wrap">
-            <Tag size={14} className="text-[#647674]" />
+            <Tag size={14} className="text-[#6B7280]" />
             {['工作', '日常', '会议', '灵感', '复盘', '学习'].map((tg) => (
               <button
                 key={tg}
                 type="button"
                 onClick={() => setSelectedTag(tg)}
                 className={`px-2.5 py-1 text-[12px] rounded-lg transition-colors cursor-pointer ${
-                  selectedTag === tg ? 'bg-[#176C6B] text-white font-medium' : 'bg-slate-100 text-[#3A4B4A] hover:bg-slate-200'
+                  selectedTag === tg ? 'bg-[#5E6AD2] text-white font-medium' : 'bg-slate-100 text-[#43474F] hover:bg-slate-200'
                 }`}
               >
                 {tg}
@@ -464,7 +464,7 @@ export const AddNoteModal: React.FC<AddNoteModalProps> = ({
             className={`flex items-center gap-1 px-2.5 py-1 text-[13px] rounded-xl border transition-all cursor-pointer ${
               isPinned
                 ? 'bg-amber-50 text-amber-700 border-amber-300 font-semibold'
-                : 'bg-[#FDFEFE] text-[#3A4B4A] border-[rgba(16,38,38,0.08)] hover:bg-slate-50'
+                : 'bg-[#FFFFFF] text-[#43474F] border-[rgba(28,29,33,0.08)] hover:bg-slate-50'
             }`}
           >
             <Bookmark size={13} className={isPinned ? 'fill-amber-600' : ''} />
@@ -473,11 +473,11 @@ export const AddNoteModal: React.FC<AddNoteModalProps> = ({
         </div>
 
         {/* Footer Buttons */}
-        <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[rgba(16,38,38,0.08)]">
+        <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[rgba(28,29,33,0.08)]">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-[14px] font-medium text-[#3A4B4A] hover:text-[#0F2322] hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+            className="px-4 py-2 text-[14px] font-medium text-[#43474F] hover:text-[#1C1D21] hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
           >
             取消
           </button>
@@ -485,7 +485,7 @@ export const AddNoteModal: React.FC<AddNoteModalProps> = ({
             type="button"
             onClick={handleConfirm}
             disabled={(!content.trim() && !deliverables.trim()) || isSubmitting}
-            className="flex items-center gap-1.5 px-5 py-2 text-[14px] font-medium text-white bg-[#176C6B] hover:bg-teal-700 disabled:opacity-50 rounded-xl shadow-md shadow-sm transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-5 py-2 text-[14px] font-medium text-white bg-[#5E6AD2] hover:bg-teal-700 disabled:opacity-50 rounded-xl shadow-md shadow-sm transition-all cursor-pointer"
           >
             {noteToEdit ? (
               <CheckCircle2 size={15} strokeWidth={2} />

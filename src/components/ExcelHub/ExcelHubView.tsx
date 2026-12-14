@@ -173,11 +173,11 @@ export const ExcelHubView: React.FC<ExcelHubViewProps> = ({
   return (
     <div className="flex-1 p-6 overflow-y-auto bg-transparent flex flex-col gap-5">
       {/* 1. Header */}
-      <div className="p-5 rounded-2xl bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-xs flex items-center justify-between flex-wrap gap-4">
+      <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] shadow-xs flex items-center justify-between flex-wrap gap-4">
         <div>
           <div className="flex items-center gap-2">
             <Sheet className="w-5 h-5 text-emerald-600" />
-            <h1 className="text-xl font-black text-[#0F2322] tracking-tight">
+            <h1 className="text-xl font-black text-[#1C1D21] tracking-tight">
               Excel 表格
             </h1>
             <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs border border-emerald-200 flex items-center gap-1">
@@ -185,7 +185,7 @@ export const ExcelHubView: React.FC<ExcelHubViewProps> = ({
               <span>表格工具</span>
             </span>
           </div>
-          <p className="text-xs text-[#647674] mt-1">
+          <p className="text-xs text-[#6B7280] mt-1">
             管理常用表格，可查看单元格数值或追加日报。
           </p>
         </div>
@@ -203,17 +203,17 @@ export const ExcelHubView: React.FC<ExcelHubViewProps> = ({
       {isEditing && (
         <form
           onSubmit={handleSaveConfig}
-          className="p-5 rounded-2xl bg-[#FDFEFE] border-2 border-emerald-500/50 shadow-md flex flex-col gap-4 animate-in fade-in"
+          className="p-5 rounded-2xl bg-[#FFFFFF] border-2 border-emerald-500/50 shadow-md flex flex-col gap-4 animate-in fade-in"
         >
-          <div className="flex items-center justify-between pb-3 border-b border-[rgba(16,38,38,0.08)]">
-            <span className="font-extrabold text-sm text-[#0F2322] flex items-center gap-2">
+          <div className="flex items-center justify-between pb-3 border-b border-[rgba(28,29,33,0.08)]">
+            <span className="font-extrabold text-sm text-[#1C1D21] flex items-center gap-2">
               <Sliders className="w-4 h-4 text-emerald-600" />
               <span>{editingId ? '编辑表格' : '添加表格'}</span>
             </span>
             <button
               type="button"
               onClick={() => setIsEditing(false)}
-              className="text-xs text-[#647674] hover:text-[#3A4B4A] cursor-pointer"
+              className="text-xs text-[#6B7280] hover:text-[#43474F] cursor-pointer"
             >
               关闭
             </button>
@@ -221,51 +221,51 @@ export const ExcelHubView: React.FC<ExcelHubViewProps> = ({
 
           <div className="grid grid-cols-2 gap-4 text-xs">
             <div>
-              <label className="font-bold text-[#3A4B4A] block mb-1">名称：</label>
+              <label className="font-bold text-[#43474F] block mb-1">名称：</label>
               <input
                 type="text"
                 required
                 placeholder="例如：销售统计表"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-3 py-2 bg-transparent border border-[rgba(16,38,38,0.08)] rounded-lg text-[#0F2322]"
+                className="w-full px-3 py-2 bg-transparent border border-[rgba(28,29,33,0.08)] rounded-lg text-[#1C1D21]"
               />
             </div>
 
             <div>
-              <label className="font-bold text-[#3A4B4A] block mb-1">分类：</label>
+              <label className="font-bold text-[#43474F] block mb-1">分类：</label>
               <input
                 type="text"
                 placeholder="日常办公 / 业务报表"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-3 py-2 bg-transparent border border-[rgba(16,38,38,0.08)] rounded-lg text-[#0F2322]"
+                className="w-full px-3 py-2 bg-transparent border border-[rgba(28,29,33,0.08)] rounded-lg text-[#1C1D21]"
               />
             </div>
 
             <div className="col-span-2">
-              <label className="font-bold text-[#3A4B4A] block mb-1">文件路径：</label>
+              <label className="font-bold text-[#43474F] block mb-1">文件路径：</label>
               <input
                 type="text"
                 required
                 placeholder="例如：D:\文档\销售表.xlsx"
                 value={filePath}
                 onChange={(e) => setFilePath(e.target.value)}
-                className="w-full px-3 py-2 bg-transparent border border-[rgba(16,38,38,0.08)] rounded-lg font-mono text-[#0F2322]"
+                className="w-full px-3 py-2 bg-transparent border border-[rgba(28,29,33,0.08)] rounded-lg font-mono text-[#1C1D21]"
               />
-              <span className="text-[11px] text-[#647674] mt-1 block">
+              <span className="text-[11px] text-[#6B7280] mt-1 block">
                 支持 .xlsx 与 .xlsm 格式
               </span>
             </div>
 
             <div>
-              <label className="font-bold text-[#3A4B4A] block mb-1">目标工作表 (Sheet)：</label>
+              <label className="font-bold text-[#43474F] block mb-1">目标工作表 (Sheet)：</label>
               <input
                 type="text"
                 value={targetSheet}
                 onChange={(e) => setTargetSheet(e.target.value)}
                 placeholder="例如：Sheet1"
-                className="w-full px-3 py-2 bg-transparent border border-[rgba(16,38,38,0.08)] rounded-lg text-[#0F2322]"
+                className="w-full px-3 py-2 bg-transparent border border-[rgba(28,29,33,0.08)] rounded-lg text-[#1C1D21]"
               />
             </div>
 
@@ -277,15 +277,15 @@ export const ExcelHubView: React.FC<ExcelHubViewProps> = ({
                 onChange={(e) => setIsAnnualLedger(e.target.checked)}
                 className="w-4 h-4 text-emerald-600 rounded"
               />
-              <label htmlFor="annual_ledger_cb" className="font-bold text-[#3A4B4A] select-none cursor-pointer">
+              <label htmlFor="annual_ledger_cb" className="font-bold text-[#43474F] select-none cursor-pointer">
                 设为常用日报表格
               </label>
             </div>
           </div>
 
           {/* Monitored Cells Section */}
-          <div className="p-4 bg-transparent rounded-xl border border-[rgba(16,38,38,0.08)] flex flex-col gap-3">
-            <span className="font-bold text-xs text-[#3A4B4A]">
+          <div className="p-4 bg-transparent rounded-xl border border-[rgba(28,29,33,0.08)] flex flex-col gap-3">
+            <span className="font-bold text-xs text-[#43474F]">
               添加要查看的单元格 (直接在页面显示数值)
             </span>
 
@@ -295,21 +295,21 @@ export const ExcelHubView: React.FC<ExcelHubViewProps> = ({
                 placeholder="名称 (如: 销售额)"
                 value={cellLabel}
                 onChange={(e) => setCellLabel(e.target.value)}
-                className="flex-1 px-2.5 py-1.5 bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] rounded-lg"
+                className="flex-1 px-2.5 py-1.5 bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] rounded-lg"
               />
               <input
                 type="text"
                 placeholder="工作表 (默认 Sheet1)"
                 value={cellSheet}
                 onChange={(e) => setCellSheet(e.target.value)}
-                className="w-36 px-2.5 py-1.5 bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] rounded-lg"
+                className="w-36 px-2.5 py-1.5 bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] rounded-lg"
               />
               <input
                 type="text"
                 placeholder="单元格 (如 B2)"
                 value={cellRef}
                 onChange={(e) => setCellRef(e.target.value)}
-                className="w-24 px-2.5 py-1.5 bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] rounded-lg uppercase font-mono"
+                className="w-24 px-2.5 py-1.5 bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] rounded-lg uppercase font-mono"
               />
               <button
                 type="button"
@@ -325,32 +325,32 @@ export const ExcelHubView: React.FC<ExcelHubViewProps> = ({
               {monitoredCells.map((c, i) => (
                 <div
                   key={i}
-                  className="flex items-center gap-2 px-2.5 py-1 bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] rounded-lg text-xs"
+                  className="flex items-center gap-2 px-2.5 py-1 bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] rounded-lg text-xs"
                 >
-                  <span className="font-semibold text-[#3A4B4A]">{c.label}:</span>
+                  <span className="font-semibold text-[#43474F]">{c.label}:</span>
                   <span className="font-mono text-emerald-700">
                     [{c.sheet}!{c.cell}]
                   </span>
                   <button
                     type="button"
                     onClick={() => handleRemoveMonitoredCell(i)}
-                    className="text-[#647674] hover:text-rose-600"
+                    className="text-[#6B7280] hover:text-rose-600"
                   >
                     ×
                   </button>
                 </div>
               ))}
               {monitoredCells.length === 0 && (
-                <span className="text-[11px] text-[#647674]">暂未配置监控单元格</span>
+                <span className="text-[11px] text-[#6B7280]">暂未配置监控单元格</span>
               )}
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2 pt-2 border-t border-[rgba(16,38,38,0.08)]">
+          <div className="flex items-center justify-end gap-2 pt-2 border-t border-[rgba(28,29,33,0.08)]">
             <button
               type="button"
               onClick={() => setIsEditing(false)}
-              className="px-4 py-2 text-xs text-[#3A4B4A] hover:text-[#0F2322] font-medium cursor-pointer"
+              className="px-4 py-2 text-xs text-[#43474F] hover:text-[#1C1D21] font-medium cursor-pointer"
             >
               取消
             </button>
@@ -369,7 +369,7 @@ export const ExcelHubView: React.FC<ExcelHubViewProps> = ({
         {excelConfigs.map((config) => (
           <div
             key={config.id}
-            className="p-5 rounded-2xl bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-xs flex flex-col gap-3.5 hover:border-emerald-300 transition-all"
+            className="p-5 rounded-2xl bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] shadow-xs flex flex-col gap-3.5 hover:border-emerald-300 transition-all"
           >
             <div className="flex items-start justify-between flex-wrap gap-2">
               <div className="flex items-start gap-3">
@@ -378,8 +378,8 @@ export const ExcelHubView: React.FC<ExcelHubViewProps> = ({
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-base font-extrabold text-[#0F2322]">{config.name}</h3>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-[#3A4B4A]">
+                    <h3 className="text-base font-extrabold text-[#1C1D21]">{config.name}</h3>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-[#43474F]">
                       {config.category}
                     </span>
                     {config.isAnnualLedger && (
@@ -389,8 +389,8 @@ export const ExcelHubView: React.FC<ExcelHubViewProps> = ({
                     )}
                   </div>
 
-                  <div className="text-xs text-[#647674] font-mono mt-1 break-all flex items-center gap-1">
-                    <FolderOpen className="w-3.5 h-3.5 text-[#647674] shrink-0" />
+                  <div className="text-xs text-[#6B7280] font-mono mt-1 break-all flex items-center gap-1">
+                    <FolderOpen className="w-3.5 h-3.5 text-[#6B7280] shrink-0" />
                     <span>{config.filePath}</span>
                   </div>
                 </div>
@@ -400,7 +400,7 @@ export const ExcelHubView: React.FC<ExcelHubViewProps> = ({
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => handleOpenFile(config.filePath)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[rgba(16,38,38,0.08)] hover:bg-slate-50 text-[#3A4B4A] font-bold text-xs shadow-2xs transition-all active:scale-95 cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[rgba(28,29,33,0.08)] hover:bg-slate-50 text-[#43474F] font-bold text-xs shadow-2xs transition-all active:scale-95 cursor-pointer"
                   title="打开"
                 >
                   <ExternalLink className="w-3.5 h-3.5 text-teal-700" />
@@ -418,7 +418,7 @@ export const ExcelHubView: React.FC<ExcelHubViewProps> = ({
 
                 <button
                   onClick={() => handleOpenEdit(config)}
-                  className="p-1.5 rounded-lg hover:bg-slate-100 text-[#647674] cursor-pointer"
+                  className="p-1.5 rounded-lg hover:bg-slate-100 text-[#6B7280] cursor-pointer"
                   title="编辑"
                 >
                   <Edit2 className="w-4 h-4" />
@@ -426,7 +426,7 @@ export const ExcelHubView: React.FC<ExcelHubViewProps> = ({
 
                 <button
                   onClick={() => handleDeleteConfig(config.id)}
-                  className="p-1.5 rounded-lg hover:bg-rose-50 text-[#647674] hover:text-rose-600 cursor-pointer"
+                  className="p-1.5 rounded-lg hover:bg-rose-50 text-[#6B7280] hover:text-rose-600 cursor-pointer"
                   title="删除"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -435,9 +435,9 @@ export const ExcelHubView: React.FC<ExcelHubViewProps> = ({
             </div>
 
             {/* Monitored Cells & Live Values */}
-            <div className="p-3.5 bg-transparent rounded-xl border border-[rgba(16,38,38,0.08)] text-xs flex flex-col gap-2">
-              <span className="font-bold text-[#3A4B4A] text-[11px] flex items-center gap-1">
-                <Eye className="w-3.5 h-3.5 text-[#647674]" />
+            <div className="p-3.5 bg-transparent rounded-xl border border-[rgba(28,29,33,0.08)] text-xs flex flex-col gap-2">
+              <span className="font-bold text-[#43474F] text-[11px] flex items-center gap-1">
+                <Eye className="w-3.5 h-3.5 text-[#6B7280]" />
                 <span>监控单元格 ({config.monitoredCells?.length || 0})</span>
               </span>
 
@@ -449,23 +449,23 @@ export const ExcelHubView: React.FC<ExcelHubViewProps> = ({
                     return (
                       <div
                         key={i}
-                        className="p-2 bg-[#FDFEFE] rounded-lg border border-[rgba(16,38,38,0.08)] flex items-center justify-between"
+                        className="p-2 bg-[#FFFFFF] rounded-lg border border-[rgba(28,29,33,0.08)] flex items-center justify-between"
                       >
                         <div>
-                          <div className="font-medium text-[#3A4B4A]">{c.label}</div>
-                          <div className="text-[10px] text-[#647674] font-mono">
+                          <div className="font-medium text-[#43474F]">{c.label}</div>
+                          <div className="text-[10px] text-[#6B7280] font-mono">
                             {c.sheet}!{c.cell}
                           </div>
                         </div>
 
-                        <div className="font-mono font-extrabold text-[#0F2322] text-xs bg-slate-100 px-2 py-0.5 rounded">
+                        <div className="font-mono font-extrabold text-[#1C1D21] text-xs bg-slate-100 px-2 py-0.5 rounded">
                           {testVal !== undefined ? testVal : '点击读取'}
                         </div>
                       </div>
                     );
                   })
                 ) : (
-                  <div className="col-span-3 text-[#647674] text-[11px] py-1">
+                  <div className="col-span-3 text-[#6B7280] text-[11px] py-1">
                     暂无监控单元格
                   </div>
                 )}
@@ -475,9 +475,9 @@ export const ExcelHubView: React.FC<ExcelHubViewProps> = ({
         ))}
 
         {excelConfigs.length === 0 && (
-          <div className="p-12 text-center bg-[#FDFEFE] rounded-2xl border border-dashed border-[rgba(16,38,38,0.14)] text-[#647674] text-xs flex flex-col items-center justify-center">
-            <FileSpreadsheet className="w-8 h-8 text-[#8FA8A4] mb-2" />
-            <p className="font-bold text-[#3A4B4A]">暂无表格</p>
+          <div className="p-12 text-center bg-[#FFFFFF] rounded-2xl border border-dashed border-[rgba(28,29,33,0.14)] text-[#6B7280] text-xs flex flex-col items-center justify-center">
+            <FileSpreadsheet className="w-8 h-8 text-[#6B7280] mb-2" />
+            <p className="font-bold text-[#43474F]">暂无表格</p>
             <p className="mt-1">点击右上角“添加表格”，添加常用表格文件。</p>
           </div>
         )}

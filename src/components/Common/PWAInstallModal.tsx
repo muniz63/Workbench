@@ -20,82 +20,82 @@ export const PWAInstallModal: React.FC<PWAInstallModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 animate-fade-in">
-      <div className="relative w-full max-w-md bg-[#FDFEFE] rounded-2xl p-6 shadow-2xl border border-[rgba(16,38,38,0.08)] overflow-hidden">
+      <div className="relative w-full max-w-md bg-[#FFFFFF] rounded-2xl p-6 shadow-2xl border border-[rgba(28,29,33,0.08)] overflow-hidden">
         {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-full text-[#3A4B4A] hover:text-[#0F2322] hover:bg-slate-100 transition-colors cursor-pointer"
+          className="absolute top-4 right-4 p-2 rounded-full text-[#43474F] hover:text-[#1C1D21] hover:bg-slate-100 transition-colors cursor-pointer"
         >
           <X size={18} />
         </button>
 
         {/* Header with App Icon */}
         <div className="flex items-center gap-3.5 mb-5">
-          <div className="w-13 h-13 rounded-2xl bg-[#176C6B] p-0.5 shadow-md flex items-center justify-center flex-shrink-0">
+          <div className="w-13 h-13 rounded-2xl bg-[#5E6AD2] p-0.5 shadow-md flex items-center justify-center flex-shrink-0">
             <img src="/pwa-192x192.png" alt="工作台图标" className="w-full h-full rounded-2xl object-cover" />
           </div>
           <div>
-            <h3 className="text-[18px] font-semibold text-[#0F2322] flex items-center gap-1.5">
+            <h3 className="text-[18px] font-semibold text-[#1C1D21] flex items-center gap-1.5">
               <span>安装个人效率工作台</span>
-              <span className="text-[12px] px-2 py-0.5 rounded-full bg-teal-50 text-[#176C6B] font-medium">PWA</span>
+              <span className="text-[12px] px-2 py-0.5 rounded-full bg-teal-50 text-[#5E6AD2] font-medium">PWA</span>
             </h3>
-            <p className="text-[13px] text-[#3A4B4A] mt-0.5">像原生桌面 / 手机 App 一样流畅使用</p>
+            <p className="text-[13px] text-[#43474F] mt-0.5">像原生桌面 / 手机 App 一样流畅使用</p>
           </div>
         </div>
 
         {/* App Advantages */}
         <div className="grid grid-cols-2 gap-2.5 mb-5">
-          <div className="p-3 rounded-xl bg-transparent border border-[rgba(16,38,38,0.08)] flex items-start gap-2.5">
-            <CheckCircle2 size={16} className="text-[#176C6B] shrink-0 mt-0.5" />
+          <div className="p-3 rounded-xl bg-transparent border border-[rgba(28,29,33,0.08)] flex items-start gap-2.5">
+            <CheckCircle2 size={16} className="text-[#5E6AD2] shrink-0 mt-0.5" />
             <div className="text-[13px]">
-              <div className="font-medium text-[#0F2322]">独立窗口运行</div>
-              <div className="text-[12px] text-[#647674] mt-0.5">无浏览器边框与多余地址栏</div>
+              <div className="font-medium text-[#1C1D21]">独立窗口运行</div>
+              <div className="text-[12px] text-[#6B7280] mt-0.5">无浏览器边框与多余地址栏</div>
             </div>
           </div>
-          <div className="p-3 rounded-xl bg-transparent border border-[rgba(16,38,38,0.08)] flex items-start gap-2.5">
+          <div className="p-3 rounded-xl bg-transparent border border-[rgba(28,29,33,0.08)] flex items-start gap-2.5">
             <Sparkles size={16} className="text-amber-500 shrink-0 mt-0.5" />
             <div className="text-[13px]">
-              <div className="font-medium text-[#0F2322]">桌面快捷直达</div>
-              <div className="text-[12px] text-[#647674] mt-0.5">一键固定在任务栏或桌面</div>
+              <div className="font-medium text-[#1C1D21]">桌面快捷直达</div>
+              <div className="text-[12px] text-[#6B7280] mt-0.5">一键固定在任务栏或桌面</div>
             </div>
           </div>
         </div>
 
         {/* Installation Instructions */}
         <div className="rounded-2xl bg-teal-50/60 border border-teal-100 p-4 mb-5 text-[13px] space-y-3">
-          <div className="font-medium text-[#0F2322] flex items-center gap-1.5">
-            {isIOS ? <Smartphone size={15} className="text-[#176C6B]" /> : <Monitor size={15} className="text-[#176C6B]" />}
+          <div className="font-medium text-[#1C1D21] flex items-center gap-1.5">
+            {isIOS ? <Smartphone size={15} className="text-[#5E6AD2]" /> : <Monitor size={15} className="text-[#5E6AD2]" />}
             <span>{isIOS ? '苹果 iOS / iPad 安装指引' : '桌面浏览器安装步骤'}</span>
           </div>
 
           {isIOS ? (
-            <ol className="list-decimal list-inside space-y-2 text-[#3A4B4A] leading-relaxed pl-0.5">
+            <ol className="list-decimal list-inside space-y-2 text-[#43474F] leading-relaxed pl-0.5">
               <li className="flex items-start gap-2">
-                <span className="font-mono font-bold text-[#176C6B]">1.</span>
-                <span>点击 Safari 浏览器底部的 <strong className="text-[#0F2322] inline-flex items-center gap-1"><Share2 size={13} className="inline" /> 分享</strong> 按钮。</span>
+                <span className="font-mono font-bold text-[#5E6AD2]">1.</span>
+                <span>点击 Safari 浏览器底部的 <strong className="text-[#1C1D21] inline-flex items-center gap-1"><Share2 size={13} className="inline" /> 分享</strong> 按钮。</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="font-mono font-bold text-[#176C6B]">2.</span>
-                <span>在弹出的选项菜单中向下滚动，找到并选择 <strong className="text-[#0F2322] inline-flex items-center gap-1"><PlusSquare size={13} className="inline" /> 添加到主屏幕</strong>。</span>
+                <span className="font-mono font-bold text-[#5E6AD2]">2.</span>
+                <span>在弹出的选项菜单中向下滚动，找到并选择 <strong className="text-[#1C1D21] inline-flex items-center gap-1"><PlusSquare size={13} className="inline" /> 添加到主屏幕</strong>。</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="font-mono font-bold text-[#176C6B]">3.</span>
-                <span>点击右上角的 <strong className="text-[#176C6B]">“添加”</strong>，即可在手机桌面生成专属应用图标。</span>
+                <span className="font-mono font-bold text-[#5E6AD2]">3.</span>
+                <span>点击右上角的 <strong className="text-[#5E6AD2]">“添加”</strong>，即可在手机桌面生成专属应用图标。</span>
               </li>
             </ol>
           ) : (
-            <div className="space-y-2 text-[#3A4B4A] leading-relaxed">
+            <div className="space-y-2 text-[#43474F] leading-relaxed">
               <div className="flex items-start gap-2">
-                <span className="font-mono font-bold text-[#176C6B]">A.</span>
+                <span className="font-mono font-bold text-[#5E6AD2]">A.</span>
                 <span>
                   <strong>快捷一键安装</strong>：若浏览器已支持，点击下方按钮将直接弹出系统安装确认。
                 </span>
               </div>
               <div className="flex items-start gap-2">
-                <span className="font-mono font-bold text-[#176C6B]">B.</span>
+                <span className="font-mono font-bold text-[#5E6AD2]">B.</span>
                 <span>
-                  <strong>手动安装</strong>：请查看当前浏览器<strong>地址栏最右侧</strong>（通常有一个形如 <Download size={13} className="inline text-[#176C6B]" /> 的“安装应用”小图标），点击即可一键保存到桌面。
+                  <strong>手动安装</strong>：请查看当前浏览器<strong>地址栏最右侧</strong>（通常有一个形如 <Download size={13} className="inline text-[#5E6AD2]" /> 的“安装应用”小图标），点击即可一键保存到桌面。
                 </span>
               </div>
             </div>
@@ -111,7 +111,7 @@ export const PWAInstallModal: React.FC<PWAInstallModalProps> = ({
                 onNativeInstall();
                 onClose();
               }}
-              className="flex-1 py-2.5 px-4 rounded-xl bg-[#176C6B] hover:bg-teal-700 active:scale-98 text-white text-[14px] font-medium shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="flex-1 py-2.5 px-4 rounded-xl bg-[#5E6AD2] hover:bg-teal-700 active:scale-98 text-white text-[14px] font-medium shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <Download size={15} />
               <span>立即安装到桌面</span>
@@ -120,7 +120,7 @@ export const PWAInstallModal: React.FC<PWAInstallModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-2.5 px-4 rounded-xl bg-[#176C6B] hover:bg-teal-700 active:scale-98 text-white text-[14px] font-medium shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="flex-1 py-2.5 px-4 rounded-xl bg-[#5E6AD2] hover:bg-teal-700 active:scale-98 text-white text-[14px] font-medium shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <span>我知道了</span>
             </button>

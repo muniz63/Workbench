@@ -63,10 +63,10 @@ const PRIORITY_CONFIG: Record<
   p4: {
     label: '普通日常',
     desc: '有空再做',
-    color: 'text-[#3A4B4A]',
+    color: 'text-[#43474F]',
     bg: 'bg-transparent',
-    badge: 'bg-slate-100 text-[#3A4B4A] border-[rgba(16,38,38,0.08)]',
-    border: 'border-[rgba(16,38,38,0.08)]',
+    badge: 'bg-slate-100 text-[#43474F] border-[rgba(28,29,33,0.08)]',
+    border: 'border-[rgba(28,29,33,0.08)]',
   },
 };
 
@@ -336,15 +336,15 @@ export const TodoList: React.FC<TodoListProps> = ({
         isOledTheme ? 'bg-[#0C0F11] border-white/[0.08]' : `${cfg.border} ${cfg.bg}`
       } p-4 transition-all shadow-xs`}>
         <div className={`flex items-center justify-between pb-2 mb-3 border-b ${
-          isOledTheme ? 'border-white/[0.06]' : 'border-[rgba(16,38,38,0.08)]'
+          isOledTheme ? 'border-white/[0.06]' : 'border-[rgba(28,29,33,0.08)]'
         }`}>
           <div>
-            <h3 className={`font-semibold text-[18px] ${isOledTheme ? 'text-[#F2F5F5]' : cfg.color}`}>{cfg.label}</h3>
-            <p className={`text-[13px] ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'} font-normal mt-0.5`}>{cfg.desc}</p>
+            <h3 className={`font-semibold text-[18px] ${isOledTheme ? 'text-[#F1F2F4]' : cfg.color}`}>{cfg.label}</h3>
+            <p className={`text-[13px] ${isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F]'} font-normal mt-0.5`}>{cfg.desc}</p>
           </div>
           <span 
             className={`text-[13px] font-medium font-mono px-2.5 py-0.5 rounded-full ${
-              isOledTheme ? 'bg-[#111417] border border-white/[0.08] text-[#5FC4BE]' : 'bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] text-[#3A4B4A]'
+              isOledTheme ? 'bg-[#111417] border border-white/[0.08] text-[#828FFF]' : 'bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] text-[#43474F]'
             }`}
             style={{ fontVariantNumeric: 'tabular-nums' }}
           >
@@ -362,8 +362,8 @@ export const TodoList: React.FC<TodoListProps> = ({
                 key={task.id}
                 className={`p-3 rounded-xl border shadow-2xs flex items-center justify-between gap-2.5 group transition-all ${
                   isOledTheme
-                    ? `bg-[#111417] border-white/[0.06] hover:border-[#5FC4BE]/40 ${task.completed ? 'opacity-50' : ''}`
-                    : `bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] hover:border-[rgba(16,38,38,0.14)] ${task.completed ? 'opacity-50' : ''}`
+                    ? `bg-[#111417] border-white/[0.06] hover:border-[#828FFF]/40 ${task.completed ? 'opacity-50' : ''}`
+                    : `bg-[#FFFFFF] border-[rgba(28,29,33,0.08)] hover:border-[rgba(28,29,33,0.14)] ${task.completed ? 'opacity-50' : ''}`
                 }`}
               >
                 <div className="flex items-center gap-2.5 flex-1 min-w-0">
@@ -374,29 +374,29 @@ export const TodoList: React.FC<TodoListProps> = ({
                       e.stopPropagation();
                       handleToggleComplete(task);
                     }}
-                    className="text-[#647674] hover:text-[#5FC4BE] transition-transform active:scale-90 shrink-0 cursor-pointer"
+                    className="text-[#6B7280] hover:text-[#828FFF] transition-transform active:scale-90 shrink-0 cursor-pointer"
                   >
                     {task.completed ? (
-                      <div className={`w-4.5 h-4.5 rounded-full ${isOledTheme ? 'bg-[#7FB069] text-[#050607]' : 'bg-[#176C6B] text-white'} flex items-center justify-center transition-all duration-200`}>
+                      <div className={`w-4.5 h-4.5 rounded-full ${isOledTheme ? 'bg-[#7FB069] text-[#050607]' : 'bg-[#5E6AD2] text-white'} flex items-center justify-center transition-all duration-200`}>
                         <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                           <polyline points="20 6 9 17 4 12" />
                         </svg>
                       </div>
                     ) : (
-                      <div className={`w-4.5 h-4.5 rounded-full border ${isOledTheme ? 'border-white/20 hover:border-[#5FC4BE]' : 'border-[rgba(16,38,38,0.14)] hover:border-[#176C6B]'} transition-all hover:scale-105`} />
+                      <div className={`w-4.5 h-4.5 rounded-full border ${isOledTheme ? 'border-white/20 hover:border-[#828FFF]' : 'border-[rgba(28,29,33,0.14)] hover:border-[#5E6AD2]'} transition-all hover:scale-105`} />
                     )}
                   </button>
                   <div className="flex-1 min-w-0">
                     <span
                       className={`block text-[15px] leading-[24px] truncate ${
                         task.completed
-                          ? (isOledTheme ? 'line-through text-[#3A4B4A]' : 'line-through text-[#3A4B4A]')
-                          : (isOledTheme ? 'text-[#F2F5F5] font-normal' : 'text-[#0F2322] font-normal')
+                          ? (isOledTheme ? 'line-through text-[#43474F]' : 'line-through text-[#43474F]')
+                          : (isOledTheme ? 'text-[#F1F2F4] font-normal' : 'text-[#1C1D21] font-normal')
                       }`}
                     >
                       {displayTitle}
                     </span>
-                    <div className={`flex items-center gap-2 mt-0.5 text-[13px] ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'}`}>
+                    <div className={`flex items-center gap-2 mt-0.5 text-[13px] ${isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F]'}`}>
                       <span className="flex items-center gap-0.5" style={{ fontVariantNumeric: 'tabular-nums' }}>
                         <Clock className="w-3 h-3" />
                         <span>
@@ -406,7 +406,7 @@ export const TodoList: React.FC<TodoListProps> = ({
 
                       {task.tags &&
                         task.tags.map((tag) => (
-                          <span key={tag} className={`px-2 py-0.5 rounded-full text-[12px] font-medium ${isOledTheme ? 'bg-[#FDFEFE] text-[#8FA8A4]' : 'bg-slate-100 text-[#3A4B4A]'}`}>
+                          <span key={tag} className={`px-2 py-0.5 rounded-full text-[12px] font-medium ${isOledTheme ? 'bg-[#FFFFFF] text-[#6B7280]' : 'bg-slate-100 text-[#43474F]'}`}>
                             #{tag}
                           </span>
                         ))}
@@ -422,7 +422,7 @@ export const TodoList: React.FC<TodoListProps> = ({
                     setTaskToEdit(task);
                     setIsModalOpen(true);
                   }}
-                  className={`opacity-0 group-hover:opacity-100 ${isOledTheme ? 'text-[#8FA8A4] hover:text-[#5FC4BE]' : 'text-[#3A4B4A] hover:text-[#176C6B]'} p-1.5 cursor-pointer`}
+                  className={`opacity-0 group-hover:opacity-100 ${isOledTheme ? 'text-[#6B7280] hover:text-[#828FFF]' : 'text-[#43474F] hover:text-[#5E6AD2]'} p-1.5 cursor-pointer`}
                 >
                   <Edit3 className="w-4 h-4" />
                 </button>
@@ -431,7 +431,7 @@ export const TodoList: React.FC<TodoListProps> = ({
           })}
 
           {quadrantTasks.length === 0 && (
-            <div className={`flex-1 flex items-center justify-center text-[14px] ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'} py-8`}>
+            <div className={`flex-1 flex items-center justify-center text-[14px] ${isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F]'} py-8`}>
               暂无待办
             </div>
           )}
@@ -454,8 +454,8 @@ export const TodoList: React.FC<TodoListProps> = ({
         key={task.id}
         className={`group rounded-xl border transition-all ${
           task.completed
-            ? (isOledTheme ? 'bg-[#0C0F11]/60 border-white/[0.04] opacity-60 hover:opacity-90' : 'bg-slate-50/70 border-[rgba(16,38,38,0.08)] opacity-70 hover:opacity-95')
-            : (isOledTheme ? 'bg-[#0C0F11] border-white/[0.08] hover:border-[#5FC4BE]/30 hover:shadow-[0_2px_12px_rgba(0,229,255,0.06)]' : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] hover:border-[rgba(16,38,38,0.14)] hover:shadow-2xs')
+            ? (isOledTheme ? 'bg-[#0C0F11]/60 border-white/[0.04] opacity-60 hover:opacity-90' : 'bg-slate-50/70 border-[rgba(28,29,33,0.08)] opacity-70 hover:opacity-95')
+            : (isOledTheme ? 'bg-[#0C0F11] border-white/[0.08] hover:border-[#828FFF]/30 hover:shadow-[0_2px_12px_rgba(0,229,255,0.06)]' : 'bg-[#FFFFFF] border-[rgba(28,29,33,0.08)] hover:border-[rgba(28,29,33,0.14)] hover:shadow-2xs')
         }`}
       >
         {/* Main Row - 始终只显示一行 */}
@@ -469,24 +469,24 @@ export const TodoList: React.FC<TodoListProps> = ({
                 e.stopPropagation();
                 handleToggleComplete(task);
               }}
-              className="text-[#647674] hover:text-[#5FC4BE] transition-transform active:scale-90 cursor-pointer shrink-0"
+              className="text-[#6B7280] hover:text-[#828FFF] transition-transform active:scale-90 cursor-pointer shrink-0"
               title={task.completed ? '标记为未完成' : '完成任务'}
             >
               {task.completed ? (
-                <div className={`w-4 h-4 rounded-full ${isOledTheme ? 'bg-[#7FB069] text-[#050607]' : 'bg-[#176C6B] text-white'} flex items-center justify-center transition-all duration-200`}>
+                <div className={`w-4 h-4 rounded-full ${isOledTheme ? 'bg-[#7FB069] text-[#050607]' : 'bg-[#5E6AD2] text-white'} flex items-center justify-center transition-all duration-200`}>
                   <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 </div>
               ) : (
-                <div className={`w-4 h-4 rounded-full border ${isOledTheme ? 'border-white/[0.2] hover:border-[#5FC4BE]' : 'border-[rgba(16,38,38,0.14)] hover:border-[#176C6B]'} transition-all hover:scale-105`} />
+                <div className={`w-4 h-4 rounded-full border ${isOledTheme ? 'border-white/[0.2] hover:border-[#828FFF]' : 'border-[rgba(28,29,33,0.14)] hover:border-[#5E6AD2]'} transition-all hover:scale-105`} />
               )}
             </button>
 
             {/* Title (Always single-line truncated) */}
             <span
               className={`text-[15px] leading-[24px] font-normal truncate shrink min-w-0 ${
-                task.completed ? (isOledTheme ? 'line-through text-[#3A4B4A]' : 'line-through text-[#3A4B4A]') : (isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]')
+                task.completed ? (isOledTheme ? 'line-through text-[#43474F]' : 'line-through text-[#43474F]') : (isOledTheme ? 'text-[#F1F2F4]' : 'text-[#1C1D21]')
               }`}
               title={cleanTitle}
             >
@@ -504,7 +504,7 @@ export const TodoList: React.FC<TodoListProps> = ({
                 }}
                 className={`inline-flex items-center gap-0.5 text-[12px] px-2 py-0.5 rounded-md font-medium transition-colors shrink-0 cursor-pointer ${
                   isOledTheme
-                    ? 'text-[#5FC4BE] bg-[#5FC4BE]/10 hover:bg-[#5FC4BE]/20'
+                    ? 'text-[#828FFF] bg-[#828FFF]/10 hover:bg-[#828FFF]/20'
                     : 'text-teal-700 hover:text-teal-800 bg-teal-50 hover:bg-teal-100/80'
                 }`}
                 title={isExpanded ? '收起完整内容' : '展开查看全部内容'}
@@ -523,8 +523,8 @@ export const TodoList: React.FC<TodoListProps> = ({
                 title="循环任务"
                 className={`inline-flex items-center gap-1 text-[13px] px-2 py-0.5 rounded-full font-medium shrink-0 ${
                   isOledTheme
-                    ? 'text-[#5FC4BE] bg-[#5FC4BE]/10 border border-[#5FC4BE]/30'
-                    : 'text-[#176C6B] bg-teal-50/90 border border-teal-200/70'
+                    ? 'text-[#828FFF] bg-[#828FFF]/10 border border-[#828FFF]/30'
+                    : 'text-[#5E6AD2] bg-teal-50/90 border border-teal-200/70'
                 }`}
               >
                 <Repeat size={11} strokeWidth={2} />
@@ -534,7 +534,7 @@ export const TodoList: React.FC<TodoListProps> = ({
 
             {/* Priority pill */}
             <span className={`px-2 py-0.5 rounded-full text-[13px] font-medium border shrink-0 ${
-              isOledTheme ? 'bg-[#FDFEFE] border-white/10 text-white/70' : pCfg.badge
+              isOledTheme ? 'bg-[#FFFFFF] border-white/10 text-white/70' : pCfg.badge
             }`}>
               {pCfg.label}
             </span>
@@ -545,7 +545,7 @@ export const TodoList: React.FC<TodoListProps> = ({
                 <span
                   key={tag}
                   className={`px-2 py-0.5 rounded-full text-[13px] font-medium shrink-0 ${
-                    isOledTheme ? 'bg-[#FDFEFE] text-[#8FA8A4]' : 'bg-slate-100 text-[#3A4B4A]'
+                    isOledTheme ? 'bg-[#FFFFFF] text-[#6B7280]' : 'bg-slate-100 text-[#43474F]'
                   }`}
                 >
                   #{tag}
@@ -567,7 +567,7 @@ export const TodoList: React.FC<TodoListProps> = ({
               </span>
             ) : task.dueDate ? (
               <span 
-                className={`text-[13px] font-mono hidden md:inline-block ${isOledTheme ? 'text-white/40' : 'text-[#3A4B4A]'}`}
+                className={`text-[13px] font-mono hidden md:inline-block ${isOledTheme ? 'text-white/40' : 'text-[#43474F]'}`}
                 style={{ fontVariantNumeric: 'tabular-nums' }}
               >
                 {task.dueDate.includes('T') ? task.dueDate.split('T')[1].slice(0, 5) : ''}
@@ -586,7 +586,7 @@ export const TodoList: React.FC<TodoListProps> = ({
                 }}
                 title="修改任务"
                 className={`p-1 rounded-lg transition-colors cursor-pointer ${
-                  isOledTheme ? 'text-white/40 hover:text-[#5FC4BE] hover:bg-[#FDFEFE]' : 'text-[#647674] hover:text-[#176C6B] hover:bg-slate-100'
+                  isOledTheme ? 'text-white/40 hover:text-[#828FFF] hover:bg-[#FFFFFF]' : 'text-[#6B7280] hover:text-[#5E6AD2] hover:bg-slate-100'
                 }`}
               >
                 <Edit3 className="w-3.5 h-3.5" />
@@ -604,7 +604,7 @@ export const TodoList: React.FC<TodoListProps> = ({
                     disabled={idx === 0}
                     title="上移"
                     className={`p-1 disabled:opacity-30 cursor-pointer ${
-                      isOledTheme ? 'text-white/40 hover:text-white' : 'text-[#647674] hover:text-[#3A4B4A]'
+                      isOledTheme ? 'text-white/40 hover:text-white' : 'text-[#6B7280] hover:text-[#43474F]'
                     }`}
                   >
                     <ArrowUp className="w-3.5 h-3.5" />
@@ -620,7 +620,7 @@ export const TodoList: React.FC<TodoListProps> = ({
                     disabled={idx === filteredTasks.length - 1}
                     title="下移"
                     className={`p-1 disabled:opacity-30 cursor-pointer ${
-                      isOledTheme ? 'text-white/40 hover:text-white' : 'text-[#647674] hover:text-[#3A4B4A]'
+                      isOledTheme ? 'text-white/40 hover:text-white' : 'text-[#6B7280] hover:text-[#43474F]'
                     }`}
                   >
                     <ArrowDown className="w-3.5 h-3.5" />
@@ -637,7 +637,7 @@ export const TodoList: React.FC<TodoListProps> = ({
                 }}
                 title="删除任务"
                 className={`p-1 rounded-lg transition-colors cursor-pointer ${
-                  isOledTheme ? 'text-white/40 hover:text-rose-400 hover:bg-rose-500/10' : 'text-[#647674] hover:text-rose-600 hover:bg-rose-50'
+                  isOledTheme ? 'text-white/40 hover:text-rose-400 hover:bg-rose-500/10' : 'text-[#6B7280] hover:text-rose-600 hover:bg-rose-50'
                 }`}
               >
                 <Trash2 className="w-3.5 h-3.5" />
@@ -649,21 +649,21 @@ export const TodoList: React.FC<TodoListProps> = ({
         {/* Expanded Drawer - 下拉查看全部内容 */}
         {isExpanded && (
           <div className={`px-4 pb-3.5 pt-2.5 border-t rounded-b-xl animate-fadeIn ${
-            isOledTheme ? 'border-white/[0.06] bg-[#080A0C]' : 'border-[rgba(16,38,38,0.08)] bg-slate-50/60'
+            isOledTheme ? 'border-white/[0.06] bg-[#080A0C]' : 'border-[rgba(28,29,33,0.08)] bg-slate-50/60'
           }`}>
             <div className={`text-[15px] leading-[24px] whitespace-pre-wrap break-words pl-6 font-normal select-text ${
-              isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'
+              isOledTheme ? 'text-[#F1F2F4]' : 'text-[#1C1D21]'
             }`}>
               {displayTitle}
             </div>
 
             {/* Detailed metadata */}
             <div className={`flex items-center gap-3 text-[13px] mt-2.5 pl-6 flex-wrap font-mono ${
-              isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'
+              isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F]'
             }`}>
               <span style={{ fontVariantNumeric: 'tabular-nums' }}>预估: {task.estimatedMinutes}m</span>
               {task.actualMinutes > 0 && (
-                <span className={isOledTheme ? 'text-[#5FC4BE] font-semibold' : 'text-teal-700 font-semibold'} style={{ fontVariantNumeric: 'tabular-nums' }}>
+                <span className={isOledTheme ? 'text-[#828FFF] font-semibold' : 'text-teal-700 font-semibold'} style={{ fontVariantNumeric: 'tabular-nums' }}>
                   实际用时: {task.actualMinutes}m
                 </span>
               )}
@@ -689,20 +689,20 @@ export const TodoList: React.FC<TodoListProps> = ({
 
   return (
     <section className={`flex flex-col h-full ${
-      isOledTheme ? 'bg-[#080A0C] border-white/[0.08] text-[#F2F5F5]' : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] shadow-xs'
+      isOledTheme ? 'bg-[#080A0C] border-white/[0.08] text-[#F1F2F4]' : 'bg-[#FFFFFF] border-[rgba(28,29,33,0.08)] shadow-xs'
     } rounded-2xl border overflow-hidden select-none transition-all duration-300`}>
       {/* 1. Header Toolbar */}
       <div className={`p-4 border-b ${
-        isOledTheme ? 'bg-[#0C0F11] border-white/[0.06]' : 'bg-slate-50/50 border-[rgba(16,38,38,0.08)]'
+        isOledTheme ? 'bg-[#0C0F11] border-white/[0.06]' : 'bg-slate-50/50 border-[rgba(28,29,33,0.08)]'
       } flex items-center justify-between flex-wrap gap-3`}>
         <div>
           <div className="flex items-center gap-3">
-            <h2 className={`text-[20px] font-bold tracking-tight leading-[1.3] ${isOledTheme ? 'text-[#F2F5F5] font-mono' : 'text-[#0F2322]'} tracking-tight`}>
+            <h2 className={`text-[20px] font-bold tracking-tight leading-[1.3] ${isOledTheme ? 'text-[#F1F2F4] font-mono' : 'text-[#1C1D21]'} tracking-tight`}>
               待办事项
             </h2>
             <span 
               className={`px-2.5 py-0.5 rounded-full text-[13px] font-medium font-mono ${
-                isOledTheme ? 'bg-[#5FC4BE]/10 text-[#5FC4BE] border border-[#5FC4BE]/30' : 'bg-teal-50 text-[#176C6B] border border-teal-200'
+                isOledTheme ? 'bg-[#828FFF]/10 text-[#828FFF] border border-[#828FFF]/30' : 'bg-teal-50 text-[#5E6AD2] border border-teal-200'
               }`}
               style={{ fontVariantNumeric: 'tabular-nums' }}
             >
@@ -711,10 +711,10 @@ export const TodoList: React.FC<TodoListProps> = ({
           </div>
 
           {/* Progress bar */}
-          <div className={`w-48 h-1.5 ${isOledTheme ? 'bg-[#FDFEFE]' : 'bg-slate-200'} rounded-full mt-2 overflow-hidden`}>
+          <div className={`w-48 h-1.5 ${isOledTheme ? 'bg-[#FFFFFF]' : 'bg-slate-200'} rounded-full mt-2 overflow-hidden`}>
             <div
               className={`h-full ${
-                isOledTheme ? 'bg-[#5FC4BE] shadow-[0_0_8px_rgba(0,229,255,0.6)]' : 'bg-[#176C6B]'
+                isOledTheme ? 'bg-[#828FFF] shadow-[0_0_8px_rgba(0,229,255,0.6)]' : 'bg-[#5E6AD2]'
               } transition-all duration-500 rounded-full`}
               style={{ width: `${totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0}%` }}
             />
@@ -732,8 +732,8 @@ export const TodoList: React.FC<TodoListProps> = ({
               onClick={() => setViewMode('list')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                 viewMode === 'list'
-                  ? isOledTheme ? 'bg-[#5FC4BE] text-[#050607] font-semibold shadow-xs' : 'bg-[#FDFEFE] text-[#0F2322] font-semibold shadow-xs'
-                  : isOledTheme ? 'text-[#8FA8A4] hover:text-[#F2F5F5]' : 'text-[#3A4B4A] hover:text-[#0F2322]'
+                  ? isOledTheme ? 'bg-[#828FFF] text-[#050607] font-semibold shadow-xs' : 'bg-[#FFFFFF] text-[#1C1D21] font-semibold shadow-xs'
+                  : isOledTheme ? 'text-[#6B7280] hover:text-[#F1F2F4]' : 'text-[#43474F] hover:text-[#1C1D21]'
               }`}
             >
               <ListIcon className="w-4 h-4" />
@@ -744,8 +744,8 @@ export const TodoList: React.FC<TodoListProps> = ({
               onClick={() => setViewMode('quadrant')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                 viewMode === 'quadrant'
-                  ? isOledTheme ? 'bg-[#5FC4BE] text-[#050607] font-semibold shadow-xs' : 'bg-[#FDFEFE] text-[#0F2322] font-semibold shadow-xs'
-                  : isOledTheme ? 'text-[#8FA8A4] hover:text-[#F2F5F5]' : 'text-[#3A4B4A] hover:text-[#0F2322]'
+                  ? isOledTheme ? 'bg-[#828FFF] text-[#050607] font-semibold shadow-xs' : 'bg-[#FFFFFF] text-[#1C1D21] font-semibold shadow-xs'
+                  : isOledTheme ? 'text-[#6B7280] hover:text-[#F1F2F4]' : 'text-[#43474F] hover:text-[#1C1D21]'
               }`}
             >
               <LayoutGrid className="w-4 h-4" />
@@ -759,8 +759,8 @@ export const TodoList: React.FC<TodoListProps> = ({
             onClick={() => setIsModalOpen(true)}
             className={`flex items-center gap-1.5 px-4 py-2 rounded-xl ${
               isOledTheme
-                ? 'bg-[#5FC4BE] hover:bg-[#2E8B87] text-[#050607] shadow-sm shadow-[#5FC4BE]/20 font-semibold'
-                : 'bg-[#176C6B] hover:bg-teal-700 shadow-sm shadow-sm text-white font-semibold'
+                ? 'bg-[#828FFF] hover:bg-[#828FFF] text-[#050607] shadow-sm shadow-[#828FFF]/20 font-semibold'
+                : 'bg-[#5E6AD2] hover:bg-teal-700 shadow-sm shadow-sm text-white font-semibold'
             } text-[14px] transition-all active:scale-95 cursor-pointer`}
           >
             <Plus className="w-4 h-4" />
@@ -772,7 +772,7 @@ export const TodoList: React.FC<TodoListProps> = ({
       {/* 2. Filter Bar (List view only) */}
       {viewMode === 'list' && (
         <div className={`px-5 py-3 border-b flex items-center justify-between text-[13px] flex-wrap gap-3 ${
-          isOledTheme ? 'bg-[#0C0F11]/90 border-white/[0.06] text-[#8FA8A4]' : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] text-[#3A4B4A]'
+          isOledTheme ? 'bg-[#0C0F11]/90 border-white/[0.06] text-[#6B7280]' : 'bg-[#FFFFFF] border-[rgba(28,29,33,0.08)] text-[#43474F]'
         }`}>
           {/* Primary Date Tabs */}
           <div className={`flex items-center gap-1 ${
@@ -783,8 +783,8 @@ export const TodoList: React.FC<TodoListProps> = ({
               onClick={() => setDateFilter('today')}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-[14px] font-medium transition-all cursor-pointer ${
                 dateFilter === 'today'
-                  ? isOledTheme ? 'bg-[#5FC4BE] text-[#050607] font-semibold' : 'bg-[#FDFEFE] text-[#176C6B] font-semibold shadow-xs'
-                  : isOledTheme ? 'text-[#8FA8A4] hover:text-[#F2F5F5] hover:bg-[#FDFEFE]' : 'text-[#3A4B4A] hover:text-[#0F2322] hover:bg-[#FDFEFE]'
+                  ? isOledTheme ? 'bg-[#828FFF] text-[#050607] font-semibold' : 'bg-[#FFFFFF] text-[#5E6AD2] font-semibold shadow-xs'
+                  : isOledTheme ? 'text-[#6B7280] hover:text-[#F1F2F4] hover:bg-[#FFFFFF]' : 'text-[#43474F] hover:text-[#1C1D21] hover:bg-[#FFFFFF]'
               }`}
             >
               <span>当日待办</span>
@@ -792,8 +792,8 @@ export const TodoList: React.FC<TodoListProps> = ({
                 <span 
                   className={`px-2 py-0.5 rounded-full text-[12px] font-medium font-mono ${
                     dateFilter === 'today'
-                      ? (isOledTheme ? 'bg-[#050607]/30 text-[#050607]' : 'bg-teal-50 text-[#176C6B]')
-                      : (isOledTheme ? 'bg-[#FDFEFE] text-white/70' : 'bg-slate-200/80 text-[#3A4B4A]')
+                      ? (isOledTheme ? 'bg-[#050607]/30 text-[#050607]' : 'bg-teal-50 text-[#5E6AD2]')
+                      : (isOledTheme ? 'bg-[#FFFFFF] text-white/70' : 'bg-slate-200/80 text-[#43474F]')
                   }`}
                   style={{ fontVariantNumeric: 'tabular-nums' }}
                 >
@@ -807,15 +807,15 @@ export const TodoList: React.FC<TodoListProps> = ({
               onClick={() => setDateFilter('overdue')}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-[14px] font-medium transition-all cursor-pointer ${
                 dateFilter === 'overdue'
-                  ? (isOledTheme ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40 font-semibold' : 'bg-[#FDFEFE] text-rose-600 font-semibold shadow-xs')
-                  : (isOledTheme ? 'text-[#8FA8A4] hover:text-[#F2F5F5] hover:bg-[#FDFEFE]' : 'text-[#3A4B4A] hover:text-[#0F2322] hover:bg-[#FDFEFE]')
+                  ? (isOledTheme ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40 font-semibold' : 'bg-[#FFFFFF] text-rose-600 font-semibold shadow-xs')
+                  : (isOledTheme ? 'text-[#6B7280] hover:text-[#F1F2F4] hover:bg-[#FFFFFF]' : 'text-[#43474F] hover:text-[#1C1D21] hover:bg-[#FFFFFF]')
               }`}
             >
               <span>已到期</span>
               {dateCounts.overdue > 0 && (
                 <span 
                   className={`px-2 py-0.5 rounded-full text-[12px] font-medium font-mono ${
-                    dateFilter === 'overdue' ? 'bg-rose-500/20 text-rose-400' : (isOledTheme ? 'bg-[#FDFEFE] text-white/70' : 'bg-slate-200/80 text-[#3A4B4A]')
+                    dateFilter === 'overdue' ? 'bg-rose-500/20 text-rose-400' : (isOledTheme ? 'bg-[#FFFFFF] text-white/70' : 'bg-slate-200/80 text-[#43474F]')
                   }`}
                   style={{ fontVariantNumeric: 'tabular-nums' }}
                 >
@@ -829,8 +829,8 @@ export const TodoList: React.FC<TodoListProps> = ({
               onClick={() => setDateFilter('future')}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-[14px] font-medium transition-all cursor-pointer ${
                 dateFilter === 'future'
-                  ? (isOledTheme ? 'bg-[#5FC4BE]/20 text-[#5FC4BE] border border-[#5FC4BE]/40 font-semibold' : 'bg-[#FDFEFE] text-[#176C6B] font-semibold shadow-xs')
-                  : (isOledTheme ? 'text-[#8FA8A4] hover:text-[#F2F5F5] hover:bg-[#FDFEFE]' : 'text-[#3A4B4A] hover:text-[#0F2322] hover:bg-[#FDFEFE]')
+                  ? (isOledTheme ? 'bg-[#828FFF]/20 text-[#828FFF] border border-[#828FFF]/40 font-semibold' : 'bg-[#FFFFFF] text-[#5E6AD2] font-semibold shadow-xs')
+                  : (isOledTheme ? 'text-[#6B7280] hover:text-[#F1F2F4] hover:bg-[#FFFFFF]' : 'text-[#43474F] hover:text-[#1C1D21] hover:bg-[#FFFFFF]')
               }`}
             >
               <span>未来</span>
@@ -838,8 +838,8 @@ export const TodoList: React.FC<TodoListProps> = ({
                 <span 
                   className={`px-2 py-0.5 rounded-full text-[12px] font-medium font-mono ${
                     dateFilter === 'future'
-                      ? (isOledTheme ? 'bg-[#5FC4BE]/30 text-[#5FC4BE]' : 'bg-teal-50 text-[#176C6B]')
-                      : (isOledTheme ? 'bg-[#FDFEFE] text-white/70' : 'bg-slate-200/80 text-[#3A4B4A]')
+                      ? (isOledTheme ? 'bg-[#828FFF]/30 text-[#828FFF]' : 'bg-teal-50 text-[#5E6AD2]')
+                      : (isOledTheme ? 'bg-[#FFFFFF] text-white/70' : 'bg-slate-200/80 text-[#43474F]')
                   }`}
                   style={{ fontVariantNumeric: 'tabular-nums' }}
                 >
@@ -853,8 +853,8 @@ export const TodoList: React.FC<TodoListProps> = ({
               onClick={() => setDateFilter('all')}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-[14px] font-medium transition-all cursor-pointer ${
                 dateFilter === 'all'
-                  ? (isOledTheme ? 'bg-[#FDFEFE] text-white font-semibold' : 'bg-[#FDFEFE] text-[#0F2322] font-semibold shadow-xs')
-                  : (isOledTheme ? 'text-[#8FA8A4] hover:text-[#F2F5F5] hover:bg-[#FDFEFE]' : 'text-[#3A4B4A] hover:text-[#0F2322] hover:bg-[#FDFEFE]')
+                  ? (isOledTheme ? 'bg-[#FFFFFF] text-white font-semibold' : 'bg-[#FFFFFF] text-[#1C1D21] font-semibold shadow-xs')
+                  : (isOledTheme ? 'text-[#6B7280] hover:text-[#F1F2F4] hover:bg-[#FFFFFF]' : 'text-[#43474F] hover:text-[#1C1D21] hover:bg-[#FFFFFF]')
               }`}
             >
               <span>全部</span>
@@ -862,8 +862,8 @@ export const TodoList: React.FC<TodoListProps> = ({
                 <span 
                   className={`px-2 py-0.5 rounded-full text-[12px] font-medium font-mono ${
                     dateFilter === 'all'
-                      ? (isOledTheme ? 'bg-white/20 text-white' : 'bg-slate-200 text-[#0F2322]')
-                      : (isOledTheme ? 'bg-[#FDFEFE] text-white/70' : 'bg-slate-200/80 text-[#3A4B4A]')
+                      ? (isOledTheme ? 'bg-white/20 text-white' : 'bg-slate-200 text-[#1C1D21]')
+                      : (isOledTheme ? 'bg-[#FFFFFF] text-white/70' : 'bg-slate-200/80 text-[#43474F]')
                   }`}
                   style={{ fontVariantNumeric: 'tabular-nums' }}
                 >
@@ -884,8 +884,8 @@ export const TodoList: React.FC<TodoListProps> = ({
                 onClick={() => setStatusFilter('all')}
                 className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
                   statusFilter === 'all'
-                    ? (isOledTheme ? 'bg-[#FDFEFE] text-white font-semibold' : 'bg-[#FDFEFE] text-[#0F2322] font-semibold shadow-2xs')
-                    : (isOledTheme ? 'text-[#8FA8A4] hover:text-[#F2F5F5]' : 'text-[#3A4B4A] hover:text-[#0F2322]')
+                    ? (isOledTheme ? 'bg-[#FFFFFF] text-white font-semibold' : 'bg-[#FFFFFF] text-[#1C1D21] font-semibold shadow-2xs')
+                    : (isOledTheme ? 'text-[#6B7280] hover:text-[#F1F2F4]' : 'text-[#43474F] hover:text-[#1C1D21]')
                 }`}
               >
                 全部状态
@@ -895,8 +895,8 @@ export const TodoList: React.FC<TodoListProps> = ({
                 onClick={() => setStatusFilter('active')}
                 className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
                   statusFilter === 'active'
-                    ? (isOledTheme ? 'bg-[#5FC4BE]/20 text-[#5FC4BE] font-semibold border border-[#5FC4BE]/40' : 'bg-[#FDFEFE] text-[#176C6B] font-semibold shadow-2xs')
-                    : (isOledTheme ? 'text-[#8FA8A4] hover:text-[#F2F5F5]' : 'text-[#3A4B4A] hover:text-[#0F2322]')
+                    ? (isOledTheme ? 'bg-[#828FFF]/20 text-[#828FFF] font-semibold border border-[#828FFF]/40' : 'bg-[#FFFFFF] text-[#5E6AD2] font-semibold shadow-2xs')
+                    : (isOledTheme ? 'text-[#6B7280] hover:text-[#F1F2F4]' : 'text-[#43474F] hover:text-[#1C1D21]')
                 }`}
               >
                 进行中
@@ -906,8 +906,8 @@ export const TodoList: React.FC<TodoListProps> = ({
                 onClick={() => setStatusFilter('completed')}
                 className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
                   statusFilter === 'completed'
-                    ? (isOledTheme ? 'bg-[#7FB069]/20 text-[#7FB069] font-semibold border border-[#7FB069]/40' : 'bg-[#FDFEFE] text-emerald-600 font-semibold shadow-2xs')
-                    : (isOledTheme ? 'text-[#8FA8A4] hover:text-[#F2F5F5]' : 'text-[#3A4B4A] hover:text-[#0F2322]')
+                    ? (isOledTheme ? 'bg-[#7FB069]/20 text-[#7FB069] font-semibold border border-[#7FB069]/40' : 'bg-[#FFFFFF] text-emerald-600 font-semibold shadow-2xs')
+                    : (isOledTheme ? 'text-[#6B7280] hover:text-[#F1F2F4]' : 'text-[#43474F] hover:text-[#1C1D21]')
                 }`}
               >
                 已完成
@@ -920,8 +920,8 @@ export const TodoList: React.FC<TodoListProps> = ({
               onChange={(e) => setPriorityFilter(e.target.value)}
               className={`${
                 isOledTheme
-                  ? 'bg-[#111417] border-white/[0.08] text-[#F2F5F5] hover:bg-[#161B20]'
-                  : 'bg-slate-100/90 border-[rgba(16,38,38,0.08)] text-[#0F2322] hover:bg-slate-200/60'
+                  ? 'bg-[#111417] border-white/[0.08] text-[#F1F2F4] hover:bg-[#161B20]'
+                  : 'bg-slate-100/90 border-[rgba(28,29,33,0.08)] text-[#1C1D21] hover:bg-slate-200/60'
               } border rounded-xl px-3 py-1 text-[13px] font-medium outline-none cursor-pointer transition-colors`}
             >
               <option value="all">所有优先级</option>
@@ -960,13 +960,13 @@ export const TodoList: React.FC<TodoListProps> = ({
               if (isToday) {
                 dateTag = '今天';
                 tagStyle = isOledTheme
-                  ? 'bg-[#5FC4BE] text-[#050607] font-bold shadow-2xs'
-                  : 'bg-[#176C6B] text-white shadow-2xs font-bold';
+                  ? 'bg-[#828FFF] text-[#050607] font-bold shadow-2xs'
+                  : 'bg-[#5E6AD2] text-white shadow-2xs font-bold';
               } else if (group.dateStr === yesterdayStr) {
                 dateTag = '昨天';
                 tagStyle = isOledTheme
-                  ? 'bg-[#FDFEFE] text-white/80 font-semibold'
-                  : 'bg-slate-200 text-[#3A4B4A] font-semibold';
+                  ? 'bg-[#FFFFFF] text-white/80 font-semibold'
+                  : 'bg-slate-200 text-[#43474F] font-semibold';
               } else if (group.dateStr === tomorrowStr) {
                 dateTag = '明天';
                 tagStyle = isOledTheme
@@ -976,12 +976,12 @@ export const TodoList: React.FC<TodoListProps> = ({
                 dateTag = '已到期';
                 tagStyle = group.activeTasks.length > 0
                   ? isOledTheme ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40 font-bold' : 'bg-rose-50 text-rose-600 border border-rose-200/80 font-bold'
-                  : isOledTheme ? 'bg-[#FDFEFE] text-white/60 font-medium' : 'bg-slate-100 text-[#3A4B4A] border border-[rgba(16,38,38,0.08)] font-medium';
+                  : isOledTheme ? 'bg-[#FFFFFF] text-white/60 font-medium' : 'bg-slate-100 text-[#43474F] border border-[rgba(28,29,33,0.08)] font-medium';
               } else {
                 dateTag = '未来';
                 tagStyle = isOledTheme
-                  ? 'bg-[#5FC4BE]/20 text-[#5FC4BE] border border-[#5FC4BE]/40 font-medium'
-                  : 'bg-teal-50 text-[#176C6B] border border-teal-200/80 font-medium';
+                  ? 'bg-[#828FFF]/20 text-[#828FFF] border border-[#828FFF]/40 font-medium'
+                  : 'bg-teal-50 text-[#5E6AD2] border border-teal-200/80 font-medium';
               }
 
               const formattedTitle = group.dateStr === 'nodate'
@@ -993,21 +993,21 @@ export const TodoList: React.FC<TodoListProps> = ({
                   key={group.dateStr}
                   className={`rounded-2xl border transition-all ${
                     isOledTheme
-                      ? (isToday ? 'border-[#5FC4BE]/30 bg-[#5FC4BE]/[0.03] ring-1 ring-[#5FC4BE]/20' : isPast && group.activeTasks.length > 0 ? 'border-rose-500/30 bg-rose-500/[0.03]' : 'border-white/[0.06] bg-[#0C0F11]')
-                      : (isToday ? 'border-teal-200/90 bg-teal-50/20 shadow-2xs ring-1 ring-teal-100/80' : isPast && group.activeTasks.length > 0 ? 'border-rose-200/80 bg-rose-50/10 shadow-2xs' : 'border-[rgba(16,38,38,0.08)] bg-[#FDFEFE] shadow-2xs')
+                      ? (isToday ? 'border-[#828FFF]/30 bg-[#828FFF]/[0.03] ring-1 ring-[#828FFF]/20' : isPast && group.activeTasks.length > 0 ? 'border-rose-500/30 bg-rose-500/[0.03]' : 'border-white/[0.06] bg-[#0C0F11]')
+                      : (isToday ? 'border-teal-200/90 bg-teal-50/20 shadow-2xs ring-1 ring-teal-100/80' : isPast && group.activeTasks.length > 0 ? 'border-rose-200/80 bg-rose-50/10 shadow-2xs' : 'border-[rgba(28,29,33,0.08)] bg-[#FFFFFF] shadow-2xs')
                   }`}
                 >
                   {/* Date Group Header Banner */}
                   <div
                     onClick={() => toggleDateGroup(group.dateStr, allCompleted, isPast)}
                     className={`p-3.5 flex items-center justify-between cursor-pointer select-none ${
-                      isOledTheme ? 'hover:bg-white/[0.03]' : 'hover:bg-[#FDFEFE]'
+                      isOledTheme ? 'hover:bg-white/[0.03]' : 'hover:bg-[#FFFFFF]'
                     } transition-colors rounded-2xl`}
                   >
                     <div className="flex items-center gap-2.5 flex-wrap">
                       <div className="flex items-center gap-2">
-                        <Calendar size={17} className={isToday ? (isOledTheme ? 'text-[#5FC4BE]' : 'text-[#176C6B]') : (isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]')} />
-                        <span className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>
+                        <Calendar size={17} className={isToday ? (isOledTheme ? 'text-[#828FFF]' : 'text-[#5E6AD2]') : (isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F]')} />
+                        <span className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F1F2F4]' : 'text-[#1C1D21]'}`}>
                           {formattedTitle}
                         </span>
                         {dateTag && (
@@ -1043,7 +1043,7 @@ export const TodoList: React.FC<TodoListProps> = ({
                         {group.completedTasks.length > 0 && (
                           <span 
                             className={`px-2.5 py-0.5 rounded-full ${
-                              isOledTheme ? 'bg-[#FDFEFE] text-[#8FA8A4]' : 'bg-slate-100 text-[#3A4B4A]'
+                              isOledTheme ? 'bg-[#FFFFFF] text-[#6B7280]' : 'bg-slate-100 text-[#43474F]'
                             } font-medium font-mono`}
                             style={{ fontVariantNumeric: 'tabular-nums' }}
                           >
@@ -1053,7 +1053,7 @@ export const TodoList: React.FC<TodoListProps> = ({
                       </div>
                     </div>
 
-                    <div className={`flex items-center gap-1 ${isOledTheme ? 'text-white/40' : 'text-[#3A4B4A]'}`}>
+                    <div className={`flex items-center gap-1 ${isOledTheme ? 'text-white/40' : 'text-[#43474F]'}`}>
                       <span className="text-[13px] font-medium hidden sm:inline">
                         {isCollapsed ? '展开' : '收起'}
                       </span>
@@ -1069,7 +1069,7 @@ export const TodoList: React.FC<TodoListProps> = ({
                   {/* Date Group Body */}
                   {!isCollapsed && (
                     <div className={`px-3.5 pb-3.5 pt-1 space-y-2 border-t ${
-                      isOledTheme ? 'border-white/[0.06]' : 'border-[rgba(16,38,38,0.08)]'
+                      isOledTheme ? 'border-white/[0.06]' : 'border-[rgba(28,29,33,0.08)]'
                     } animate-fadeIn`}>
                       {/* 1. Active Tasks (Uncompleted) */}
                       {group.activeTasks.length > 0 && (
@@ -1090,20 +1090,20 @@ export const TodoList: React.FC<TodoListProps> = ({
                             }}
                             className={`flex items-center gap-2 px-3 py-1.5 text-[13px] ${
                               isOledTheme
-                                ? 'text-[#8FA8A4] hover:text-[#F2F5F5] bg-[#111417] hover:bg-[#FDFEFE] border border-white/[0.08]'
-                                : 'text-[#3A4B4A] hover:text-[#0F2322] bg-[#FDFEFE] hover:bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)]'
+                                ? 'text-[#6B7280] hover:text-[#F1F2F4] bg-[#111417] hover:bg-[#FFFFFF] border border-white/[0.08]'
+                                : 'text-[#43474F] hover:text-[#1C1D21] bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)]'
                             } rounded-xl transition-all shadow-2xs cursor-pointer group/comp`}
                           >
                             <CheckCircle2 size={15} className={isOledTheme ? 'text-[#7FB069]' : 'text-emerald-600'} />
                             <span className="font-medium text-[13px]">
                               已完成事项 ({group.completedTasks.length})
                             </span>
-                            <span className={`text-[12px] ${isOledTheme ? 'text-white/40 group-hover/comp:text-white/70' : 'text-[#3A4B4A] group-hover/comp:text-[#3A4B4A]'}`}>
+                            <span className={`text-[12px] ${isOledTheme ? 'text-white/40 group-hover/comp:text-white/70' : 'text-[#43474F] group-hover/comp:text-[#43474F]'}`}>
                               {isCompletedExpanded ? '点击折叠' : '点击查看'}
                             </span>
                             <ChevronDown
                               size={14}
-                              className={`${isOledTheme ? 'text-white/40' : 'text-[#3A4B4A]'} transition-transform duration-200 ${
+                              className={`${isOledTheme ? 'text-white/40' : 'text-[#43474F]'} transition-transform duration-200 ${
                                 isCompletedExpanded ? 'rotate-180' : 'rotate-0'
                               }`}
                             />
@@ -1126,7 +1126,7 @@ export const TodoList: React.FC<TodoListProps> = ({
             })}
 
             {/* Bottom Add Todo Link */}
-            <div className={`pt-3.5 border-t ${isOledTheme ? 'border-white/[0.06]' : 'border-[rgba(16,38,38,0.08)]'} mt-2 flex items-center justify-between`}>
+            <div className={`pt-3.5 border-t ${isOledTheme ? 'border-white/[0.06]' : 'border-[rgba(28,29,33,0.08)]'} mt-2 flex items-center justify-between`}>
               <button
                 type="button"
                 onClick={() => {
@@ -1134,28 +1134,28 @@ export const TodoList: React.FC<TodoListProps> = ({
                   setIsModalOpen(true);
                 }}
                 className={`flex items-center gap-1.5 text-[14px] font-medium transition-colors cursor-pointer py-1 ${
-                  isOledTheme ? 'text-[#5FC4BE] hover:underline' : 'text-[#176C6B] hover:text-teal-800'
+                  isOledTheme ? 'text-[#828FFF] hover:underline' : 'text-[#5E6AD2] hover:text-teal-800'
                 }`}
               >
                 <Plus size={15} strokeWidth={2.2} />
                 <span>添加待办</span>
               </button>
 
-              <span className={`text-[13px] ${isOledTheme ? 'text-white/40' : 'text-[#3A4B4A]'}`}>
+              <span className={`text-[13px] ${isOledTheme ? 'text-white/40' : 'text-[#43474F]'}`}>
                 当前日期自动置顶 · 已完成事项自动折叠
               </span>
             </div>
 
             {filteredTasks.length === 0 && (
               <div className={`py-14 px-4 flex flex-col items-center justify-center text-center rounded-2xl border border-dashed ${
-                isOledTheme ? 'border-white/[0.08] bg-[#0C0F11]/40' : 'border-[rgba(16,38,38,0.08)] bg-slate-50/40'
+                isOledTheme ? 'border-white/[0.08] bg-[#0C0F11]/40' : 'border-[rgba(28,29,33,0.08)] bg-slate-50/40'
               } animate-fade-in my-2`}>
                 <div className={`w-13 h-13 rounded-2xl ${
-                  isOledTheme ? 'bg-[#5FC4BE]/10 text-[#5FC4BE] border border-[#5FC4BE]/30' : 'bg-teal-50 text-[#176C6B] border border-teal-100/60'
+                  isOledTheme ? 'bg-[#828FFF]/10 text-[#828FFF] border border-[#828FFF]/30' : 'bg-teal-50 text-[#5E6AD2] border border-teal-100/60'
                 } flex items-center justify-center mb-3.5 shadow-2xs`}>
                   <Calendar size={24} strokeWidth={1.8} />
                 </div>
-                <div className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>
+                <div className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F1F2F4]' : 'text-[#1C1D21]'}`}>
                   {dateFilter === 'today'
                     ? '今日暂无待办事项'
                     : dateFilter === 'overdue'
@@ -1164,7 +1164,7 @@ export const TodoList: React.FC<TodoListProps> = ({
                     ? '未来暂无排期待办'
                     : '暂无符合条件的待办事项'}
                 </div>
-                <p className={`text-[15px] leading-[24px] ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'} mt-1 max-w-sm`}>
+                <p className={`text-[15px] leading-[24px] ${isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F]'} mt-1 max-w-sm`}>
                   {dateFilter === 'today'
                     ? '今天所有任务已搞定，或点击下方按钮添加新待办 ✨'
                     : dateFilter === 'overdue'
@@ -1181,8 +1181,8 @@ export const TodoList: React.FC<TodoListProps> = ({
                   }}
                   className={`mt-4.5 px-4.5 py-2.5 rounded-xl ${
                     isOledTheme
-                      ? 'bg-[#5FC4BE] hover:bg-[#2E8B87] text-[#050607]'
-                      : 'bg-[#176C6B] hover:bg-teal-700 text-white'
+                      ? 'bg-[#828FFF] hover:bg-[#828FFF] text-[#050607]'
+                      : 'bg-[#5E6AD2] hover:bg-teal-700 text-white'
                   } active:scale-95 text-[14px] font-semibold shadow-xs transition-all cursor-pointer flex items-center gap-1.5`}
                 >
                   <Plus size={15} strokeWidth={2.2} />

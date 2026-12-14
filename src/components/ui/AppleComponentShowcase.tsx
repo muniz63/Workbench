@@ -33,7 +33,7 @@ export const AppleComponentShowcase: React.FC = () => {
   const [dialogOpen, setDialogOpen] = useState(false)
 
   return (
-    <Card className="max-w-xl mx-auto my-6 border border-[rgba(16,38,38,0.08)] dark:border-white/10 shadow-lg">
+    <Card className="max-w-xl mx-auto my-6 border border-[rgba(28,29,33,0.08)] dark:border-white/10 shadow-lg">
       <CardHeader>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -50,7 +50,7 @@ export const AppleComponentShowcase: React.FC = () => {
               <DropdownMenuLabel>快捷选项</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => alert('查看详情')}>
-                <Sparkles className="mr-2 h-4 w-4 text-[#176C6B] dark:text-[#5FC4BE]" />
+                <Sparkles className="mr-2 h-4 w-4 text-[#5E6AD2] dark:text-[#828FFF]" />
                 查看详情
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => alert('偏好设置')}>

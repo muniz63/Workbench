@@ -8,7 +8,7 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      'rounded-2xl border border-[rgba(16,38,38,0.08)] bg-[#FDFEFE] p-5 text-[#0F2322] shadow-[0_8px_30px_rgba(0,0,0,0.02)] dark:border-white/[0.08] dark:bg-[#0C0F11] dark:text-[#F2F5F5] dark:shadow-[0_8px_24px_rgba(0,0,0,0.5)]',
+      'rounded-2xl border border-[rgba(28,29,33,0.08)] bg-[#FFFFFF] p-5 text-[#1C1D21] shadow-[0_8px_30px_rgba(0,0,0,0.02)] dark:border-white/[0.08] dark:bg-[#0C0F11] dark:text-[#F1F2F4] dark:shadow-[0_8px_24px_rgba(0,0,0,0.5)]',
       className
     )}
     {...props}
@@ -35,7 +35,7 @@ const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      'text-[17px] font-semibold leading-none tracking-tight text-[#0F2322] dark:text-[#F2F5F5]',
+      'text-[17px] font-semibold leading-none tracking-tight text-[#1C1D21] dark:text-[#F1F2F4]',
       className
     )}
     {...props}
@@ -49,7 +49,7 @@ const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn('text-[13px] text-[#647674] dark:text-[#8FA8A4]', className)}
+    className={cn('text-[13px] text-[#6B7280] dark:text-[#6B7280]', className)}
     {...props}
   />
 ))

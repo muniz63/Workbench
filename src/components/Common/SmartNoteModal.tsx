@@ -60,11 +60,11 @@ const CATEGORY_CONFIGS: Record<SmartItemCategory, {
   task: {
     label: '待办任务',
     icon: CheckSquare,
-    badgeClass: 'bg-teal-50 text-[#176C6B] border-teal-200',
-    dotClass: 'bg-[#176C6B]',
+    badgeClass: 'bg-teal-50 text-[#5E6AD2] border-teal-200',
+    dotClass: 'bg-[#5E6AD2]',
     ringClass: 'ring-teal-100 border-teal-200',
     bgColor: 'bg-teal-50',
-    color: 'text-[#176C6B]',
+    color: 'text-[#5E6AD2]',
   },
   schedule: {
     label: '日程安排',
@@ -358,22 +358,22 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/45 animate-fade-in select-none">
       <div 
-        className="w-full max-w-2xl bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] rounded-2xl shadow-2xl p-6 sm:p-7 flex flex-col max-h-[90vh] overflow-hidden"
+        className="w-full max-w-2xl bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] rounded-2xl shadow-2xl p-6 sm:p-7 flex flex-col max-h-[90vh] overflow-hidden"
         style={{
           boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.8) inset',
         }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-[rgba(16,38,38,0.08)] flex-shrink-0">
+        <div className="flex items-center justify-between pb-4 border-b border-[rgba(28,29,33,0.08)] flex-shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-[#176C6B] flex items-center justify-center text-white shadow-sm shadow-sm">
+            <div className="w-10 h-10 rounded-2xl bg-[#5E6AD2] flex items-center justify-center text-white shadow-sm shadow-sm">
               <Sparkles size={18} strokeWidth={2.2} />
             </div>
             <div>
-              <h2 className="text-[18px] font-semibold text-[#0F2322] tracking-tight flex items-center gap-2">
+              <h2 className="text-[18px] font-semibold text-[#1C1D21] tracking-tight flex items-center gap-2">
                 <span>AI 智能速记</span>
               </h2>
-              <p className="text-[13px] text-[#3A4B4A] mt-0.5">
+              <p className="text-[13px] text-[#43474F] mt-0.5">
                 支持智能识别为 待办任务、日程安排、快速记录（笔记 / 会议 / 灵感）
               </p>
             </div>
@@ -382,7 +382,7 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 text-[#3A4B4A] hover:text-[#0F2322] rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
+            className="p-2 text-[#43474F] hover:text-[#1C1D21] rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -393,11 +393,11 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
           {/* Input Textarea Section */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-[12px] font-medium text-[#3A4B4A] uppercase tracking-wider">
+              <label className="text-[12px] font-medium text-[#43474F] uppercase tracking-wider">
                 原始文字内容
               </label>
               <div className="flex items-center gap-1.5">
-                <span className="text-[11px] text-[#647674]">填入示例:</span>
+                <span className="text-[11px] text-[#6B7280]">填入示例:</span>
                 {QUICK_EXAMPLES.map((ex, i) => (
                   <button
                     key={i}
@@ -406,7 +406,7 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
                       setInputText(ex);
                       triggerParse(ex);
                     }}
-                    className="text-[11px] text-[#176C6B] hover:underline bg-teal-50 px-2 py-0.5 rounded-md cursor-pointer font-medium"
+                    className="text-[11px] text-[#5E6AD2] hover:underline bg-teal-50 px-2 py-0.5 rounded-md cursor-pointer font-medium"
                   >
                     示例 {i + 1}
                   </button>
@@ -428,13 +428,13 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
                 }}
                 placeholder="在此粘贴聊天记录、会议纪要、临时想法、日程或待办... 例如：明天下午3点在A会议室开产品评审会，讨论AI速记；灵感：做个悬浮录音球；周五前提交周报"
                 rows={parsedItems.length > 0 ? 3 : 5}
-                className="w-full px-4 py-3 text-[15px] leading-[24px] rounded-2xl bg-slate-100/80 border border-[rgba(16,38,38,0.08)] focus:bg-[#FDFEFE] focus:border-[#176C6B] focus:ring-3 focus:ring-[#176C6B]/15 transition-all outline-none text-[#0F2322] placeholder:text-[#647674] resize-none font-normal"
+                className="w-full px-4 py-3 text-[15px] leading-[24px] rounded-2xl bg-slate-100/80 border border-[rgba(28,29,33,0.08)] focus:bg-[#FFFFFF] focus:border-[#5E6AD2] focus:ring-3 focus:ring-[#5E6AD2]/15 transition-all outline-none text-[#1C1D21] placeholder:text-[#6B7280] resize-none font-normal"
               />
               <button
                 type="button"
                 onClick={() => triggerParse()}
                 disabled={isParsing || !inputText.trim()}
-                className="absolute right-3 bottom-3 px-3.5 py-1.5 rounded-xl bg-[#176C6B] hover:bg-teal-700 active:scale-95 text-white text-[13px] font-medium shadow-xs flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
+                className="absolute right-3 bottom-3 px-3.5 py-1.5 rounded-xl bg-[#5E6AD2] hover:bg-teal-700 active:scale-95 text-white text-[13px] font-medium shadow-xs flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
               >
                 {isParsing ? (
                   <>
@@ -455,7 +455,7 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
           {ruleFallbackTip && (
             <div className="p-3 rounded-2xl bg-teal-50/70 border border-teal-200/70 text-xs text-blue-800 flex items-center justify-between gap-3 animate-fade-in">
               <div className="flex items-center gap-2">
-                <Sparkles size={14} className="text-[#176C6B] flex-shrink-0" />
+                <Sparkles size={14} className="text-[#5E6AD2] flex-shrink-0" />
                 <span className="text-[11px] leading-relaxed">{ruleFallbackTip}</span>
               </div>
               {onOpenSettings && (
@@ -465,7 +465,7 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
                     onClose();
                     onOpenSettings();
                   }}
-                  className="px-2.5 py-1 text-[11px] font-semibold bg-[#FDFEFE] border border-teal-200 text-[#176C6B] rounded-lg hover:bg-teal-100/50 transition-colors flex-shrink-0 cursor-pointer"
+                  className="px-2.5 py-1 text-[11px] font-semibold bg-[#FFFFFF] border border-teal-200 text-[#5E6AD2] rounded-lg hover:bg-teal-100/50 transition-colors flex-shrink-0 cursor-pointer"
                 >
                   配置 AI 模型
                 </button>
@@ -487,10 +487,10 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
               <div className="p-2 rounded-2xl bg-teal-50/80 border border-teal-100 shadow-xs flex items-center justify-center">
                 <ThinkingOrb state="searching" size={64} theme="light" />
               </div>
-              <div className="text-xs font-bold text-[#0F2322]">
+              <div className="text-xs font-bold text-[#1C1D21]">
                 正在进行多维自然语言理解 (NLU) 分类识别...
               </div>
-              <p className="text-[11px] text-[#647674] max-w-xs">
+              <p className="text-[11px] text-[#6B7280] max-w-xs">
                 正在智能推导相对时间、提取关键主题并分别归类为待办、日程、笔记、会议或灵感
               </p>
             </div>
@@ -507,8 +507,8 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
                     onClick={() => setActiveCategoryFilter('all')}
                     className={`px-2.5 py-1 rounded-lg text-[13px] font-medium transition-all cursor-pointer ${
                       activeCategoryFilter === 'all'
-                        ? 'bg-[#FDFEFE] text-[#0F2322] font-semibold shadow-2xs'
-                        : 'text-[#3A4B4A] hover:text-[#0F2322]'
+                        ? 'bg-[#FFFFFF] text-[#1C1D21] font-semibold shadow-2xs'
+                        : 'text-[#43474F] hover:text-[#1C1D21]'
                     }`}
                   >
                     全部 ({categoryCounts.all})
@@ -525,8 +525,8 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
                         onClick={() => setActiveCategoryFilter(cat)}
                         className={`px-2.5 py-1 rounded-lg text-[13px] font-medium flex items-center gap-1.5 transition-all cursor-pointer ${
                           activeCategoryFilter === cat
-                            ? 'bg-[#FDFEFE] text-[#0F2322] font-semibold shadow-2xs'
-                            : 'text-[#3A4B4A] hover:text-[#0F2322]'
+                            ? 'bg-[#FFFFFF] text-[#1C1D21] font-semibold shadow-2xs'
+                            : 'text-[#43474F] hover:text-[#1C1D21]'
                         }`}
                       >
                         <Icon size={13} />
@@ -541,7 +541,7 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
                   <button
                     type="button"
                     onClick={() => handleAddManualItem('task')}
-                    className="text-[13px] font-medium text-[#176C6B] hover:underline flex items-center gap-1 cursor-pointer"
+                    className="text-[13px] font-medium text-[#5E6AD2] hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     <Plus size={14} />
                     <span>手动补充</span>
@@ -560,8 +560,8 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
                       key={item.id}
                       className={`p-3.5 rounded-2xl border transition-all flex items-start gap-3 select-none ${
                         isChecked
-                          ? `bg-[#FDFEFE] ${cfg.ringClass} shadow-sm ring-1`
-                          : 'bg-slate-50/70 border-[rgba(16,38,38,0.08)] opacity-65'
+                          ? `bg-[#FFFFFF] ${cfg.ringClass} shadow-sm ring-1`
+                          : 'bg-slate-50/70 border-[rgba(28,29,33,0.08)] opacity-65'
                       }`}
                     >
                       {/* Checkbox */}
@@ -569,7 +569,7 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
                         type="checkbox"
                         checked={isChecked}
                         onChange={() => handleToggleSelect(item.id)}
-                        className="w-4 h-4 mt-1 rounded border-[rgba(16,38,38,0.14)] text-[#176C6B] focus:ring-[#176C6B] cursor-pointer accent-[#176C6B]"
+                        className="w-4 h-4 mt-1 rounded border-[rgba(28,29,33,0.14)] text-[#5E6AD2] focus:ring-[#5E6AD2] cursor-pointer accent-[#5E6AD2]"
                       />
 
                       {/* Main Content Area */}
@@ -613,7 +613,7 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
                                 ? '日程事项...'
                                 : '任务名称...'
                             }
-                            className="flex-1 min-w-[140px] text-[15px] font-semibold leading-[24px] text-[#0F2322] bg-transparent border-b border-transparent focus:border-[#176C6B] outline-none pb-0.5 transition-colors"
+                            className="flex-1 min-w-[140px] text-[15px] font-semibold leading-[24px] text-[#1C1D21] bg-transparent border-b border-transparent focus:border-[#5E6AD2] outline-none pb-0.5 transition-colors"
                           />
                         </div>
 
@@ -635,7 +635,7 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
                                   ? '记录详细知识点、备忘资料或随笔正文...'
                                   : '补充任务备注信息 (可选)...'
                               }
-                              className="w-full text-[13px] text-[#3A4B4A] bg-slate-50/80 rounded-xl px-2.5 py-1.5 border border-[rgba(16,38,38,0.08)] focus:bg-[#FDFEFE] focus:border-[#176C6B] outline-none resize-none font-normal leading-relaxed"
+                              className="w-full text-[13px] text-[#43474F] bg-slate-50/80 rounded-xl px-2.5 py-1.5 border border-[rgba(28,29,33,0.08)] focus:bg-[#FFFFFF] focus:border-[#5E6AD2] outline-none resize-none font-normal leading-relaxed"
                             />
                           </div>
                         )}
@@ -643,19 +643,19 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
                         {/* Controls: Date, Time, Priority, Tags */}
                         <div className="flex flex-wrap items-center gap-2 text-xs pt-0.5">
                           {/* Date */}
-                          <div className="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-xl border border-[rgba(16,38,38,0.08)]">
-                            <Calendar size={13} className="text-[#3A4B4A]" />
+                          <div className="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-xl border border-[rgba(28,29,33,0.08)]">
+                            <Calendar size={13} className="text-[#43474F]" />
                             <input
                               type="date"
                               value={item.date}
                               onChange={(e) => handleUpdateItemField(item.id, 'date', e.target.value)}
-                              className="text-[12px] font-mono tabular-nums bg-transparent outline-none cursor-pointer text-[#0F2322]"
+                              className="text-[12px] font-mono tabular-nums bg-transparent outline-none cursor-pointer text-[#1C1D21]"
                             />
                           </div>
 
                           {/* Time (for task & schedule) */}
-                          <div className="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-xl border border-[rgba(16,38,38,0.08)]">
-                            <Clock size={13} className="text-[#3A4B4A]" />
+                          <div className="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-xl border border-[rgba(28,29,33,0.08)]">
+                            <Clock size={13} className="text-[#43474F]" />
                             <input
                               type="text"
                               value={item.time || ''}
@@ -663,7 +663,7 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
                                 handleUpdateItemField(item.id, 'time', e.target.value || null)
                               }
                               placeholder={item.category === 'schedule' ? '全天或 14:00' : '开始时间'}
-                              className="text-[12px] font-mono tabular-nums bg-transparent outline-none cursor-pointer text-[#0F2322] w-20"
+                              className="text-[12px] font-mono tabular-nums bg-transparent outline-none cursor-pointer text-[#1C1D21] w-20"
                             />
                           </div>
 
@@ -681,7 +681,7 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
                                   ? 'bg-orange-50 text-orange-600 border-orange-200'
                                   : item.priority === 'p3'
                                   ? 'bg-teal-50 text-teal-700 border-teal-200'
-                                  : 'bg-slate-100 text-[#3A4B4A] border-[rgba(16,38,38,0.08)]'
+                                  : 'bg-slate-100 text-[#43474F] border-[rgba(28,29,33,0.08)]'
                               }`}
                             >
                               <option value="p1">P1 紧急</option>
@@ -697,7 +697,7 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
                               {item.tags.map((tag, tagIdx) => (
                                 <span
                                   key={tagIdx}
-                                  className="text-[11px] font-medium bg-slate-100 border border-[rgba(16,38,38,0.08)] text-[#3A4B4A] px-2 py-0.5 rounded-lg flex items-center gap-0.5"
+                                  className="text-[11px] font-medium bg-slate-100 border border-[rgba(28,29,33,0.08)] text-[#43474F] px-2 py-0.5 rounded-lg flex items-center gap-0.5"
                                 >
                                   <span>#{tag}</span>
                                 </span>
@@ -711,7 +711,7 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleDeleteItem(item.id)}
-                        className="p-1.5 text-[#647674] hover:text-rose-500 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer"
+                        className="p-1.5 text-[#6B7280] hover:text-rose-500 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer"
                         title="移除该项"
                       >
                         <Trash2 size={14} />
@@ -725,11 +725,11 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="pt-3 border-t border-[rgba(16,38,38,0.08)] flex items-center justify-between flex-shrink-0">
-          <div className="text-[13px] text-[#3A4B4A]">
+        <div className="pt-3 border-t border-[rgba(28,29,33,0.08)] flex items-center justify-between flex-shrink-0">
+          <div className="text-[13px] text-[#43474F]">
             {parsedItems.length > 0 ? (
               <span>
-                已选 <strong className="text-[#176C6B] font-semibold tabular-nums">{selectedCount}</strong> / {parsedItems.length} 项
+                已选 <strong className="text-[#5E6AD2] font-semibold tabular-nums">{selectedCount}</strong> / {parsedItems.length} 项
               </span>
             ) : (
               <span>智能识别速记并归类保存</span>
@@ -740,7 +740,7 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-[14px] font-medium text-[#3A4B4A] hover:text-[#0F2322] hover:bg-slate-100 rounded-xl transition-all cursor-pointer"
+              className="px-4 py-2 text-[14px] font-medium text-[#43474F] hover:text-[#1C1D21] hover:bg-slate-100 rounded-xl transition-all cursor-pointer"
             >
               取消
             </button>
@@ -748,7 +748,7 @@ export const SmartNoteModal: React.FC<SmartNoteModalProps> = ({
               type="button"
               onClick={handleConfirmAdd}
               disabled={isSubmitting || selectedCount === 0}
-              className="px-5 py-2.5 rounded-xl bg-[#176C6B] hover:bg-teal-700 text-white text-[14px] font-medium shadow-md shadow-sm active:scale-95 transition-all cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
+              className="px-5 py-2.5 rounded-xl bg-[#5E6AD2] hover:bg-teal-700 text-white text-[14px] font-medium shadow-md shadow-sm active:scale-95 transition-all cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
             >
               <Check size={15} strokeWidth={2.5} />
               <span>{isSubmitting ? '正在归类创建...' : `一键归类创建 (${selectedCount})`}</span>

@@ -18,88 +18,88 @@ const formatDateDisplay = (dateStr: string) => {
 
 export const RightSidebar: FC<RightSidebarProps> = ({ selectedDate }) => {
   return (
-    <aside className="w-[320px] bg-[#FDFEFE] h-screen flex flex-col border-l border-[#F0F0F5] overflow-y-auto p-5 gap-5 shrink-0">
+    <aside className="w-[320px] bg-[#FFFFFF] h-screen flex flex-col border-l border-[#F0F0F5] overflow-y-auto p-5 gap-5 shrink-0">
       {/* Quick Notes Section */}
-      <div className="bg-[#FDFEFE] rounded-2xl flex flex-col gap-4">
+      <div className="bg-[#FFFFFF] rounded-2xl flex flex-col gap-4">
         <div className="flex justify-between items-center">
-          <h2 className="font-bold text-[#0F2322]">快速记录</h2>
-          <button className="text-sm text-[#647674] hover:text-[#3A4B4A] transition-colors">
+          <h2 className="font-bold text-[#1C1D21]">快速记录</h2>
+          <button className="text-sm text-[#6B7280] hover:text-[#43474F] transition-colors">
             全部记录 &gt;
           </button>
         </div>
         
         <div className="bg-transparent rounded-xl p-4 flex flex-col gap-2">
-          <p className="italic text-[#3A4B4A] text-sm leading-relaxed">
+          <p className="italic text-[#43474F] text-sm leading-relaxed">
             "设计的本质是解决问题，而非追求形式的美。"
           </p>
-          <p className="text-xs text-[#647674] self-end">
+          <p className="text-xs text-[#6B7280] self-end">
             —— 刚刚
           </p>
         </div>
         
         <div className="flex justify-between items-center mt-1">
-          <button className="w-10 h-10 rounded-full bg-transparent flex items-center justify-center text-[#647674] hover:bg-slate-100 transition-colors">
+          <button className="w-10 h-10 rounded-full bg-transparent flex items-center justify-center text-[#6B7280] hover:bg-slate-100 transition-colors">
             <Camera size={18} />
           </button>
-          <button className="w-10 h-10 rounded-full bg-transparent flex items-center justify-center text-[#647674] hover:bg-slate-100 transition-colors">
+          <button className="w-10 h-10 rounded-full bg-transparent flex items-center justify-center text-[#6B7280] hover:bg-slate-100 transition-colors">
             <Mic size={18} />
           </button>
-          <button className="w-10 h-10 rounded-full bg-transparent flex items-center justify-center text-[#647674] hover:bg-slate-100 transition-colors">
+          <button className="w-10 h-10 rounded-full bg-transparent flex items-center justify-center text-[#6B7280] hover:bg-slate-100 transition-colors">
             <Type size={18} />
           </button>
-          <button className="w-10 h-10 rounded-full bg-transparent flex items-center justify-center text-[#647674] hover:bg-slate-100 transition-colors">
+          <button className="w-10 h-10 rounded-full bg-transparent flex items-center justify-center text-[#6B7280] hover:bg-slate-100 transition-colors">
             <Pen size={18} />
           </button>
         </div>
       </div>
 
       {/* Daily Schedule Section */}
-      <div className="bg-[#FDFEFE] rounded-2xl flex flex-col gap-4 mt-2">
+      <div className="bg-[#FFFFFF] rounded-2xl flex flex-col gap-4 mt-2">
         <div className="flex justify-between items-center">
-          <h2 className="font-bold text-[#0F2322]">日程安排</h2>
+          <h2 className="font-bold text-[#1C1D21]">日程安排</h2>
           <div className="flex items-center gap-2">
             <button className="bg-teal-500 text-white text-xs px-3 py-1 rounded-full">今日</button>
-            <div className="flex text-[#647674] gap-1">
-              <button className="hover:text-[#3A4B4A] p-1"><ChevronLeft size={16} /></button>
-              <button className="hover:text-[#3A4B4A] p-1"><ChevronRight size={16} /></button>
+            <div className="flex text-[#6B7280] gap-1">
+              <button className="hover:text-[#43474F] p-1"><ChevronLeft size={16} /></button>
+              <button className="hover:text-[#43474F] p-1"><ChevronRight size={16} /></button>
             </div>
           </div>
         </div>
         
-        <div className="text-xs text-[#647674] font-medium">
+        <div className="text-xs text-[#6B7280] font-medium">
           {formatDateDisplay(selectedDate)}
         </div>
         
         <div className="flex flex-col gap-5 mt-2">
           {/* Schedule items */}
           <div className="flex items-start gap-3">
-            <span className="text-sm font-mono text-[#647674] w-10 shrink-0 text-right">全天</span>
+            <span className="text-sm font-mono text-[#6B7280] w-10 shrink-0 text-right">全天</span>
             <div className="w-2 h-2 rounded-full bg-teal-500 mt-1.5 shrink-0"></div>
-            <span className="text-sm text-[#3A4B4A] font-medium">团队建设活动</span>
+            <span className="text-sm text-[#43474F] font-medium">团队建设活动</span>
           </div>
           
           <div className="flex items-start gap-3">
-            <span className="text-sm font-mono text-[#647674] w-10 shrink-0 text-right">10:00</span>
+            <span className="text-sm font-mono text-[#6B7280] w-10 shrink-0 text-right">10:00</span>
             <div className="w-2 h-2 rounded-full bg-teal-500 mt-1.5 shrink-0"></div>
-            <span className="text-sm text-[#3A4B4A] font-medium">项目讨论会议</span>
+            <span className="text-sm text-[#43474F] font-medium">项目讨论会议</span>
           </div>
           
           <div className="flex items-start gap-3">
-            <span className="text-sm font-mono text-[#647674] w-10 shrink-0 text-right">14:00</span>
+            <span className="text-sm font-mono text-[#6B7280] w-10 shrink-0 text-right">14:00</span>
             <div className="w-2 h-2 rounded-full bg-teal-500 mt-1.5 shrink-0"></div>
-            <span className="text-sm text-[#3A4B4A] font-medium">设计评审</span>
+            <span className="text-sm text-[#43474F] font-medium">设计评审</span>
           </div>
           
           <div className="flex items-start gap-3">
-            <span className="text-sm font-mono text-[#647674] w-10 shrink-0 text-right">16:00</span>
+            <span className="text-sm font-mono text-[#6B7280] w-10 shrink-0 text-right">16:00</span>
             <div className="w-2 h-2 rounded-full bg-teal-500 mt-1.5 shrink-0"></div>
-            <span className="text-sm text-[#3A4B4A] font-medium">撰写需求文档</span>
+            <span className="text-sm text-[#43474F] font-medium">撰写需求文档</span>
           </div>
           
           <div className="flex items-start gap-3">
-            <span className="text-sm font-mono text-[#647674] w-10 shrink-0 text-right">19:00</span>
+            <span className="text-sm font-mono text-[#6B7280] w-10 shrink-0 text-right">19:00</span>
             <div className="w-2 h-2 rounded-full bg-green-500 mt-1.5 shrink-0"></div>
-            <span className="text-sm text-[#3A4B4A] font-medium">阅读与学习</span>
+            <span className="text-sm text-[#43474F] font-medium">阅读与学习</span>
           </div>
         </div>
       </div>

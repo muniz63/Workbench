@@ -47,9 +47,9 @@ export const TOOL_ITEMS: ToolItem[] = [
     tag: '核心',
     description: '快捷倒计时与全屏时钟看板',
     icon: Clock,
-    badgeBg: 'bg-[#176C6B]',
-    iconBoxBg: 'bg-teal-50 text-[#176C6B]',
-    accentColor: 'text-[#176C6B]',
+    badgeBg: 'bg-[#5E6AD2]',
+    iconBoxBg: 'bg-teal-50 text-[#5E6AD2]',
+    accentColor: 'text-[#5E6AD2]',
     cardBg: 'hover:border-teal-300',
   },
   {
@@ -242,15 +242,15 @@ export const ToolsView: React.FC = () => {
       <div className="flex flex-col gap-6 w-full max-w-6xl mx-auto pb-12 animate-fadeIn select-none text-left">
         {/* Top Breadcrumb Navigation */}
         <div className={`flex items-center justify-between p-4 rounded-2xl shadow-xs border ${
-          isOledTheme ? 'bg-[#0C0F11]/90 border-white/10' : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)]'
+          isOledTheme ? 'bg-[#0C0F11]/90 border-white/10' : 'bg-[#FFFFFF] border-[rgba(28,29,33,0.08)]'
         }`}>
           <button
             type="button"
             onClick={() => setActiveToolId(null)}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer shadow-2xs border ${
               isOledTheme
-                ? 'bg-[#111417] text-[#8FA8A4] border-white/10 hover:text-[#5FC4BE] hover:border-[#5FC4BE]/40'
-                : 'bg-[#FDFEFE] text-[#3A4B4A] border-[rgba(16,38,38,0.08)] hover:text-[#176C6B] hover:bg-slate-100'
+                ? 'bg-[#111417] text-[#6B7280] border-white/10 hover:text-[#828FFF] hover:border-[#828FFF]/40'
+                : 'bg-[#FFFFFF] text-[#43474F] border-[rgba(28,29,33,0.08)] hover:text-[#5E6AD2] hover:bg-slate-100'
             }`}
           >
             <ChevronLeft size={16} />
@@ -258,9 +258,9 @@ export const ToolsView: React.FC = () => {
           </button>
 
           <div className="flex items-center gap-2">
-            <span className={`text-xs font-medium ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#647674]'}`}>工具箱</span>
-            <span className={`text-xs ${isOledTheme ? 'text-white/20' : 'text-[#8FA8A4]'}`}>/</span>
-            <span className={`text-xs font-bold ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>时钟与倒计时</span>
+            <span className={`text-xs font-medium ${isOledTheme ? 'text-[#6B7280]' : 'text-[#6B7280]'}`}>工具箱</span>
+            <span className={`text-xs ${isOledTheme ? 'text-white/20' : 'text-[#6B7280]'}`}>/</span>
+            <span className={`text-xs font-bold ${isOledTheme ? 'text-[#F1F2F4]' : 'text-[#1C1D21]'}`}>时钟与倒计时</span>
           </div>
 
           <div className="w-28 text-right">
@@ -281,46 +281,46 @@ export const ToolsView: React.FC = () => {
         <div className={`rounded-2xl p-6 border shadow-sm relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-6 ${
           isOledTheme
             ? 'bg-[#0C0F11]/90 border-white/10'
-            : 'liquid-glass-hero border-[rgba(16,38,38,0.08)]'
+            : 'liquid-glass-hero border-[rgba(28,29,33,0.08)]'
         }`}>
           <div className="flex items-center gap-4">
             <div className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-md flex-shrink-0 ${
               isOledTheme
-                ? 'bg-[#5FC4BE]/15 text-[#5FC4BE] border border-[#5FC4BE]/30 shadow-[#5FC4BE]/10'
-                : 'bg-[#176C6B] text-white shadow-sm'
+                ? 'bg-[#828FFF]/15 text-[#828FFF] border border-[#828FFF]/30 shadow-[#828FFF]/10'
+                : 'bg-[#5E6AD2] text-white shadow-sm'
             }`}>
               <Clock size={28} strokeWidth={1.75} />
             </div>
             <div>
-              <div className={`text-xs font-semibold ${isOledTheme ? 'text-[#5FC4BE]' : 'text-[#176C6B]'}`}>当前标准时间</div>
+              <div className={`text-xs font-semibold ${isOledTheme ? 'text-[#828FFF]' : 'text-[#5E6AD2]'}`}>当前标准时间</div>
               <div className={`text-3xl sm:text-4xl font-bold font-mono tracking-tight mt-0.5 ${
-                isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'
+                isOledTheme ? 'text-[#F1F2F4]' : 'text-[#1C1D21]'
               }`}>
                 {hoursStr}:{minutesStr}
-                <span className={`text-xl sm:text-2xl font-normal ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#647674]'}`}>:{secondsStr}</span>
+                <span className={`text-xl sm:text-2xl font-normal ${isOledTheme ? 'text-[#6B7280]' : 'text-[#6B7280]'}`}>:{secondsStr}</span>
               </div>
-              <div className={`text-xs mt-1 font-medium ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#647674]'}`}>
+              <div className={`text-xs mt-1 font-medium ${isOledTheme ? 'text-[#6B7280]' : 'text-[#6B7280]'}`}>
                 {formatChineseDate(formatLocalDate(currentTime))}
               </div>
             </div>
           </div>
 
           <div className={`flex items-center gap-3 md:border-l md:pl-6 ${
-            isOledTheme ? 'md:border-white/10' : 'md:border-[rgba(16,38,38,0.08)]'
+            isOledTheme ? 'md:border-white/10' : 'md:border-[rgba(28,29,33,0.08)]'
           }`}>
             <div className={`p-3 rounded-2xl border shadow-2xs text-left ${
               isOledTheme
                 ? 'bg-[#111417]/80 border-white/10'
-                : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)]'
+                : 'bg-[#FFFFFF] border-[rgba(28,29,33,0.08)]'
             }`}>
               <div className={`flex items-center gap-1.5 text-xs font-semibold ${
-                isOledTheme ? 'text-[#F2F5F5]' : 'text-[#3A4B4A]'
+                isOledTheme ? 'text-[#F1F2F4]' : 'text-[#43474F]'
               }`}>
-                <Info size={13} className={isOledTheme ? 'text-[#5FC4BE]' : 'text-[#176C6B]'} />
+                <Info size={13} className={isOledTheme ? 'text-[#828FFF]' : 'text-[#5E6AD2]'} />
                 <span>独立运行保障</span>
               </div>
               <p className={`text-[11px] mt-0.5 max-w-xs leading-relaxed ${
-                isOledTheme ? 'text-[#8FA8A4]' : 'text-[#647674]'
+                isOledTheme ? 'text-[#6B7280]' : 'text-[#6B7280]'
               }`}>
                 点击开始后，您可以返回列表或切换到待办、日报等任意页面，倒计时将在后台持续运行并在结束时发出提示音
               </p>
@@ -334,7 +334,7 @@ export const ToolsView: React.FC = () => {
           <div className={`lg:col-span-2 rounded-2xl p-8 border shadow-sm flex flex-col items-center justify-center relative ${
             isOledTheme
               ? 'bg-[#0C0F11]/90 border-white/10'
-              : 'liquid-glass-card border-[rgba(16,38,38,0.08)]'
+              : 'liquid-glass-card border-[rgba(28,29,33,0.08)]'
           }`}>
             {/* Sound Toggle */}
             <button
@@ -343,11 +343,11 @@ export const ToolsView: React.FC = () => {
               title={soundEnabled ? '已开启提示音（点击静音）' : '已静音（点击开启提示音）'}
               className={`absolute top-6 right-6 p-2 rounded-xl transition-colors cursor-pointer ${
                 isOledTheme
-                  ? 'text-[#8FA8A4] hover:text-[#F2F5F5] hover:bg-[#111417]'
-                  : 'text-[#647674] hover:text-[#3A4B4A] hover:bg-slate-100'
+                  ? 'text-[#6B7280] hover:text-[#F1F2F4] hover:bg-[#111417]'
+                  : 'text-[#6B7280] hover:text-[#43474F] hover:bg-slate-100'
               }`}
             >
-              {soundEnabled ? <Volume2 size={18} className={isOledTheme ? 'text-[#5FC4BE]' : 'text-[#176C6B]'} /> : <VolumeX size={18} />}
+              {soundEnabled ? <Volume2 size={18} className={isOledTheme ? 'text-[#828FFF]' : 'text-[#5E6AD2]'} /> : <VolumeX size={18} />}
             </button>
 
             {/* Circular Progress Ring */}
@@ -367,7 +367,7 @@ export const ToolsView: React.FC = () => {
                   cy="100"
                   r="90"
                   fill="none"
-                  stroke={isOledTheme ? '#5FC4BE' : '#176C6B'}
+                  stroke={isOledTheme ? '#828FFF' : '#5E6AD2'}
                   strokeWidth="8"
                   strokeDasharray="565.48"
                   strokeDashoffset={strokeDashoffset}
@@ -383,12 +383,12 @@ export const ToolsView: React.FC = () => {
                   </div>
                 )}
                 <span className={`text-5xl font-bold font-mono tracking-tight relative z-10 ${
-                  isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'
+                  isOledTheme ? 'text-[#F1F2F4]' : 'text-[#1C1D21]'
                 }`}>
                   {countFormatted}
                 </span>
                 <span className={`text-xs font-medium mt-2 relative z-10 flex items-center gap-1.5 ${
-                  isOledTheme ? 'text-[#8FA8A4]' : 'text-[#647674]'
+                  isOledTheme ? 'text-[#6B7280]' : 'text-[#6B7280]'
                 }`}>
                   {isRunning && !isPaused && (
                     <ThinkingOrb state="working" size={20} theme={isOledTheme ? 'dark' : 'light'} />
@@ -414,8 +414,8 @@ export const ToolsView: React.FC = () => {
                 title="重置计时"
                 className={`p-3 rounded-2xl active:scale-95 transition-all cursor-pointer ${
                   isOledTheme
-                    ? 'bg-[#111417] text-[#8FA8A4] border border-white/10 hover:text-[#F2F5F5] hover:bg-[#181C20]'
-                    : 'bg-slate-100 text-[#3A4B4A] hover:bg-slate-200'
+                    ? 'bg-[#111417] text-[#6B7280] border border-white/10 hover:text-[#F1F2F4] hover:bg-[#181C20]'
+                    : 'bg-slate-100 text-[#43474F] hover:bg-slate-200'
                 }`}
               >
                 <RotateCcw size={18} />
@@ -433,8 +433,8 @@ export const ToolsView: React.FC = () => {
                   }}
                   className={`flex items-center gap-2 px-8 py-3 rounded-2xl text-sm font-semibold active:scale-95 transition-all cursor-pointer shadow-md ${
                     isOledTheme
-                      ? 'bg-[#5FC4BE] hover:bg-[#5FC4BE] text-[#050607] shadow-[#5FC4BE]/20'
-                      : 'bg-[#176C6B] hover:bg-[#176C6B] text-white shadow-sm'
+                      ? 'bg-[#828FFF] hover:bg-[#828FFF] text-[#050607] shadow-[#828FFF]/20'
+                      : 'bg-[#5E6AD2] hover:bg-[#5E6AD2] text-white shadow-sm'
                   }`}
                 >
                   <Play size={16} fill="currentColor" />
@@ -457,8 +457,8 @@ export const ToolsView: React.FC = () => {
                 title="增加1分钟"
                 className={`px-3.5 py-3 rounded-2xl text-xs font-bold active:scale-95 transition-all cursor-pointer border ${
                   isOledTheme
-                    ? 'bg-[#5FC4BE]/10 text-[#5FC4BE] border-[#5FC4BE]/20 hover:bg-[#5FC4BE]/20'
-                    : 'bg-teal-50 text-[#176C6B] hover:bg-teal-100/80 border-teal-100'
+                    ? 'bg-[#828FFF]/10 text-[#828FFF] border-[#828FFF]/20 hover:bg-[#828FFF]/20'
+                    : 'bg-teal-50 text-[#5E6AD2] hover:bg-teal-100/80 border-teal-100'
                 }`}
               >
                 +1分
@@ -472,10 +472,10 @@ export const ToolsView: React.FC = () => {
             <div className={`rounded-2xl p-5 border shadow-2xs ${
               isOledTheme
                 ? 'bg-[#0C0F11]/90 border-white/10'
-                : 'liquid-glass-card border-[rgba(16,38,38,0.08)]'
+                : 'liquid-glass-card border-[rgba(28,29,33,0.08)]'
             }`}>
-              <h3 className={`text-sm font-bold mb-1 ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>快捷预设计时</h3>
-              <p className={`text-xs mb-3.5 ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#647674]'}`}>轻触即可快速切换时长并立即就绪</p>
+              <h3 className={`text-sm font-bold mb-1 ${isOledTheme ? 'text-[#F1F2F4]' : 'text-[#1C1D21]'}`}>快捷预设计时</h3>
+              <p className={`text-xs mb-3.5 ${isOledTheme ? 'text-[#6B7280]' : 'text-[#6B7280]'}`}>轻触即可快速切换时长并立即就绪</p>
 
               <div className="grid grid-cols-3 gap-2.5">
                 {[
@@ -498,15 +498,15 @@ export const ToolsView: React.FC = () => {
                       className={`flex flex-col items-center justify-center p-3 rounded-2xl border transition-all cursor-pointer text-center ${
                         isOledTheme
                           ? isCurrent
-                            ? 'bg-[#5FC4BE]/15 border-[#5FC4BE] text-[#5FC4BE] font-bold shadow-2xs'
-                            : 'bg-[#111417] border-white/10 text-[#8FA8A4] hover:text-[#F2F5F5] hover:border-white/20'
+                            ? 'bg-[#828FFF]/15 border-[#828FFF] text-[#828FFF] font-bold shadow-2xs'
+                            : 'bg-[#111417] border-white/10 text-[#6B7280] hover:text-[#F1F2F4] hover:border-white/20'
                           : isCurrent
-                            ? 'bg-[#176C6B]/10 border-[#176C6B] text-[#176C6B] font-bold shadow-2xs'
-                            : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] text-[#3A4B4A] hover:bg-[#FDFEFE] hover:border-[rgba(16,38,38,0.14)]'
+                            ? 'bg-[#5E6AD2]/10 border-[#5E6AD2] text-[#5E6AD2] font-bold shadow-2xs'
+                            : 'bg-[#FFFFFF] border-[rgba(28,29,33,0.08)] text-[#43474F] hover:bg-[#FFFFFF] hover:border-[rgba(28,29,33,0.14)]'
                       }`}
                     >
                       <span className="text-sm font-semibold">{preset.label}</span>
-                      <span className={`text-[10px] mt-0.5 ${isOledTheme ? 'text-[#8FA8A4]/80' : 'text-[#647674]'}`}>{preset.desc}</span>
+                      <span className={`text-[10px] mt-0.5 ${isOledTheme ? 'text-[#6B7280]/80' : 'text-[#6B7280]'}`}>{preset.desc}</span>
                     </button>
                   );
                 })}
@@ -517,15 +517,15 @@ export const ToolsView: React.FC = () => {
             <div className={`rounded-2xl p-5 border shadow-2xs ${
               isOledTheme
                 ? 'bg-[#0C0F11]/90 border-white/10'
-                : 'liquid-glass-card border-[rgba(16,38,38,0.08)]'
+                : 'liquid-glass-card border-[rgba(28,29,33,0.08)]'
             }`}>
-              <h3 className={`text-sm font-bold mb-1 ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>自定义倒计时时长</h3>
-              <p className={`text-xs mb-3.5 ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#647674]'}`}>设定任意分钟与秒数</p>
+              <h3 className={`text-sm font-bold mb-1 ${isOledTheme ? 'text-[#F1F2F4]' : 'text-[#1C1D21]'}`}>自定义倒计时时长</h3>
+              <p className={`text-xs mb-3.5 ${isOledTheme ? 'text-[#6B7280]' : 'text-[#6B7280]'}`}>设定任意分钟与秒数</p>
 
               <form onSubmit={handleApplyCustom} className="flex flex-col gap-3">
                 <div className="flex items-center gap-2">
                   <div className={`flex-1 flex items-center border rounded-xl px-3 py-2 ${
-                    isOledTheme ? 'bg-[#080A0C] border-white/10' : 'bg-transparent border-[rgba(16,38,38,0.08)]'
+                    isOledTheme ? 'bg-[#080A0C] border-white/10' : 'bg-transparent border-[rgba(28,29,33,0.08)]'
                   }`}>
                     <input
                       type="number"
@@ -534,16 +534,16 @@ export const ToolsView: React.FC = () => {
                       value={customMinutes}
                       onChange={(e) => setCustomMinutes(e.target.value)}
                       className={`w-full text-sm font-mono font-bold bg-transparent focus:outline-none ${
-                        isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'
+                        isOledTheme ? 'text-[#F1F2F4]' : 'text-[#1C1D21]'
                       }`}
                     />
-                    <span className={`text-xs font-medium ml-1 ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#647674]'}`}>分</span>
+                    <span className={`text-xs font-medium ml-1 ${isOledTheme ? 'text-[#6B7280]' : 'text-[#6B7280]'}`}>分</span>
                   </div>
 
-                  <span className={`font-bold ${isOledTheme ? 'text-white/30' : 'text-[#647674]'}`}>:</span>
+                  <span className={`font-bold ${isOledTheme ? 'text-white/30' : 'text-[#6B7280]'}`}>:</span>
 
                   <div className={`flex-1 flex items-center border rounded-xl px-3 py-2 ${
-                    isOledTheme ? 'bg-[#080A0C] border-white/10' : 'bg-transparent border-[rgba(16,38,38,0.08)]'
+                    isOledTheme ? 'bg-[#080A0C] border-white/10' : 'bg-transparent border-[rgba(28,29,33,0.08)]'
                   }`}>
                     <input
                       type="number"
@@ -552,10 +552,10 @@ export const ToolsView: React.FC = () => {
                       value={customSeconds}
                       onChange={(e) => setCustomSeconds(e.target.value)}
                       className={`w-full text-sm font-mono font-bold bg-transparent focus:outline-none ${
-                        isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'
+                        isOledTheme ? 'text-[#F1F2F4]' : 'text-[#1C1D21]'
                       }`}
                     />
-                    <span className={`text-xs font-medium ml-1 ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#647674]'}`}>秒</span>
+                    <span className={`text-xs font-medium ml-1 ${isOledTheme ? 'text-[#6B7280]' : 'text-[#6B7280]'}`}>秒</span>
                   </div>
                 </div>
 
@@ -563,7 +563,7 @@ export const ToolsView: React.FC = () => {
                   type="submit"
                   className={`w-full py-2.5 rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer ${
                     isOledTheme
-                      ? 'bg-[#5FC4BE] hover:bg-[#5FC4BE] text-[#050607]'
+                      ? 'bg-[#828FFF] hover:bg-[#828FFF] text-[#050607]'
                       : 'bg-slate-800 hover:bg-slate-900 text-white'
                   }`}
                 >
@@ -583,15 +583,15 @@ export const ToolsView: React.FC = () => {
       <div className="flex flex-col gap-6 w-full max-w-6xl mx-auto pb-12 animate-fadeIn select-none text-left">
         {/* Top Breadcrumb Navigation */}
         <div className={`flex items-center justify-between p-4 rounded-2xl shadow-xs border ${
-          isOledTheme ? 'bg-[#0C0F11]/90 border-white/10' : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)]'
+          isOledTheme ? 'bg-[#0C0F11]/90 border-white/10' : 'bg-[#FFFFFF] border-[rgba(28,29,33,0.08)]'
         }`}>
           <button
             type="button"
             onClick={() => setActiveToolId(null)}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer shadow-2xs border ${
               isOledTheme
-                ? 'bg-[#111417] text-[#8FA8A4] border-white/10 hover:text-[#5FC4BE] hover:border-[#5FC4BE]/40'
-                : 'bg-[#FDFEFE] text-[#3A4B4A] border-[rgba(16,38,38,0.08)] hover:text-[#176C6B] hover:bg-slate-100'
+                ? 'bg-[#111417] text-[#6B7280] border-white/10 hover:text-[#828FFF] hover:border-[#828FFF]/40'
+                : 'bg-[#FFFFFF] text-[#43474F] border-[rgba(28,29,33,0.08)] hover:text-[#5E6AD2] hover:bg-slate-100'
             }`}
           >
             <ChevronLeft size={16} />
@@ -599,9 +599,9 @@ export const ToolsView: React.FC = () => {
           </button>
 
           <div className="flex items-center gap-2">
-            <span className={`text-xs font-medium ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#647674]'}`}>工具箱</span>
-            <span className={`text-xs ${isOledTheme ? 'text-white/20' : 'text-[#8FA8A4]'}`}>/</span>
-            <span className={`text-xs font-bold ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>快速翻译</span>
+            <span className={`text-xs font-medium ${isOledTheme ? 'text-[#6B7280]' : 'text-[#6B7280]'}`}>工具箱</span>
+            <span className={`text-xs ${isOledTheme ? 'text-white/20' : 'text-[#6B7280]'}`}>/</span>
+            <span className={`text-xs font-bold ${isOledTheme ? 'text-[#F1F2F4]' : 'text-[#1C1D21]'}`}>快速翻译</span>
           </div>
 
           <div className="w-28 text-right"></div>
@@ -609,19 +609,19 @@ export const ToolsView: React.FC = () => {
 
         {/* Workspace Card */}
         <div className={`rounded-2xl p-6 border shadow-sm ${
-          isOledTheme ? 'bg-[#0C0F11]/90 border-white/10' : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)]'
+          isOledTheme ? 'bg-[#0C0F11]/90 border-white/10' : 'bg-[#FFFFFF] border-[rgba(28,29,33,0.08)]'
         }`}>
-          <div className={`flex items-center gap-3.5 mb-6 pb-4 border-b ${isOledTheme ? 'border-white/10' : 'border-[rgba(16,38,38,0.08)]'}`}>
+          <div className={`flex items-center gap-3.5 mb-6 pb-4 border-b ${isOledTheme ? 'border-white/10' : 'border-[rgba(28,29,33,0.08)]'}`}>
             <div className={`w-12 h-12 rounded-2xl border flex items-center justify-center ${
-              isOledTheme ? 'bg-[#5FC4BE]/15 text-[#5FC4BE] border-[#5FC4BE]/30' : 'bg-sky-50 text-sky-600 border-sky-200'
+              isOledTheme ? 'bg-[#828FFF]/15 text-[#828FFF] border-[#828FFF]/30' : 'bg-sky-50 text-sky-600 border-sky-200'
             }`}>
               <Languages size={24} strokeWidth={1.8} />
             </div>
             <div>
-              <h2 className={`text-lg font-bold ${isOledTheme ? 'text-white' : 'text-[#0F2322]'}`}>
+              <h2 className={`text-lg font-bold ${isOledTheme ? 'text-white' : 'text-[#1C1D21]'}`}>
                 快速翻译
               </h2>
-              <p className={`text-xs mt-0.5 ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#647674]'}`}>
+              <p className={`text-xs mt-0.5 ${isOledTheme ? 'text-[#6B7280]' : 'text-[#6B7280]'}`}>
                 支持中英双向即时互译，输入文本后点击翻译或快捷键进行解析
               </p>
             </div>
@@ -630,7 +630,7 @@ export const ToolsView: React.FC = () => {
           <div className="flex flex-col gap-4 max-w-3xl mx-auto">
             {/* Direction Switcher */}
             <div className={`flex items-center justify-between p-3 rounded-2xl border ${
-              isOledTheme ? 'bg-[#111417] border-white/10 text-[#F2F5F5]' : 'bg-transparent border-[rgba(16,38,38,0.08)] text-[#3A4B4A]'
+              isOledTheme ? 'bg-[#111417] border-white/10 text-[#F1F2F4]' : 'bg-transparent border-[rgba(28,29,33,0.08)] text-[#43474F]'
             }`}>
               <span className="text-xs font-bold">
                 {transLang === 'zh-en' ? '中文 (简体)' : 'English (英文)'}
@@ -644,8 +644,8 @@ export const ToolsView: React.FC = () => {
                 }}
                 className={`px-3 py-1 text-xs font-semibold rounded-xl border shadow-2xs flex items-center gap-1.5 transition-colors cursor-pointer ${
                   isOledTheme
-                    ? 'bg-[#080A0C] hover:bg-[#5FC4BE] text-[#8FA8A4] hover:text-[#050607] border-white/10'
-                    : 'bg-[#FDFEFE] hover:bg-slate-100 text-[#3A4B4A] border-[rgba(16,38,38,0.08)]'
+                    ? 'bg-[#080A0C] hover:bg-[#828FFF] text-[#6B7280] hover:text-[#050607] border-white/10'
+                    : 'bg-[#FFFFFF] hover:bg-slate-100 text-[#43474F] border-[rgba(28,29,33,0.08)]'
                 }`}
               >
                 <ArrowRightLeft size={13} />
@@ -665,8 +665,8 @@ export const ToolsView: React.FC = () => {
                 placeholder={transLang === 'zh-en' ? '输入要翻译的中文内容...' : 'Type English text here to translate...'}
                 className={`w-full p-4 text-xs rounded-2xl border transition-all outline-none shadow-xs resize-none ${
                   isOledTheme
-                    ? 'bg-[#080A0C] border-white/10 text-white placeholder:text-[#8FA8A4] focus:border-[#5FC4BE]'
-                    : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] text-[#0F2322] focus:border-[#176C6B]'
+                    ? 'bg-[#080A0C] border-white/10 text-white placeholder:text-[#6B7280] focus:border-[#828FFF]'
+                    : 'bg-[#FFFFFF] border-[rgba(28,29,33,0.08)] text-[#1C1D21] focus:border-[#5E6AD2]'
                 }`}
               />
             </div>
@@ -676,7 +676,7 @@ export const ToolsView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => { setTransInput(''); setTransOutput(''); }}
-                className={`text-xs cursor-pointer ${isOledTheme ? 'text-[#8FA8A4] hover:text-white' : 'text-[#647674] hover:text-[#3A4B4A]'}`}
+                className={`text-xs cursor-pointer ${isOledTheme ? 'text-[#6B7280] hover:text-white' : 'text-[#6B7280] hover:text-[#43474F]'}`}
               >
                 清空内容
               </button>
@@ -684,7 +684,7 @@ export const ToolsView: React.FC = () => {
                 type="button"
                 onClick={handleRunTranslate}
                 disabled={isTranslating || !transInput.trim()}
-                className="px-6 py-2 rounded-xl bg-[#176C6B] hover:bg-teal-700 disabled:opacity-50 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer flex items-center gap-2"
+                className="px-6 py-2 rounded-xl bg-[#5E6AD2] hover:bg-teal-700 disabled:opacity-50 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer flex items-center gap-2"
               >
                 {isTranslating ? <span>翻译中...</span> : <span>立即翻译</span>}
               </button>
@@ -693,17 +693,17 @@ export const ToolsView: React.FC = () => {
             {/* Result Box */}
             {transOutput && (
               <div className={`p-4 rounded-2xl border mt-2 ${
-                isOledTheme ? 'bg-[#5FC4BE]/10 border-[#5FC4BE]/20 text-white' : 'bg-sky-50/70 border-sky-200 text-[#0F2322]'
+                isOledTheme ? 'bg-[#828FFF]/10 border-[#828FFF]/20 text-white' : 'bg-sky-50/70 border-sky-200 text-[#1C1D21]'
               }`}>
                 <div className="flex items-center justify-between mb-2">
-                  <span className={`text-xs font-bold ${isOledTheme ? 'text-[#5FC4BE]' : 'text-sky-800'}`}>翻译结果</span>
+                  <span className={`text-xs font-bold ${isOledTheme ? 'text-[#828FFF]' : 'text-sky-800'}`}>翻译结果</span>
                   <button
                     type="button"
                     onClick={handleCopyTrans}
                     className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg border shadow-2xs flex items-center gap-1 cursor-pointer transition-colors ${
                       isOledTheme
-                        ? 'bg-[#111417] text-[#5FC4BE] border-white/10 hover:bg-[#5FC4BE] hover:text-[#050607]'
-                        : 'bg-[#FDFEFE] hover:bg-sky-100 text-sky-700 border-sky-200'
+                        ? 'bg-[#111417] text-[#828FFF] border-white/10 hover:bg-[#828FFF] hover:text-[#050607]'
+                        : 'bg-[#FFFFFF] hover:bg-sky-100 text-sky-700 border-sky-200'
                     }`}
                   >
                     {copiedTrans ? <Check size={12} className="text-emerald-500" /> : <Copy size={12} />}
@@ -727,15 +727,15 @@ export const ToolsView: React.FC = () => {
       <div className="flex flex-col gap-6 w-full max-w-6xl mx-auto pb-12 animate-fadeIn select-none text-left">
         {/* Top Breadcrumb Navigation */}
         <div className={`flex items-center justify-between p-4 rounded-2xl shadow-xs border ${
-          isOledTheme ? 'bg-[#0C0F11]/90 border-white/10' : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)]'
+          isOledTheme ? 'bg-[#0C0F11]/90 border-white/10' : 'bg-[#FFFFFF] border-[rgba(28,29,33,0.08)]'
         }`}>
           <button
             type="button"
             onClick={() => setActiveToolId(null)}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer shadow-2xs border ${
               isOledTheme
-                ? 'bg-[#111417] text-[#8FA8A4] border-white/10 hover:text-[#5FC4BE] hover:border-[#5FC4BE]/40'
-                : 'bg-[#FDFEFE] text-[#3A4B4A] border-[rgba(16,38,38,0.08)] hover:text-[#176C6B] hover:bg-slate-100'
+                ? 'bg-[#111417] text-[#6B7280] border-white/10 hover:text-[#828FFF] hover:border-[#828FFF]/40'
+                : 'bg-[#FFFFFF] text-[#43474F] border-[rgba(28,29,33,0.08)] hover:text-[#5E6AD2] hover:bg-slate-100'
             }`}
           >
             <ChevronLeft size={16} />
@@ -743,9 +743,9 @@ export const ToolsView: React.FC = () => {
           </button>
 
           <div className="flex items-center gap-2">
-            <span className={`text-xs font-medium ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#647674]'}`}>工具箱</span>
-            <span className={`text-xs ${isOledTheme ? 'text-white/20' : 'text-[#8FA8A4]'}`}>/</span>
-            <span className={`text-xs font-bold ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>便携计算器</span>
+            <span className={`text-xs font-medium ${isOledTheme ? 'text-[#6B7280]' : 'text-[#6B7280]'}`}>工具箱</span>
+            <span className={`text-xs ${isOledTheme ? 'text-white/20' : 'text-[#6B7280]'}`}>/</span>
+            <span className={`text-xs font-bold ${isOledTheme ? 'text-[#F1F2F4]' : 'text-[#1C1D21]'}`}>便携计算器</span>
           </div>
 
           <div className="w-28 text-right"></div>
@@ -753,19 +753,19 @@ export const ToolsView: React.FC = () => {
 
         {/* Workspace Card */}
         <div className={`rounded-2xl p-6 border shadow-sm max-w-md mx-auto w-full ${
-          isOledTheme ? 'bg-[#0C0F11]/90 border-white/10' : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)]'
+          isOledTheme ? 'bg-[#0C0F11]/90 border-white/10' : 'bg-[#FFFFFF] border-[rgba(28,29,33,0.08)]'
         }`}>
-          <div className={`flex items-center gap-3.5 mb-5 pb-3 border-b ${isOledTheme ? 'border-white/10' : 'border-[rgba(16,38,38,0.08)]'}`}>
+          <div className={`flex items-center gap-3.5 mb-5 pb-3 border-b ${isOledTheme ? 'border-white/10' : 'border-[rgba(28,29,33,0.08)]'}`}>
             <div className={`w-11 h-11 rounded-2xl border flex items-center justify-center ${
-              isOledTheme ? 'bg-[#5FC4BE]/15 text-[#5FC4BE] border-[#5FC4BE]/30' : 'bg-emerald-50 text-emerald-600 border-emerald-200'
+              isOledTheme ? 'bg-[#828FFF]/15 text-[#828FFF] border-[#828FFF]/30' : 'bg-emerald-50 text-emerald-600 border-emerald-200'
             }`}>
               <Calculator size={22} strokeWidth={1.8} />
             </div>
             <div>
-              <h2 className={`text-base font-bold ${isOledTheme ? 'text-white' : 'text-[#0F2322]'}`}>
+              <h2 className={`text-base font-bold ${isOledTheme ? 'text-white' : 'text-[#1C1D21]'}`}>
                 便携计算器
               </h2>
-              <p className={`text-xs ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#647674]'}`}>
+              <p className={`text-xs ${isOledTheme ? 'text-[#6B7280]' : 'text-[#6B7280]'}`}>
                 快速四则运算与日常核算辅助
               </p>
             </div>
@@ -773,7 +773,7 @@ export const ToolsView: React.FC = () => {
 
           {/* LCD Display */}
           <div className="bg-slate-900 text-white rounded-2xl p-4 shadow-inner flex flex-col justify-between min-h-[85px] mb-4">
-            <div className="text-xs text-[#647674] font-mono text-right truncate h-4">
+            <div className="text-xs text-[#6B7280] font-mono text-right truncate h-4">
               {calcExpr || '0'}
             </div>
             <div className="text-3xl font-bold font-mono text-right truncate text-emerald-400">
@@ -785,29 +785,29 @@ export const ToolsView: React.FC = () => {
           <div className="grid grid-cols-4 gap-2.5">
             {[
               { label: 'C', val: 'C', color: 'text-rose-500 bg-rose-50 hover:bg-rose-100' },
-              { label: 'DEL', val: 'DEL', color: 'text-[#3A4B4A] bg-slate-100 hover:bg-slate-200' },
-              { label: '(', val: '(', color: 'text-[#3A4B4A] bg-slate-100 hover:bg-slate-200' },
-              { label: ')', val: ')', color: 'text-[#3A4B4A] bg-slate-100 hover:bg-slate-200' },
+              { label: 'DEL', val: 'DEL', color: 'text-[#43474F] bg-slate-100 hover:bg-slate-200' },
+              { label: '(', val: '(', color: 'text-[#43474F] bg-slate-100 hover:bg-slate-200' },
+              { label: ')', val: ')', color: 'text-[#43474F] bg-slate-100 hover:bg-slate-200' },
 
-              { label: '7', val: '7', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FDFEFE]' : 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-              { label: '8', val: '8', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FDFEFE]' : 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-              { label: '9', val: '9', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FDFEFE]' : 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-              { label: '÷', val: '/', color: 'text-[#176C6B] bg-teal-50 hover:bg-teal-100' },
+              { label: '7', val: '7', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FFFFFF]' : 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+              { label: '8', val: '8', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FFFFFF]' : 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+              { label: '9', val: '9', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FFFFFF]' : 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+              { label: '÷', val: '/', color: 'text-[#5E6AD2] bg-teal-50 hover:bg-teal-100' },
 
-              { label: '4', val: '4', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FDFEFE]' : 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-              { label: '5', val: '5', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FDFEFE]' : 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-              { label: '6', val: '6', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FDFEFE]' : 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-              { label: '×', val: '*', color: 'text-[#176C6B] bg-teal-50 hover:bg-teal-100' },
+              { label: '4', val: '4', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FFFFFF]' : 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+              { label: '5', val: '5', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FFFFFF]' : 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+              { label: '6', val: '6', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FFFFFF]' : 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+              { label: '×', val: '*', color: 'text-[#5E6AD2] bg-teal-50 hover:bg-teal-100' },
 
-              { label: '1', val: '1', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FDFEFE]' : 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-              { label: '2', val: '2', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FDFEFE]' : 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-              { label: '3', val: '3', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FDFEFE]' : 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-              { label: '-', val: '-', color: 'text-[#176C6B] bg-teal-50 hover:bg-teal-100' },
+              { label: '1', val: '1', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FFFFFF]' : 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+              { label: '2', val: '2', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FFFFFF]' : 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+              { label: '3', val: '3', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FFFFFF]' : 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+              { label: '-', val: '-', color: 'text-[#5E6AD2] bg-teal-50 hover:bg-teal-100' },
 
-              { label: '0', val: '0', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FDFEFE]' : 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-              { label: '.', val: '.', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FDFEFE]' : 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-              { label: '=', val: '=', color: 'text-white bg-[#176C6B] hover:bg-teal-700 font-bold shadow-xs' },
-              { label: '+', val: '+', color: 'text-[#176C6B] bg-teal-50 hover:bg-teal-100' },
+              { label: '0', val: '0', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FFFFFF]' : 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+              { label: '.', val: '.', color: isOledTheme ? 'text-white bg-[#111417] border border-white/10 hover:bg-[#FFFFFF]' : 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+              { label: '=', val: '=', color: 'text-white bg-[#5E6AD2] hover:bg-teal-700 font-bold shadow-xs' },
+              { label: '+', val: '+', color: 'text-[#5E6AD2] bg-teal-50 hover:bg-teal-100' },
             ].map((btn) => (
               <button
                 key={btn.label}
@@ -820,11 +820,11 @@ export const ToolsView: React.FC = () => {
             ))}
           </div>
 
-          <div className="flex items-center justify-between pt-4 mt-2 border-t border-[rgba(16,38,38,0.08)]">
+          <div className="flex items-center justify-between pt-4 mt-2 border-t border-[rgba(28,29,33,0.08)]">
             <button
               type="button"
               onClick={handleCopyCalc}
-              className="text-xs text-[#176C6B] hover:underline flex items-center gap-1.5 cursor-pointer font-semibold"
+              className="text-xs text-[#5E6AD2] hover:underline flex items-center gap-1.5 cursor-pointer font-semibold"
             >
               {copiedCalc ? <Check size={13} /> : <Copy size={13} />}
               <span>{copiedCalc ? '已复制运算结果' : '复制运算结果'}</span>
@@ -840,24 +840,24 @@ export const ToolsView: React.FC = () => {
     <div className="flex flex-col gap-6 w-full max-w-7xl mx-auto pb-12 animate-fadeIn select-none text-left">
       {/* 1. Header Toolbar (Identical to FilesView style) */}
       <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl shadow-xs border ${
-        isOledTheme ? 'bg-[#0C0F11]/90 border-white/10' : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)]'
+        isOledTheme ? 'bg-[#0C0F11]/90 border-white/10' : 'bg-[#FFFFFF] border-[rgba(28,29,33,0.08)]'
       }`}>
         <div>
           <div className="flex items-center gap-3">
             <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shadow-md flex-shrink-0 ${
               isOledTheme
-                ? 'bg-[#5FC4BE]/15 text-[#5FC4BE] border border-[#5FC4BE]/30 shadow-[#5FC4BE]/10'
-                : 'bg-[#176C6B] text-white shadow-sm'
+                ? 'bg-[#828FFF]/15 text-[#828FFF] border border-[#828FFF]/30 shadow-[#828FFF]/10'
+                : 'bg-[#5E6AD2] text-white shadow-sm'
             }`}>
               <Wrench size={22} strokeWidth={2.2} />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className={`text-[20px] font-bold tracking-tight leading-[1.3] tracking-tight ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>工具管理</h1>
+                <h1 className={`text-[20px] font-bold tracking-tight leading-[1.3] tracking-tight ${isOledTheme ? 'text-[#F1F2F4]' : 'text-[#1C1D21]'}`}>工具管理</h1>
                 <span className={`px-2.5 py-0.5 text-[13px] font-medium font-mono rounded-full border ${
                   isOledTheme
-                    ? 'bg-[#5FC4BE]/10 text-[#5FC4BE] border-[#5FC4BE]/20'
-                    : 'bg-teal-50 text-[#176C6B] border-teal-200/60'
+                    ? 'bg-[#828FFF]/10 text-[#828FFF] border-[#828FFF]/20'
+                    : 'bg-teal-50 text-[#5E6AD2] border-teal-200/60'
                 }`} style={{ fontVariantNumeric: 'tabular-nums' }}>
                   {TOOL_ITEMS.length} 个工具
                 </span>
@@ -879,7 +879,7 @@ export const ToolsView: React.FC = () => {
         {/* View Mode Switcher */}
         <div className="flex items-center gap-2.5">
           <div className={`flex items-center p-1 rounded-xl border ${
-            isOledTheme ? 'bg-[#111417] border-white/10' : 'bg-slate-100/90 border-[rgba(16,38,38,0.08)]'
+            isOledTheme ? 'bg-[#111417] border-white/10' : 'bg-slate-100/90 border-[rgba(28,29,33,0.08)]'
           }`}>
             <button
               type="button"
@@ -887,11 +887,11 @@ export const ToolsView: React.FC = () => {
               className={`p-1.5 rounded-lg transition-all cursor-pointer ${
                 viewMode === 'grid'
                   ? isOledTheme
-                    ? 'bg-[#5FC4BE]/15 text-[#5FC4BE] font-bold border border-[#5FC4BE]/30'
-                    : 'bg-[#FDFEFE] text-[#176C6B] shadow-2xs font-semibold'
+                    ? 'bg-[#828FFF]/15 text-[#828FFF] font-bold border border-[#828FFF]/30'
+                    : 'bg-[#FFFFFF] text-[#5E6AD2] shadow-2xs font-semibold'
                   : isOledTheme
-                    ? 'text-[#8FA8A4] hover:text-[#F2F5F5]'
-                    : 'text-[#647674] hover:text-[#3A4B4A]'
+                    ? 'text-[#6B7280] hover:text-[#F1F2F4]'
+                    : 'text-[#6B7280] hover:text-[#43474F]'
               }`}
               title="网格视图"
             >
@@ -903,11 +903,11 @@ export const ToolsView: React.FC = () => {
               className={`p-1.5 rounded-lg transition-all cursor-pointer ${
                 viewMode === 'list'
                   ? isOledTheme
-                    ? 'bg-[#5FC4BE]/15 text-[#5FC4BE] font-bold border border-[#5FC4BE]/30'
-                    : 'bg-[#FDFEFE] text-[#176C6B] shadow-2xs font-semibold'
+                    ? 'bg-[#828FFF]/15 text-[#828FFF] font-bold border border-[#828FFF]/30'
+                    : 'bg-[#FFFFFF] text-[#5E6AD2] shadow-2xs font-semibold'
                   : isOledTheme
-                    ? 'text-[#8FA8A4] hover:text-[#F2F5F5]'
-                    : 'text-[#647674] hover:text-[#3A4B4A]'
+                    ? 'text-[#6B7280] hover:text-[#F1F2F4]'
+                    : 'text-[#6B7280] hover:text-[#43474F]'
               }`}
               title="列表视图"
             >
@@ -929,11 +929,11 @@ export const ToolsView: React.FC = () => {
               className={`px-3.5 py-1.5 rounded-xl text-[14px] font-medium transition-all whitespace-nowrap cursor-pointer ${
                 selectedCategory === cat
                   ? isOledTheme
-                    ? 'bg-[#5FC4BE] text-[#050607] font-bold shadow-xs'
-                    : 'bg-[#0F2322] text-white shadow-xs font-semibold'
+                    ? 'bg-[#828FFF] text-[#050607] font-bold shadow-xs'
+                    : 'bg-[#1C1D21] text-white shadow-xs font-semibold'
                   : isOledTheme
-                    ? 'bg-[#0C0F11] text-[#8FA8A4] hover:text-[#F2F5F5] border border-white/10 hover:border-white/20'
-                    : 'bg-[#FDFEFE] hover:bg-[#FDFEFE] text-[#3A4B4A] hover:text-[#0F2322] border border-[rgba(16,38,38,0.08)]'
+                    ? 'bg-[#0C0F11] text-[#6B7280] hover:text-[#F1F2F4] border border-white/10 hover:border-white/20'
+                    : 'bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#43474F] hover:text-[#1C1D21] border border-[rgba(28,29,33,0.08)]'
               }`}
             >
               {cat}
@@ -943,7 +943,7 @@ export const ToolsView: React.FC = () => {
 
         {/* Search Bar */}
         <div className="relative w-full sm:w-72">
-          <Search size={15} className={`absolute left-3.5 top-1/2 -translate-y-1/2 ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#647674]'}`} />
+          <Search size={15} className={`absolute left-3.5 top-1/2 -translate-y-1/2 ${isOledTheme ? 'text-[#6B7280]' : 'text-[#6B7280]'}`} />
           <input
             type="text"
             value={searchQuery}
@@ -951,8 +951,8 @@ export const ToolsView: React.FC = () => {
             placeholder="搜索工具名称或标签..."
             className={`w-full pl-9 pr-3.5 py-2 text-[14px] rounded-xl border transition-all outline-none shadow-2xs ${
               isOledTheme
-                ? 'bg-[#080A0C] border-white/10 text-[#F2F5F5] placeholder:text-[#8FA8A4] focus:border-[#5FC4BE] focus:ring-2 focus:ring-[#5FC4BE]/20'
-                : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] focus:bg-[#FDFEFE] focus:border-[#176C6B] focus:ring-2 focus:ring-[#176C6B]/20 text-[#0F2322] placeholder-[#647674]'
+                ? 'bg-[#080A0C] border-white/10 text-[#F1F2F4] placeholder:text-[#6B7280] focus:border-[#828FFF] focus:ring-2 focus:ring-[#828FFF]/20'
+                : 'bg-[#FFFFFF] border-[rgba(28,29,33,0.08)] focus:bg-[#FFFFFF] focus:border-[#5E6AD2] focus:ring-2 focus:ring-[#5E6AD2]/20 text-[#1C1D21] placeholder-[#6B7280]'
             }`}
           />
         </div>
@@ -971,8 +971,8 @@ export const ToolsView: React.FC = () => {
                 onClick={() => setActiveToolId(tool.id)}
                 className={`group relative rounded-2xl p-5 transition-all duration-300 cursor-pointer flex flex-col justify-between border select-none ${
                   isOledTheme
-                    ? 'bg-[#0C0F11]/90 border-white/10 hover:border-[#5FC4BE]/40 hover:shadow-[0_0_20px_rgba(0,229,255,0.08)]'
-                    : `bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_28px_rgba(0,113,227,0.12)] hover:-translate-y-1 ${tool.cardBg}`
+                    ? 'bg-[#0C0F11]/90 border-white/10 hover:border-[#828FFF]/40 hover:shadow-[0_0_20px_rgba(0,229,255,0.08)]'
+                    : `bg-[#FFFFFF] border-[rgba(28,29,33,0.08)] shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_28px_rgba(0,113,227,0.12)] hover:-translate-y-1 ${tool.cardBg}`
                 }`}
               >
                 {/* Top Badge & Category */}
@@ -980,7 +980,7 @@ export const ToolsView: React.FC = () => {
                   <div className="flex items-center justify-between gap-1.5 mb-3">
                     <span className={`text-[12px] font-medium tracking-wider px-2 py-0.5 rounded-md shadow-2xs ${
                       isOledTheme
-                        ? 'bg-[#5FC4BE] text-[#050607]'
+                        ? 'bg-[#828FFF] text-[#050607]'
                         : `text-white ${tool.badgeBg}`
                     }`}>
                       {tool.tag}
@@ -998,7 +998,7 @@ export const ToolsView: React.FC = () => {
                         </span>
                       )}
                       <span className={`text-[12px] font-medium px-2 py-0.5 rounded-md ${
-                        isOledTheme ? 'bg-[#111417] text-[#8FA8A4] border border-white/10' : 'bg-slate-100/80 text-[#3A4B4A]'
+                        isOledTheme ? 'bg-[#111417] text-[#6B7280] border border-white/10' : 'bg-slate-100/80 text-[#43474F]'
                       }`}>
                         {tool.category}
                       </span>
@@ -1010,7 +1010,7 @@ export const ToolsView: React.FC = () => {
                     <div
                       className={`w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0 shadow-xs transition-transform duration-300 group-hover:scale-108 ${
                         isOledTheme
-                          ? 'bg-[#5FC4BE]/10 text-[#5FC4BE] border-[#5FC4BE]/20 shadow-none'
+                          ? 'bg-[#828FFF]/10 text-[#828FFF] border-[#828FFF]/20 shadow-none'
                           : tool.iconBoxBg
                       }`}
                     >
@@ -1020,12 +1020,12 @@ export const ToolsView: React.FC = () => {
                     <div className="min-w-0 flex-1">
                       <h3 className={`text-[18px] font-semibold transition-colors truncate ${
                         isOledTheme
-                          ? 'text-[#F2F5F5] group-hover:text-[#5FC4BE]'
-                          : 'text-[#0F2322] group-hover:text-[#176C6B]'
+                          ? 'text-[#F1F2F4] group-hover:text-[#828FFF]'
+                          : 'text-[#1C1D21] group-hover:text-[#5E6AD2]'
                       }`}>
                         {tool.name}
                       </h3>
-                      <p className={`text-[14px] leading-[22px] mt-0.5 truncate ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'}`}>
+                      <p className={`text-[14px] leading-[22px] mt-0.5 truncate ${isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F]'}`}>
                         {tool.description}
                       </p>
                     </div>
@@ -1034,10 +1034,10 @@ export const ToolsView: React.FC = () => {
 
                 {/* Bottom Action Bar */}
                 <div className={`mt-4 pt-3 border-t flex items-center justify-between gap-2 ${
-                  isOledTheme ? 'border-white/10' : 'border-[rgba(16,38,38,0.08)]'
+                  isOledTheme ? 'border-white/10' : 'border-[rgba(28,29,33,0.08)]'
                 }`}>
                   <span className={`text-[13px] font-medium flex items-center gap-1.5 ${
-                    isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'
+                    isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F]'
                   }`}>
                     <span className={`w-1.5 h-1.5 rounded-full ${
                       isToolRunning
@@ -1052,8 +1052,8 @@ export const ToolsView: React.FC = () => {
                     onClick={() => setActiveToolId(tool.id)}
                     className={`flex items-center gap-1 px-3 py-1.5 rounded-xl text-[13px] font-medium whitespace-nowrap transition-all duration-200 cursor-pointer shadow-2xs border ${
                       isOledTheme
-                        ? 'bg-[#5FC4BE]/10 hover:bg-[#5FC4BE] text-[#5FC4BE] hover:text-[#050607] border-[#5FC4BE]/25'
-                        : 'bg-[#176C6B]/10 group-hover:bg-[#176C6B] text-[#176C6B] group-hover:text-white border-transparent'
+                        ? 'bg-[#828FFF]/10 hover:bg-[#828FFF] text-[#828FFF] hover:text-[#050607] border-[#828FFF]/25'
+                        : 'bg-[#5E6AD2]/10 group-hover:bg-[#5E6AD2] text-[#5E6AD2] group-hover:text-white border-transparent'
                     }`}
                   >
                     <span>{isToolRunning ? '查看计时' : '打开工具'}</span>
@@ -1071,15 +1071,15 @@ export const ToolsView: React.FC = () => {
         <div className={`border rounded-2xl shadow-xs overflow-hidden ${
           isOledTheme
             ? 'bg-[#0C0F11]/90 border-white/10'
-            : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)]'
+            : 'bg-[#FFFFFF] border-[rgba(28,29,33,0.08)]'
         }`}>
           <div className="overflow-x-auto custom-scrollbar">
             <table className="w-full text-left border-collapse min-w-[700px]">
               <thead>
                 <tr className={`border-b text-[13px] uppercase tracking-wider ${
                   isOledTheme
-                    ? 'border-white/10 bg-[#111417] text-[#8FA8A4]'
-                    : 'border-[rgba(16,38,38,0.08)] bg-slate-50/70 text-[#3A4B4A]'
+                    ? 'border-white/10 bg-[#111417] text-[#6B7280]'
+                    : 'border-[rgba(28,29,33,0.08)] bg-slate-50/70 text-[#43474F]'
                 }`}>
                   <th className="py-3 px-4 font-medium">工具名称</th>
                   <th className="py-3 px-4 font-medium w-32">所属分类</th>
@@ -1108,7 +1108,7 @@ export const ToolsView: React.FC = () => {
                         <div className="flex items-center gap-3">
                           <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border ${
                             isOledTheme
-                              ? 'bg-[#5FC4BE]/10 text-[#5FC4BE] border-[#5FC4BE]/20'
+                              ? 'bg-[#828FFF]/10 text-[#828FFF] border-[#828FFF]/20'
                               : tool.iconBoxBg
                           }`}>
                             <IconComponent size={18} strokeWidth={2} />
@@ -1116,12 +1116,12 @@ export const ToolsView: React.FC = () => {
                           <div>
                             <div className={`font-semibold transition-colors ${
                               isOledTheme
-                                ? 'text-[#F2F5F5] group-hover:text-[#5FC4BE]'
-                                : 'text-[#0F2322] group-hover:text-[#176C6B]'
+                                ? 'text-[#F1F2F4] group-hover:text-[#828FFF]'
+                                : 'text-[#1C1D21] group-hover:text-[#5E6AD2]'
                             }`}>
                               {tool.name}
                             </div>
-                            <div className={`text-[13px] mt-0.5 ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'}`}>
+                            <div className={`text-[13px] mt-0.5 ${isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F]'}`}>
                               {tool.tag}
                             </div>
                           </div>
@@ -1132,8 +1132,8 @@ export const ToolsView: React.FC = () => {
                       <td className="py-3.5 px-4">
                         <span className={`px-2 py-0.5 rounded-md text-[13px] font-medium ${
                           isOledTheme
-                            ? 'bg-[#111417] text-[#8FA8A4] border border-white/10'
-                            : 'bg-slate-100 text-[#3A4B4A]'
+                            ? 'bg-[#111417] text-[#6B7280] border border-white/10'
+                            : 'bg-slate-100 text-[#43474F]'
                         }`}>
                           {tool.category}
                         </span>
@@ -1143,7 +1143,7 @@ export const ToolsView: React.FC = () => {
                       <td className="py-3.5 px-4">
                         <span className={`text-[12px] font-medium px-2 py-0.5 rounded ${
                           isOledTheme
-                            ? 'bg-[#5FC4BE] text-[#050607]'
+                            ? 'bg-[#828FFF] text-[#050607]'
                             : `text-white ${tool.badgeBg}`
                         }`}>
                           {tool.tag}
@@ -1162,7 +1162,7 @@ export const ToolsView: React.FC = () => {
                             <span>运行中 · {countFormatted}</span>
                           </span>
                         ) : (
-                          <span className={`text-[13px] font-medium ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'}`}>就绪</span>
+                          <span className={`text-[13px] font-medium ${isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F]'}`}>就绪</span>
                         )}
                       </td>
 
@@ -1173,8 +1173,8 @@ export const ToolsView: React.FC = () => {
                           onClick={() => setActiveToolId(tool.id)}
                           className={`px-3 py-1.5 rounded-xl text-[13px] font-medium whitespace-nowrap active:scale-95 transition-all cursor-pointer shadow-2xs border ${
                             isOledTheme
-                              ? 'bg-[#5FC4BE]/10 hover:bg-[#5FC4BE] text-[#5FC4BE] hover:text-[#050607] border-[#5FC4BE]/25'
-                              : 'bg-[#176C6B]/10 hover:bg-[#176C6B] text-[#176C6B] hover:text-white border-transparent'
+                              ? 'bg-[#828FFF]/10 hover:bg-[#828FFF] text-[#828FFF] hover:text-[#050607] border-[#828FFF]/25'
+                              : 'bg-[#5E6AD2]/10 hover:bg-[#5E6AD2] text-[#5E6AD2] hover:text-white border-transparent'
                           }`}
                         >
                           {isToolRunning ? '查看' : '打开'}

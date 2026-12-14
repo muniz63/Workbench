@@ -154,19 +154,19 @@ ${customNotes ? `\n4. 补充说明:\n${customNotes.trim()}` : ''}
   };
 
   return (
-    <section className="flex flex-col h-full bg-[#FDFEFE] rounded-2xl border border-[rgba(16,38,38,0.08)] shadow-xs overflow-hidden">
+    <section className="flex flex-col h-full bg-[#FFFFFF] rounded-2xl border border-[rgba(28,29,33,0.08)] shadow-xs overflow-hidden">
       {/* 1. Header Toolbar */}
-      <div className="p-4 border-b border-[rgba(16,38,38,0.08)] bg-slate-50/50 flex items-center justify-between flex-wrap gap-2">
+      <div className="p-4 border-b border-[rgba(28,29,33,0.08)] bg-slate-50/50 flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5">
             <FileText className="w-4 h-4 text-teal-700" />
-            <h2 className="text-base font-extrabold text-[#0F2322] tracking-tight">
+            <h2 className="text-base font-extrabold text-[#1C1D21] tracking-tight">
               实时日报草稿箱
             </h2>
           </div>
 
           {/* Aggregated badge */}
-          <div className="flex items-center gap-2 text-xs font-medium text-[#647674]">
+          <div className="flex items-center gap-2 text-xs font-medium text-[#6B7280]">
             <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono">
               <CheckCircle2 className="w-3 h-3" />
               已交付 {dailyReport?.completedTasksCount || 0} 项
@@ -188,8 +188,8 @@ ${customNotes ? `\n4. 补充说明:\n${customNotes.trim()}` : ''}
               onClick={() => setActiveTab('edit')}
               className={`flex items-center gap-1 px-2.5 py-1.5 rounded-md transition-all ${
                 activeTab === 'edit'
-                  ? 'bg-[#FDFEFE] text-[#0F2322] font-bold shadow-xs'
-                  : 'text-[#3A4B4A] hover:text-[#0F2322]'
+                  ? 'bg-[#FFFFFF] text-[#1C1D21] font-bold shadow-xs'
+                  : 'text-[#43474F] hover:text-[#1C1D21]'
               }`}
             >
               <Edit3 className="w-3.5 h-3.5" />
@@ -199,8 +199,8 @@ ${customNotes ? `\n4. 补充说明:\n${customNotes.trim()}` : ''}
               onClick={() => setActiveTab('preview')}
               className={`flex items-center gap-1 px-2.5 py-1.5 rounded-md transition-all ${
                 activeTab === 'preview'
-                  ? 'bg-[#FDFEFE] text-[#0F2322] font-bold shadow-xs'
-                  : 'text-[#3A4B4A] hover:text-[#0F2322]'
+                  ? 'bg-[#FFFFFF] text-[#1C1D21] font-bold shadow-xs'
+                  : 'text-[#43474F] hover:text-[#1C1D21]'
               }`}
             >
               <Eye className="w-3.5 h-3.5" />
@@ -210,7 +210,7 @@ ${customNotes ? `\n4. 补充说明:\n${customNotes.trim()}` : ''}
 
           <button
             onClick={handleCopyMarkdown}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[rgba(16,38,38,0.08)] bg-[#FDFEFE] hover:bg-slate-50 text-[#3A4B4A] text-xs font-semibold shadow-2xs transition-all active:scale-95"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[rgba(28,29,33,0.08)] bg-[#FFFFFF] hover:bg-slate-50 text-[#43474F] text-xs font-semibold shadow-2xs transition-all active:scale-95"
             title="复制标准 Markdown"
           >
             {copiedType === 'markdown' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
@@ -219,7 +219,7 @@ ${customNotes ? `\n4. 补充说明:\n${customNotes.trim()}` : ''}
 
           <button
             onClick={handleCopyPlainText}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[rgba(16,38,38,0.08)] bg-[#FDFEFE] hover:bg-slate-50 text-[#3A4B4A] text-xs font-semibold shadow-2xs transition-all active:scale-95"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[rgba(28,29,33,0.08)] bg-[#FFFFFF] hover:bg-slate-50 text-[#43474F] text-xs font-semibold shadow-2xs transition-all active:scale-95"
             title="复制纯文本格式 (便于直接粘贴至企业微信/钉钉/飞书)"
           >
             {copiedType === 'text' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
@@ -254,60 +254,60 @@ ${customNotes ? `\n4. 补充说明:\n${customNotes.trim()}` : ''}
             {/* 1. 今日已交付成果 */}
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="font-bold text-[#3A4B4A] flex items-center gap-1.5">
+                <label className="font-bold text-[#43474F] flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                   <span>今日已交付成果 (勾选待办后自动实时抽取)：</span>
                 </label>
-                <span className="text-[10px] text-[#647674]">支持自由补充微调</span>
+                <span className="text-[10px] text-[#6B7280]">支持自由补充微调</span>
               </div>
               <textarea
                 rows={8}
                 value={deliverables}
                 onChange={(e) => setDeliverables(e.target.value)}
                 placeholder="勾选完成待办事项后自动汇总至此处..."
-                className="w-full p-3 bg-slate-50/70 border border-[rgba(16,38,38,0.08)] rounded-xl text-xs text-[#0F2322] focus:bg-[#FDFEFE] focus:outline-none focus:ring-2 focus:ring-teal-500/20 font-sans leading-relaxed min-h-[180px] resize-y"
+                className="w-full p-3 bg-slate-50/70 border border-[rgba(28,29,33,0.08)] rounded-xl text-xs text-[#1C1D21] focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-teal-500/20 font-sans leading-relaxed min-h-[180px] resize-y"
               />
             </div>
 
             {/* 2. 今日未完成及阻塞项 */}
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="font-bold text-[#3A4B4A] flex items-center gap-1.5">
+                <label className="font-bold text-[#43474F] flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-rose-500"></span>
                   <span>今日未完成及阻塞项：</span>
                 </label>
-                <span className="text-[10px] text-[#647674]">列出遗留/阻塞原因</span>
+                <span className="text-[10px] text-[#6B7280]">列出遗留/阻塞原因</span>
               </div>
               <textarea
                 rows={3}
                 value={blockers}
                 onChange={(e) => setBlockers(e.target.value)}
                 placeholder="记录推进中的阻碍或待协调事项..."
-                className="w-full p-2.5 bg-slate-50/70 border border-[rgba(16,38,38,0.08)] rounded-xl text-xs text-[#0F2322] focus:bg-[#FDFEFE] focus:outline-none focus:ring-2 focus:ring-teal-500/20 font-sans leading-relaxed min-h-[75px] resize-y"
+                className="w-full p-2.5 bg-slate-50/70 border border-[rgba(28,29,33,0.08)] rounded-xl text-xs text-[#1C1D21] focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-teal-500/20 font-sans leading-relaxed min-h-[75px] resize-y"
               />
             </div>
 
             {/* 3. 明日计划 */}
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="font-bold text-[#3A4B4A] flex items-center gap-1.5">
+                <label className="font-bold text-[#43474F] flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-teal-500"></span>
                   <span>明日计划：</span>
                 </label>
-                <span className="text-[10px] text-[#647674]">次日关键推进目标</span>
+                <span className="text-[10px] text-[#6B7280]">次日关键推进目标</span>
               </div>
               <textarea
                 rows={4}
                 value={tomorrowPlan}
                 onChange={(e) => setTomorrowPlan(e.target.value)}
                 placeholder="1. 继续推进...&#10;2. 组织..."
-                className="w-full p-2.5 bg-slate-50/70 border border-[rgba(16,38,38,0.08)] rounded-xl text-xs text-[#0F2322] focus:bg-[#FDFEFE] focus:outline-none focus:ring-2 focus:ring-teal-500/20 font-sans leading-relaxed min-h-[95px] resize-y"
+                className="w-full p-2.5 bg-slate-50/70 border border-[rgba(28,29,33,0.08)] rounded-xl text-xs text-[#1C1D21] focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-teal-500/20 font-sans leading-relaxed min-h-[95px] resize-y"
               />
             </div>
           </div>
         ) : (
           /* Preview Mode */
-          <div className="p-4 bg-transparent rounded-xl border border-[rgba(16,38,38,0.08)] text-xs font-mono whitespace-pre-wrap leading-relaxed select-text">
+          <div className="p-4 bg-transparent rounded-xl border border-[rgba(28,29,33,0.08)] text-xs font-mono whitespace-pre-wrap leading-relaxed select-text">
             {getMarkdownContent()}
           </div>
         )}

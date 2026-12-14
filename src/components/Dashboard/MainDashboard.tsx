@@ -646,7 +646,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
   const displayFilesList = dashboardFiles.slice(0, 4).map((f) => {
     const ext = (f.fileType || f.name.split('.').pop() || 'file').toLowerCase();
     let badgeText = 'DOC';
-    let badgeColor = 'bg-teal-50 text-[#176C6B]';
+    let badgeColor = 'bg-teal-50 text-[#5E6AD2]';
     if (ext.includes('pdf')) {
       badgeText = 'PDF';
       badgeColor = 'bg-rose-50 text-rose-600';
@@ -655,7 +655,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
       badgeColor = 'bg-emerald-50 text-emerald-600';
     } else if (ext.includes('fig')) {
       badgeText = 'FIG';
-      badgeColor = 'bg-slate-100 text-[#3A4B4A]';
+      badgeColor = 'bg-slate-100 text-[#43474F]';
     } else if (ext.includes('md') || ext.includes('txt')) {
       badgeText = 'MD';
       badgeColor = 'bg-sky-50 text-sky-600';
@@ -812,7 +812,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
       <div className="relative z-30 flex items-center justify-between gap-4 mb-4 h-10">
         {/* Smart AI Search Bar */}
         <div className="flex-1 max-w-xl relative group h-10">
-          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#176C6B]">
+          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#5E6AD2]">
             <Sparkles size={16} strokeWidth={1.8} />
           </div>
           <input
@@ -826,13 +826,13 @@ export const MainDashboard: FC<MainDashboardProps> = ({
               }
             }}
             placeholder="AI 智能速记：输入任务、日程、笔记、会议纪要或灵感想法，按 Enter 识别..."
-            className="block w-full h-10 pl-9 pr-20 text-[14px] rounded-[10px] bg-[#FDFEFE] border border-[rgba(16,38,38,0.14)] shadow-2xs focus:border-[#176C6B]/60 focus:ring-2 focus:ring-[#176C6B]/10 placeholder-[#647674] text-[#0F2322] focus:outline-none transition-all font-medium leading-normal"
+            className="block w-full h-10 pl-9 pr-20 text-[14px] rounded-[10px] bg-[#FFFFFF] border border-[rgba(28,29,33,0.14)] shadow-2xs focus:border-[#5E6AD2]/60 focus:ring-2 focus:ring-[#5E6AD2]/10 placeholder-[#6B7280] text-[#1C1D21] focus:outline-none transition-all font-medium leading-normal"
           />
           <div className="absolute inset-y-0 right-0 pr-1.5 flex items-center">
             <button
               type="button"
               onClick={() => setIsSmartNoteOpen(true)}
-              className="h-7 px-2.5 rounded-full bg-teal-50/80 hover:bg-teal-100/90 active:bg-teal-200/70 border border-teal-200/80 text-[#176C6B] flex items-center gap-1.5 transition-all shadow-2xs hover:shadow-xs hover:scale-102 active:scale-98 cursor-pointer group"
+              className="h-7 px-2.5 rounded-full bg-teal-50/80 hover:bg-teal-100/90 active:bg-teal-200/70 border border-teal-200/80 text-[#5E6AD2] flex items-center gap-1.5 transition-all shadow-2xs hover:shadow-xs hover:scale-102 active:scale-98 cursor-pointer group"
               title="让 AI 帮你安排 (点击唤起或按 Enter)"
             >
               <AgentThinking variant="stars" label="AI" showTimer={false} tone="accent" shimmer={true} />
@@ -850,19 +850,19 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                 setSelectedWeekDay(todayStr);
               }
             }}
-            className={`h-10 px-3.5 rounded-[10px] bg-[#FDFEFE] border border-[rgba(16,38,38,0.14)] shadow-2xs flex items-center gap-2 text-xs text-[#3A4B4A] font-medium select-none ${
-              selectedDate !== todayStr ? 'cursor-pointer hover:border-teal-300 hover:text-[#176C6B] transition-colors' : ''
+            className={`h-10 px-3.5 rounded-[10px] bg-[#FFFFFF] border border-[rgba(28,29,33,0.14)] shadow-2xs flex items-center gap-2 text-xs text-[#43474F] font-medium select-none ${
+              selectedDate !== todayStr ? 'cursor-pointer hover:border-teal-300 hover:text-[#5E6AD2] transition-colors' : ''
             }`}
             title={selectedDate !== todayStr ? '点击回到今天' : undefined}
           >
-            <CalendarIcon size={14} strokeWidth={1.75} className="text-[#647674]" />
+            <CalendarIcon size={14} strokeWidth={1.75} className="text-[#6B7280]" />
             <span>{formatChineseDate(selectedDate || todayStr)}</span>
             {selectedDate !== todayStr ? (
-              <span className="text-[10px] bg-teal-50 text-[#176C6B] px-1.5 py-0.5 rounded-full font-medium">
+              <span className="text-[10px] bg-teal-50 text-[#5E6AD2] px-1.5 py-0.5 rounded-full font-medium">
                 回到今日
               </span>
             ) : (
-              <ChevronDown size={12} className="text-[#647674]" />
+              <ChevronDown size={12} className="text-[#6B7280]" />
             )}
           </div>
 
@@ -880,47 +880,47 @@ export const MainDashboard: FC<MainDashboardProps> = ({
       {/* 2. Page Title + Data Strip */}
       <div className="flex items-end justify-between gap-4 mb-4">
         <div>
-          <h2 className="text-[20px] font-bold leading-tight tracking-tight text-[#0F2322]">首页</h2>
-          <p className="text-[13px] text-[#647674] mt-1">
+          <h2 className="text-[20px] font-bold leading-tight tracking-tight text-[#1C1D21]">首页</h2>
+          <p className="text-[13px] text-[#6B7280] mt-1">
             {greetingInfo.greeting}，{displayName}。{completedNum} / {targetList.length} 已完成，日报{notes.some((n) => n.type === 'daily_report' && (n.date || '').startsWith(todayStr)) ? '已写' : '还没写'}。
           </p>
         </div>
       </div>
-      <section className="grid grid-cols-2 lg:grid-cols-4 bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] rounded-2xl shadow-[0_1px_3px_rgba(19,61,74,0.05)] overflow-hidden mb-4">
-        <div className="px-5 py-4 border-r border-[rgba(16,38,38,0.08)]">
-          <div className="text-[12.5px] text-[#647674]">今日已完成</div>
+      <section className="grid grid-cols-2 lg:grid-cols-4 bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] rounded-2xl shadow-[0_1px_3px_rgba(28,29,33,0.05)] overflow-hidden mb-4">
+        <div className="px-5 py-4 border-r border-[rgba(28,29,33,0.08)]">
+          <div className="text-[12.5px] text-[#6B7280]">今日已完成</div>
           <div className="text-[23px] font-bold mt-1 tracking-tight" style={{ fontVariantNumeric: 'tabular-nums' }}>
-            {completedNum}<span className="text-[12.5px] font-medium text-[#647674]"> 件</span>
+            {completedNum}<span className="text-[12.5px] font-medium text-[#6B7280]"> 件</span>
           </div>
-          <div className="text-[12.5px] text-[#3A4B4A] mt-0.5">完成率 <b style={{ fontVariantNumeric: 'tabular-nums' }}>{progressPercent}%</b></div>
+          <div className="text-[12.5px] text-[#43474F] mt-0.5">完成率 <b style={{ fontVariantNumeric: 'tabular-nums' }}>{progressPercent}%</b></div>
         </div>
-        <div className="px-5 py-4 lg:border-r border-[rgba(16,38,38,0.08)]">
-          <div className="text-[12.5px] text-[#647674]">专注时长</div>
+        <div className="px-5 py-4 lg:border-r border-[rgba(28,29,33,0.08)]">
+          <div className="text-[12.5px] text-[#6B7280]">专注时长</div>
           <div className="text-[23px] font-bold mt-1 tracking-tight" style={{ fontVariantNumeric: 'tabular-nums' }}>
-            {focusHours}<span className="text-[12.5px] font-medium text-[#647674]"> 小时</span>
+            {focusHours}<span className="text-[12.5px] font-medium text-[#6B7280]"> 小时</span>
           </div>
-          <div className="text-[12.5px] text-[#3A4B4A] mt-0.5">目标 5 小时</div>
+          <div className="text-[12.5px] text-[#43474F] mt-0.5">目标 5 小时</div>
         </div>
-        <div className="px-5 py-4 border-r border-t lg:border-t-0 border-[rgba(16,38,38,0.08)]">
-          <div className="text-[12.5px] text-[#647674]">还剩待办</div>
+        <div className="px-5 py-4 border-r border-t lg:border-t-0 border-[rgba(28,29,33,0.08)]">
+          <div className="text-[12.5px] text-[#6B7280]">还剩待办</div>
           <div className="text-[23px] font-bold mt-1 tracking-tight" style={{ fontVariantNumeric: 'tabular-nums' }}>
-            {Math.max(0, targetList.length - completedNum)}<span className="text-[12.5px] font-medium text-[#647674]"> 件</span>
+            {Math.max(0, targetList.length - completedNum)}<span className="text-[12.5px] font-medium text-[#6B7280]"> 件</span>
           </div>
           <div className="text-[12.5px] mt-0.5">
             {tasks.filter((t) => !t.completed && t.dueDate && t.dueDate.slice(0, 10) < todayStr).length > 0
-              ? <b className="text-[#C0453C]">{tasks.filter((t) => !t.completed && t.dueDate && t.dueDate.slice(0, 10) < todayStr).length} 件已逾期</b>
-              : <span className="text-[#3A4B4A]">没有逾期</span>}
+              ? <b className="text-[#D64545]">{tasks.filter((t) => !t.completed && t.dueDate && t.dueDate.slice(0, 10) < todayStr).length} 件已逾期</b>
+              : <span className="text-[#43474F]">没有逾期</span>}
           </div>
         </div>
-        <div className="px-5 py-4 border-t lg:border-t-0 border-[rgba(16,38,38,0.08)]">
-          <div className="text-[12.5px] text-[#647674]">工作日报</div>
+        <div className="px-5 py-4 border-t lg:border-t-0 border-[rgba(28,29,33,0.08)]">
+          <div className="text-[12.5px] text-[#6B7280]">工作日报</div>
           <div className={`text-[20px] font-bold mt-1.5 tracking-tight ${notes.some((n) => n.type === 'daily_report' && (n.date || '').startsWith(todayStr)) ? 'text-[#2C7A62]' : 'text-[#A66E10]'}`}>
             {notes.some((n) => n.type === 'daily_report' && (n.date || '').startsWith(todayStr)) ? '已写' : '未写'}
           </div>
           <button
             type="button"
             onClick={() => onNavigateView?.('reports')}
-            className="text-[12.5px] text-[#176C6B] hover:text-[#125856] font-medium cursor-pointer mt-0.5"
+            className="text-[12.5px] text-[#5E6AD2] hover:text-[#4B57B8] font-medium cursor-pointer mt-0.5"
           >
             去写日报
           </button>
@@ -932,13 +932,13 @@ export const MainDashboard: FC<MainDashboardProps> = ({
         {/* COLUMN 1: 今日待办 (Top) + 常用工具 (Bottom) */}
         <div className="flex flex-col gap-4.5">
           {/* CARD 1: 今日待办 */}
-          <div className="rounded-2xl bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-2xs p-5 flex flex-col justify-between flex-1">
+          <div className="rounded-2xl bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] shadow-2xs p-5 flex flex-col justify-between flex-1">
             <div>
               {/* Header */}
               <div className="flex items-center justify-between mb-3.5">
                 <div className="flex items-center gap-2">
-                  <CheckSquare size={17} className="text-[#176C6B]" />
-                  <h3 className="text-[15px] font-semibold text-[#0F2322]">今日待办</h3>
+                  <CheckSquare size={17} className="text-[#5E6AD2]" />
+                  <h3 className="text-[15px] font-semibold text-[#1C1D21]">今日待办</h3>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
@@ -947,13 +947,13 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                       setTaskToEdit(null);
                       setIsTodoModalOpen(true);
                     }}
-                    className="h-6 px-2.5 rounded-full bg-teal-50/90 hover:bg-[#176C6B] text-[#176C6B] hover:text-white border border-teal-200/80 hover:border-[#176C6B] flex items-center gap-1 text-xs font-semibold transition-all shadow-2xs hover:shadow-xs active:scale-95 cursor-pointer"
+                    className="h-6 px-2.5 rounded-full bg-teal-50/90 hover:bg-[#5E6AD2] text-[#5E6AD2] hover:text-white border border-teal-200/80 hover:border-[#5E6AD2] flex items-center gap-1 text-xs font-semibold transition-all shadow-2xs hover:shadow-xs active:scale-95 cursor-pointer"
                     title="快速添加待办事项"
                   >
                     <Plus size={12} strokeWidth={2.5} />
                     <span>快速添加</span>
                   </button>
-                  <span className="bg-slate-100 text-[#3A4B4A] text-[13px] px-2.5 py-0.5 rounded-full font-medium">
+                  <span className="bg-slate-100 text-[#43474F] text-[13px] px-2.5 py-0.5 rounded-full font-medium">
                     全部 {displayTasks.length || 5}
                   </span>
                 </div>
@@ -962,16 +962,16 @@ export const MainDashboard: FC<MainDashboardProps> = ({
               {/* Progress Bar & Percentage */}
               <div className="mb-4">
                 <div className="flex justify-between items-center mb-1.5 text-[13px]">
-                  <span className="text-[#3A4B4A] font-normal" style={{ fontVariantNumeric: 'tabular-nums' }}>
+                  <span className="text-[#43474F] font-normal" style={{ fontVariantNumeric: 'tabular-nums' }}>
                     {completedNum} / {totalNum} 已完成
                   </span>
-                  <span className="bg-teal-50 text-[#176C6B] text-[13px] px-2 py-0.5 rounded-full font-medium" style={{ fontVariantNumeric: 'tabular-nums' }}>
+                  <span className="bg-teal-50 text-[#5E6AD2] text-[13px] px-2 py-0.5 rounded-full font-medium" style={{ fontVariantNumeric: 'tabular-nums' }}>
                     {progressPercent}%
                   </span>
                 </div>
                 <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
                   <div 
-                    className="h-full bg-[#176C6B] rounded-full transition-all duration-300"
+                    className="h-full bg-[#5E6AD2] rounded-full transition-all duration-300"
                     style={{ width: `${progressPercent}%` }}
                   />
                 </div>
@@ -988,15 +988,15 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                       <button
                         type="button"
                         onClick={() => handleToggleTaskItem(t.id, t.completed)}
-                        className="flex-shrink-0 cursor-pointer text-[#647674] hover:text-[#176C6B] transition-colors"
+                        className="flex-shrink-0 cursor-pointer text-[#6B7280] hover:text-[#5E6AD2] transition-colors"
                         title={t.completed ? "标为未完成" : "完成任务（记录耗时）"}
                       >
                         {t.completed ? (
-                          <div className="w-4 h-4 rounded-full bg-[#176C6B] text-white flex items-center justify-center">
+                          <div className="w-4 h-4 rounded-full bg-[#5E6AD2] text-white flex items-center justify-center">
                             <Check size={11} strokeWidth={3} />
                           </div>
                         ) : (
-                          <div className="w-4 h-4 rounded-full border border-[rgba(16,38,38,0.14)] hover:border-[#176C6B] transition-colors" />
+                          <div className="w-4 h-4 rounded-full border border-[rgba(28,29,33,0.14)] hover:border-[#5E6AD2] transition-colors" />
                         )}
                       </button>
                       <span 
@@ -1007,28 +1007,28 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                             setIsTodoModalOpen(true);
                           }
                         }}
-                        className={`truncate text-[15px] leading-[24px] cursor-pointer hover:text-[#176C6B] transition-colors ${t.completed ? 'text-[#3A4B4A] line-through' : 'text-[#0F2322] font-medium'}`}
+                        className={`truncate text-[15px] leading-[24px] cursor-pointer hover:text-[#5E6AD2] transition-colors ${t.completed ? 'text-[#43474F] line-through' : 'text-[#1C1D21] font-medium'}`}
                         title="点击编辑待办"
                       >
                         {t.title}
                       </span>
                       {t.tag && (
                         <span className={`text-[13px] px-2 py-0.5 rounded-full flex-shrink-0 font-medium ${
-                          t.tag === '会议' ? 'bg-slate-100 text-[#3A4B4A]' :
+                          t.tag === '会议' ? 'bg-slate-100 text-[#43474F]' :
                           t.tag === '客户' ? 'bg-emerald-50 text-emerald-600' :
-                          t.tag === '学习' ? 'bg-slate-100 text-[#3A4B4A]' :
-                          'bg-teal-50 text-[#176C6B]'
+                          t.tag === '学习' ? 'bg-slate-100 text-[#43474F]' :
+                          'bg-teal-50 text-[#5E6AD2]'
                         }`}>
                           {t.tag}
                         </span>
                       )}
                     </div>
                     <div className="flex items-center gap-1.5 flex-shrink-0">
-                      <span className="text-[13px] text-[#3A4B4A] font-mono" style={{ fontVariantNumeric: 'tabular-nums' }}>{t.time}</span>
+                      <span className="text-[13px] text-[#43474F] font-mono" style={{ fontVariantNumeric: 'tabular-nums' }}>{t.time}</span>
                       <button
                         type="button"
                         onClick={() => handleDeleteTaskItem(t.id)}
-                        className="opacity-0 group-hover:opacity-100 text-[#647674] hover:text-rose-500 p-0.5 transition-opacity cursor-pointer"
+                        className="opacity-0 group-hover:opacity-100 text-[#6B7280] hover:text-rose-500 p-0.5 transition-opacity cursor-pointer"
                         title="删除"
                       >
                         <Trash2 size={12} />
@@ -1040,14 +1040,14 @@ export const MainDashboard: FC<MainDashboardProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="pt-3 border-t border-[rgba(16,38,38,0.08)] mt-4 flex items-center justify-between">
+            <div className="pt-3 border-t border-[rgba(28,29,33,0.08)] mt-4 flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => {
                   setTaskToEdit(null);
                   setIsTodoModalOpen(true);
                 }}
-                className="text-xs text-[#176C6B] hover:text-teal-800 font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                className="text-xs text-[#5E6AD2] hover:text-teal-800 font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
                 title="新建待办事项"
               >
                 <Plus size={13} strokeWidth={2.5} />
@@ -1056,7 +1056,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateView?.('todos')}
-                className="text-xs text-[#647674] hover:text-[#176C6B] transition-colors inline-flex items-center justify-center gap-1 cursor-pointer font-medium"
+                className="text-xs text-[#6B7280] hover:text-[#5E6AD2] transition-colors inline-flex items-center justify-center gap-1 cursor-pointer font-medium"
               >
                 <span>查看全部待办 ({tasks.length})</span>
                 <ChevronRight size={13} />
@@ -1065,18 +1065,18 @@ export const MainDashboard: FC<MainDashboardProps> = ({
           </div>
 
           {/* CARD 2: 常用工具 */}
-          <div className="rounded-2xl bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-2xs p-5 flex flex-col justify-between">
+          <div className="rounded-2xl bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] shadow-2xs p-5 flex flex-col justify-between">
             <div>
               {/* Header */}
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <Wrench size={17} className="text-[#176C6B]" />
-                  <h3 className="text-[15px] font-semibold text-[#0F2322]">常用工具</h3>
+                  <Wrench size={17} className="text-[#5E6AD2]" />
+                  <h3 className="text-[15px] font-semibold text-[#1C1D21]">常用工具</h3>
                 </div>
                 <button 
                   type="button"
                   onClick={() => setIsToolConfigModalOpen(true)}
-                  className="text-xs text-[#647674] hover:text-[#176C6B] flex items-center gap-0.5 cursor-pointer hover:bg-slate-50 px-1.5 py-0.5 rounded transition-colors font-medium"
+                  className="text-xs text-[#6B7280] hover:text-[#5E6AD2] flex items-center gap-0.5 cursor-pointer hover:bg-slate-50 px-1.5 py-0.5 rounded transition-colors font-medium"
                   title="自定义在此页面展示的功能"
                 >
                   <span>自定义</span>
@@ -1094,19 +1094,19 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                     <div 
                       key={tool.id}
                       onClick={() => handleDashboardToolClick(tool.id)}
-                      className="rounded-2xl border border-[rgba(16,38,38,0.08)] bg-slate-50/40 hover:bg-[#FDFEFE] hover:border-teal-200 hover:shadow-xs p-3.5 flex flex-col items-center justify-center text-center gap-2.5 transition-all cursor-pointer group relative"
+                      className="rounded-2xl border border-[rgba(28,29,33,0.08)] bg-slate-50/40 hover:bg-[#FFFFFF] hover:border-teal-200 hover:shadow-xs p-3.5 flex flex-col items-center justify-center text-center gap-2.5 transition-all cursor-pointer group relative"
                       title={`打开 ${tool.name}`}
                     >
                       {isRunningThis && (
                         <span className="absolute top-2 right-2 flex h-2 w-2">
-                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#176C6B] opacity-75"></span>
-                          <span className="relative inline-flex rounded-full h-2 w-2 bg-[#176C6B]"></span>
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5E6AD2] opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-[#5E6AD2]"></span>
                         </span>
                       )}
                       <div className={`w-10 h-10 rounded-full flex items-center justify-center group-hover:scale-105 transition-transform flex-shrink-0 ${tool.iconBoxBg}`}>
                         <ToolIcon size={18} strokeWidth={2} />
                       </div>
-                      <span className="text-xs font-semibold text-[#3A4B4A] leading-tight group-hover:text-[#176C6B] transition-colors truncate w-full">
+                      <span className="text-xs font-semibold text-[#43474F] leading-tight group-hover:text-[#5E6AD2] transition-colors truncate w-full">
                         {tool.name}
                       </span>
                     </div>
@@ -1116,11 +1116,11 @@ export const MainDashboard: FC<MainDashboardProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="pt-3 border-t border-[rgba(16,38,38,0.08)] mt-4 text-center">
+            <div className="pt-3 border-t border-[rgba(28,29,33,0.08)] mt-4 text-center">
               <button
                 type="button"
                 onClick={() => onNavigateView?.('tools')}
-                className="text-xs text-[#647674] hover:text-[#176C6B] transition-colors inline-flex items-center justify-center gap-1 cursor-pointer font-medium"
+                className="text-xs text-[#6B7280] hover:text-[#5E6AD2] transition-colors inline-flex items-center justify-center gap-1 cursor-pointer font-medium"
               >
                 <span>查看全部工具 ({TOOL_ITEMS.length})</span>
                 <ChevronRight size={13} />
@@ -1132,13 +1132,13 @@ export const MainDashboard: FC<MainDashboardProps> = ({
         {/* COLUMN 2: 快速记录 (Top) + 最近文件 (Bottom) */}
         <div className="flex flex-col gap-4.5">
           {/* CARD 3: 快速记录 */}
-          <div className="rounded-2xl bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-2xs p-5 flex flex-col justify-between flex-1">
+          <div className="rounded-2xl bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] shadow-2xs p-5 flex flex-col justify-between flex-1">
             <div>
               {/* Header */}
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
-                  <Edit3 size={17} className="text-[#176C6B]" />
-                  <h3 className="text-[15px] font-semibold text-[#0F2322]">快速记录</h3>
+                  <Edit3 size={17} className="text-[#5E6AD2]" />
+                  <h3 className="text-[15px] font-semibold text-[#1C1D21]">快速记录</h3>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-1 text-xs bg-slate-100/70 p-0.5 rounded-lg">
@@ -1146,7 +1146,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                       type="button"
                       onClick={() => setNoteFilter('all')}
                       className={`px-2 py-0.5 rounded-md font-medium transition-colors cursor-pointer ${
-                        noteFilter === 'all' ? 'bg-[#E3EFEE] text-[#176C6B] font-semibold shadow-2xs' : 'text-[#647674] hover:text-[#0F2322]'
+                        noteFilter === 'all' ? 'bg-[#ECEEF9] text-[#5E6AD2] font-semibold shadow-2xs' : 'text-[#6B7280] hover:text-[#1C1D21]'
                       }`}
                     >
                       全部
@@ -1155,7 +1155,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                       type="button"
                       onClick={() => setNoteFilter('note')}
                       className={`px-2 py-0.5 rounded-md font-medium transition-colors cursor-pointer ${
-                        noteFilter === 'note' ? 'bg-[#E3EFEE] text-[#176C6B] font-semibold shadow-2xs' : 'text-[#647674] hover:text-[#0F2322]'
+                        noteFilter === 'note' ? 'bg-[#ECEEF9] text-[#5E6AD2] font-semibold shadow-2xs' : 'text-[#6B7280] hover:text-[#1C1D21]'
                       }`}
                     >
                       笔记
@@ -1164,7 +1164,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                       type="button"
                       onClick={() => setNoteFilter('meeting')}
                       className={`px-2 py-0.5 rounded-md font-medium transition-colors cursor-pointer ${
-                        noteFilter === 'meeting' ? 'bg-[#E3EFEE] text-[#176C6B] font-semibold shadow-2xs' : 'text-[#647674] hover:text-[#0F2322]'
+                        noteFilter === 'meeting' ? 'bg-[#ECEEF9] text-[#5E6AD2] font-semibold shadow-2xs' : 'text-[#6B7280] hover:text-[#1C1D21]'
                       }`}
                     >
                       会议
@@ -1173,7 +1173,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                       type="button"
                       onClick={() => setNoteFilter('idea')}
                       className={`px-2 py-0.5 rounded-md font-medium transition-colors cursor-pointer ${
-                        noteFilter === 'idea' ? 'bg-[#E3EFEE] text-[#176C6B] font-semibold shadow-2xs' : 'text-[#647674] hover:text-[#0F2322]'
+                        noteFilter === 'idea' ? 'bg-[#ECEEF9] text-[#5E6AD2] font-semibold shadow-2xs' : 'text-[#6B7280] hover:text-[#1C1D21]'
                       }`}
                     >
                       灵感
@@ -1185,7 +1185,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                       setSmartNoteInput(quickNote);
                       setIsSmartNoteOpen(true);
                     }}
-                    className="bg-teal-50/90 text-[#176C6B] hover:bg-teal-100 border border-teal-200/80 active:scale-95 text-xs px-2.5 py-1 rounded-lg font-semibold cursor-pointer flex items-center gap-1 transition-all shadow-2xs"
+                    className="bg-teal-50/90 text-[#5E6AD2] hover:bg-teal-100 border border-teal-200/80 active:scale-95 text-xs px-2.5 py-1 rounded-lg font-semibold cursor-pointer flex items-center gap-1 transition-all shadow-2xs"
                     title="唤起 AI 智能识别 (支持一键解析待办、日程、笔记、会议、灵感)"
                   >
                     <Sparkles size={12} strokeWidth={2} />
@@ -1195,14 +1195,14 @@ export const MainDashboard: FC<MainDashboardProps> = ({
               </div>
 
               {/* Quick Input Bar with Blue + Button and AI recognition button */}
-              <div className="rounded-xl bg-slate-50/80 border border-[rgba(16,38,38,0.08)] px-3 py-1.5 flex items-center justify-between gap-2 focus-within:bg-[#FDFEFE] focus-within:border-teal-500 transition-all mb-3">
+              <div className="rounded-xl bg-slate-50/80 border border-[rgba(28,29,33,0.08)] px-3 py-1.5 flex items-center justify-between gap-2 focus-within:bg-[#FFFFFF] focus-within:border-teal-500 transition-all mb-3">
                 <input
                   type="text"
                   placeholder="记录想法、会议、灵感、日程或任务..."
                   value={quickNote}
                   onChange={(e) => setQuickNote(e.target.value)}
                   onKeyDown={handleQuickNoteKeyDown}
-                  className="flex-1 bg-transparent text-[15px] text-[#0F2322] placeholder-[#647674] focus:outline-none leading-[24px]"
+                  className="flex-1 bg-transparent text-[15px] text-[#1C1D21] placeholder-[#6B7280] focus:outline-none leading-[24px]"
                 />
                 <div className="flex items-center gap-1.5 flex-shrink-0">
                   <button
@@ -1211,7 +1211,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                       setSmartNoteInput(quickNote);
                       setIsSmartNoteOpen(true);
                     }}
-                    className="w-7 h-7 rounded-full bg-teal-50 hover:bg-teal-100 text-[#176C6B] flex items-center justify-center cursor-pointer transition-transform active:scale-95"
+                    className="w-7 h-7 rounded-full bg-teal-50 hover:bg-teal-100 text-[#5E6AD2] flex items-center justify-center cursor-pointer transition-transform active:scale-95"
                     title="AI 智能多维识别 (自动归类为笔记/会议/灵感/待办/日程)"
                   >
                     <Sparkles size={13} strokeWidth={2.2} />
@@ -1219,7 +1219,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                   <button
                     type="button"
                     onClick={handleSaveQuickNote}
-                    className="w-7 h-7 rounded-full bg-[#176C6B] hover:bg-teal-700 text-white flex items-center justify-center shadow-xs cursor-pointer flex-shrink-0 transition-transform active:scale-95"
+                    className="w-7 h-7 rounded-full bg-[#5E6AD2] hover:bg-teal-700 text-white flex items-center justify-center shadow-xs cursor-pointer flex-shrink-0 transition-transform active:scale-95"
                     title="直接快速保存"
                   >
                     <Plus size={15} strokeWidth={2.5} />
@@ -1228,12 +1228,12 @@ export const MainDashboard: FC<MainDashboardProps> = ({
               </div>
 
               {/* Section Label */}
-              <div className="text-[13px] text-[#3A4B4A] font-medium mb-2.5">最近记录</div>
+              <div className="text-[13px] text-[#43474F] font-medium mb-2.5">最近记录</div>
 
               {/* Note Items */}
               <div className="flex flex-col gap-2.5">
                 {displayNotesList.length === 0 ? (
-                  <div className="py-8 text-center text-xs text-[#647674]">
+                  <div className="py-8 text-center text-xs text-[#6B7280]">
                     暂无记录，输入想法后按回车保存
                   </div>
                 ) : (
@@ -1244,20 +1244,20 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                       className="rounded-xl p-2 -mx-2 hover:bg-slate-50/80 transition-colors flex items-center justify-between gap-3 group cursor-pointer"
                     >
                       <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                        <div className="w-8 h-8 rounded-xl bg-teal-50 text-[#176C6B] flex items-center justify-center flex-shrink-0">
+                        <div className="w-8 h-8 rounded-xl bg-teal-50 text-[#5E6AD2] flex items-center justify-center flex-shrink-0">
                           {item.iconType === 'calendar' ? <CalendarIcon size={16} /> : <FileText size={16} />}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="text-xs font-semibold text-[#0F2322] truncate">
+                          <div className="text-xs font-semibold text-[#1C1D21] truncate">
                             {item.title}
                           </div>
-                          <div className="text-[11px] text-[#647674] truncate mt-0.5">
+                          <div className="text-[11px] text-[#6B7280] truncate mt-0.5">
                             {item.subtitle}
                           </div>
                         </div>
                       </div>
                       <div className="flex items-center gap-2 flex-shrink-0">
-                        <span className="text-xs text-[#647674] font-mono">
+                        <span className="text-xs text-[#6B7280] font-mono">
                           {item.time}
                         </span>
                         {item.rawNote && onDeleteNote && (
@@ -1267,7 +1267,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                               e.stopPropagation();
                               onDeleteNote(item.id);
                             }}
-                            className="opacity-0 group-hover:opacity-100 p-1 text-[#647674] hover:text-rose-500 rounded transition-opacity cursor-pointer flex-shrink-0"
+                            className="opacity-0 group-hover:opacity-100 p-1 text-[#6B7280] hover:text-rose-500 rounded transition-opacity cursor-pointer flex-shrink-0"
                             title="删除记录"
                           >
                             <Trash2 size={13} />
@@ -1281,11 +1281,11 @@ export const MainDashboard: FC<MainDashboardProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="pt-3 border-t border-[rgba(16,38,38,0.08)] mt-4 text-center">
+            <div className="pt-3 border-t border-[rgba(28,29,33,0.08)] mt-4 text-center">
               <button
                 type="button"
                 onClick={onViewAllNotes}
-                className="text-xs text-[#647674] hover:text-[#176C6B] transition-colors inline-flex items-center justify-center gap-1 cursor-pointer font-medium"
+                className="text-xs text-[#6B7280] hover:text-[#5E6AD2] transition-colors inline-flex items-center justify-center gap-1 cursor-pointer font-medium"
               >
                 <span>全部记录 ({notes.length})</span>
                 <ChevronRight size={13} />
@@ -1294,18 +1294,18 @@ export const MainDashboard: FC<MainDashboardProps> = ({
           </div>
 
           {/* CARD 4: 最近文件 */}
-          <div className="rounded-2xl bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-2xs p-5 flex flex-col justify-between">
+          <div className="rounded-2xl bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] shadow-2xs p-5 flex flex-col justify-between">
             <div>
               {/* Header */}
               <div className="flex items-center justify-between mb-3.5">
                 <div className="flex items-center gap-2">
-                  <FileText size={17} className="text-[#176C6B]" />
-                  <h3 className="text-[15px] font-semibold text-[#0F2322]">最近文件</h3>
+                  <FileText size={17} className="text-[#5E6AD2]" />
+                  <h3 className="text-[15px] font-semibold text-[#1C1D21]">最近文件</h3>
                 </div>
                 <button 
                   type="button"
                   onClick={handlePickLocalFile}
-                  className="text-[#647674] hover:text-[#3A4B4A] p-1 cursor-pointer"
+                  className="text-[#6B7280] hover:text-[#43474F] p-1 cursor-pointer"
                   title="上传或查看文件"
                 >
                   <MoreHorizontal size={16} />
@@ -1317,13 +1317,13 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                 {displayFilesList.length === 0 ? (
                   <div 
                     onClick={handlePickLocalFile}
-                    className="py-7 px-4 border border-dashed border-[rgba(16,38,38,0.08)] rounded-xl flex flex-col items-center justify-center text-center cursor-pointer hover:border-teal-300 hover:bg-teal-50/20 transition-all group"
+                    className="py-7 px-4 border border-dashed border-[rgba(28,29,33,0.08)] rounded-xl flex flex-col items-center justify-center text-center cursor-pointer hover:border-teal-300 hover:bg-teal-50/20 transition-all group"
                   >
-                    <div className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-[#647674] group-hover:bg-teal-50 group-hover:text-[#176C6B] mb-2 transition-colors">
+                    <div className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-[#6B7280] group-hover:bg-teal-50 group-hover:text-[#5E6AD2] mb-2 transition-colors">
                       <Plus size={16} />
                     </div>
-                    <p className="text-xs font-semibold text-[#3A4B4A]">暂无关联文件</p>
-                    <p className="text-[11px] text-[#647674] mt-0.5">点击选择本地文件以关联到工作台</p>
+                    <p className="text-xs font-semibold text-[#43474F]">暂无关联文件</p>
+                    <p className="text-[11px] text-[#6B7280] mt-0.5">点击选择本地文件以关联到工作台</p>
                   </div>
                 ) : (
                   displayFilesList.map((f) => (
@@ -1341,10 +1341,10 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                           {f.badgeText}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="text-xs font-semibold text-[#0F2322] truncate group-hover:text-[#176C6B] transition-colors">
+                          <div className="text-xs font-semibold text-[#1C1D21] truncate group-hover:text-[#5E6AD2] transition-colors">
                             {f.name}
                           </div>
-                          <div className="text-[11px] text-[#647674] truncate mt-0.5 font-mono">
+                          <div className="text-[11px] text-[#6B7280] truncate mt-0.5 font-mono">
                             {f.dateText} · {f.sizeText}
                           </div>
                         </div>
@@ -1356,11 +1356,11 @@ export const MainDashboard: FC<MainDashboardProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="pt-3 border-t border-[rgba(16,38,38,0.08)] mt-4 text-center">
+            <div className="pt-3 border-t border-[rgba(28,29,33,0.08)] mt-4 text-center">
               <button
                 type="button"
                 onClick={onViewAllFiles}
-                className="text-xs text-[#647674] hover:text-[#176C6B] transition-colors inline-flex items-center justify-center gap-1 cursor-pointer font-medium"
+                className="text-xs text-[#6B7280] hover:text-[#5E6AD2] transition-colors inline-flex items-center justify-center gap-1 cursor-pointer font-medium"
               >
                 <span>查看全部文件 ({dashboardFiles.length})</span>
                 <ChevronRight size={13} />
@@ -1371,16 +1371,16 @@ export const MainDashboard: FC<MainDashboardProps> = ({
 
         {/* COLUMN 3: 日程安排 (Spans Full Height of Both Rows!) */}
         <div className="flex flex-col">
-          <div className="rounded-2xl bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-2xs p-5 flex flex-col justify-between h-full">
+          <div className="rounded-2xl bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] shadow-2xs p-5 flex flex-col justify-between h-full">
             <div className="flex-1 flex flex-col min-h-0">
               {/* Header */}
               <div className="flex items-center justify-between mb-3.5 flex-shrink-0">
                 <div className="flex items-center gap-2">
-                  <CalendarIcon size={17} className="text-[#176C6B]" />
-                  <h3 className="text-[15px] font-semibold text-[#0F2322]">日程安排</h3>
+                  <CalendarIcon size={17} className="text-[#5E6AD2]" />
+                  <h3 className="text-[15px] font-semibold text-[#1C1D21]">日程安排</h3>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-[#647674] font-medium flex items-center gap-0.5 cursor-pointer">
+                  <span className="text-xs text-[#6B7280] font-medium flex items-center gap-0.5 cursor-pointer">
                     <span>近7天</span>
                     <ChevronDown size={12} />
                   </span>
@@ -1390,7 +1390,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                       setQuickAddDate(todayStr);
                       setIsQuickAddMemo(true);
                     }}
-                    className="bg-[#E3EFEE] hover:bg-teal-100 text-[#176C6B] px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors"
+                    className="bg-[#ECEEF9] hover:bg-teal-100 text-[#5E6AD2] px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors"
                   >
                     <Plus size={12} strokeWidth={2.5} />
                     <span>新建</span>
@@ -1399,17 +1399,17 @@ export const MainDashboard: FC<MainDashboardProps> = ({
               </div>
 
               {/* Week Range Bar: < 9月7日 - 9月13日 > */}
-              <div className="flex items-center justify-between px-2 py-1 mb-2 text-xs text-[#3A4B4A] font-semibold flex-shrink-0">
+              <div className="flex items-center justify-between px-2 py-1 mb-2 text-xs text-[#43474F] font-semibold flex-shrink-0">
                 <button
                   type="button"
                   onClick={() => changeDateBy(-7)}
-                  className="text-[#647674] hover:text-[#3A4B4A] p-1 cursor-pointer"
+                  className="text-[#6B7280] hover:text-[#43474F] p-1 cursor-pointer"
                   title="上一周"
                 >
                   <ChevronLeft size={14} />
                 </button>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-medium text-[#3A4B4A]">
+                  <span className="text-xs font-medium text-[#43474F]">
                     {next7Days[0]?.monthDay} - {next7Days[6]?.monthDay}
                   </span>
                   {selectedDate !== todayStr && (
@@ -1419,7 +1419,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                         onSelectDate?.(todayStr);
                         setSelectedWeekDay(todayStr);
                       }}
-                      className="text-[11px] font-normal text-[#176C6B] hover:underline cursor-pointer bg-teal-50 px-1.5 py-0.5 rounded"
+                      className="text-[11px] font-normal text-[#5E6AD2] hover:underline cursor-pointer bg-teal-50 px-1.5 py-0.5 rounded"
                       title="快速返回今天"
                     >
                       回到今日
@@ -1429,7 +1429,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                 <button
                   type="button"
                   onClick={() => changeDateBy(7)}
-                  className="text-[#647674] hover:text-[#3A4B4A] p-1 cursor-pointer"
+                  className="text-[#6B7280] hover:text-[#43474F] p-1 cursor-pointer"
                   title="下一周"
                 >
                   <ChevronRight size={14} />
@@ -1437,7 +1437,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
               </div>
 
               {/* 7-Day Day Selector Bar */}
-              <div className="grid grid-cols-7 gap-1 pb-3 mb-3 border-b border-[rgba(16,38,38,0.08)] flex-shrink-0">
+              <div className="grid grid-cols-7 gap-1 pb-3 mb-3 border-b border-[rgba(28,29,33,0.08)] flex-shrink-0">
                 {next7Days.map((d) => {
                   const isSelected = selectedWeekDay === d.dateStr || (!selectedWeekDay && d.isToday);
                   const hasMemos = d.memos.length > 0;
@@ -1448,17 +1448,17 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                       onClick={() => setSelectedWeekDay(d.dateStr)}
                       className={`flex flex-col items-center py-2 px-1 rounded-xl transition-all cursor-pointer relative ${
                         isSelected
-                          ? 'bg-[#E3EFEE] text-[#176C6B] font-bold'
-                          : 'text-[#647674] hover:text-[#0F2322] hover:bg-slate-50'
+                          ? 'bg-[#ECEEF9] text-[#5E6AD2] font-bold'
+                          : 'text-[#6B7280] hover:text-[#1C1D21] hover:bg-slate-50'
                       }`}
                     >
                       <span className="text-[11px] font-medium opacity-75">{d.shortDayOfWeek}</span>
                       <span className="text-xs font-bold font-mono mt-0.5">{d.dayNum}</span>
                       <div className="h-1.5 mt-1 flex items-center justify-center">
                         {hasMemos ? (
-                          <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-[#176C6B]' : 'bg-teal-500'}`} />
+                          <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-[#5E6AD2]' : 'bg-teal-500'}`} />
                         ) : isSelected ? (
-                          <span className="w-1 h-1 rounded-full bg-[#176C6B]" />
+                          <span className="w-1 h-1 rounded-full bg-[#5E6AD2]" />
                         ) : null}
                       </div>
                     </button>
@@ -1472,8 +1472,8 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                 {selectedWeekDay && selectedWeekDay !== todayStr && selectedWeekDay !== addDays(todayStr, 1) && (
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-bold text-[#0F2322] flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#176C6B]" />
+                      <span className="text-xs font-bold text-[#1C1D21] flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#5E6AD2]" />
                         <span>已选 {next7Days.find(d => d.dateStr === selectedWeekDay)?.monthDay || selectedWeekDay} {next7Days.find(d => d.dateStr === selectedWeekDay)?.dayOfWeek}</span>
                       </span>
                       <button
@@ -1482,7 +1482,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                           setQuickAddDate(selectedWeekDay);
                           setIsQuickAddMemo(true);
                         }}
-                        className="text-[#647674] hover:text-[#176C6B] p-0.5 cursor-pointer"
+                        className="text-[#6B7280] hover:text-[#5E6AD2] p-0.5 cursor-pointer"
                         title="在此日期添加日程"
                       >
                         <Plus size={13} />
@@ -1490,7 +1490,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                     </div>
 
                     {selectedDayMemos.length === 0 ? (
-                      <div className="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50/60 text-xs text-[#647674]">
+                      <div className="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50/60 text-xs text-[#6B7280]">
                         <span>该日暂无日程安排</span>
                         <button
                           type="button"
@@ -1498,7 +1498,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                             setQuickAddDate(selectedWeekDay);
                             setIsQuickAddMemo(true);
                           }}
-                          className="text-[#176C6B] hover:underline font-medium text-xs flex items-center gap-0.5 cursor-pointer"
+                          className="text-[#5E6AD2] hover:underline font-medium text-xs flex items-center gap-0.5 cursor-pointer"
                         >
                           <Plus size={12} />
                           <span>添加</span>
@@ -1508,10 +1508,10 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                       <div className="space-y-2">
                         {selectedDayMemos.map((s) => (
                           <div key={s.id} className="flex items-center justify-between text-xs py-1.5 px-2 rounded-lg bg-teal-50/30 border border-teal-100/60 transition-colors group">
-                            <span className="w-14 text-[#647674] font-mono text-[11px] flex-shrink-0">{s.time}</span>
-                            <span className={`flex-1 font-medium truncate pr-2 ${s.completed ? 'line-through text-[#647674]' : 'text-[#3A4B4A]'}`}>{s.title}</span>
+                            <span className="w-14 text-[#6B7280] font-mono text-[11px] flex-shrink-0">{s.time}</span>
+                            <span className={`flex-1 font-medium truncate pr-2 ${s.completed ? 'line-through text-[#6B7280]' : 'text-[#43474F]'}`}>{s.title}</span>
                             <div className="flex items-center gap-1.5 flex-shrink-0">
-                              <span className="text-[10px] px-2 py-0.5 rounded-full font-medium bg-teal-50 text-[#176C6B]">
+                              <span className="text-[10px] px-2 py-0.5 rounded-full font-medium bg-teal-50 text-[#5E6AD2]">
                                 {s.tag}
                               </span>
                               {s.rawMemo && (
@@ -1519,7 +1519,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => handleToggleMemoStatus(s.rawMemo!)}
-                                    className="p-0.5 text-[#647674] hover:text-[#176C6B] cursor-pointer"
+                                    className="p-0.5 text-[#6B7280] hover:text-[#5E6AD2] cursor-pointer"
                                     title={s.completed ? "标记未完成" : "标记完成"}
                                   >
                                     <CheckSquare size={12} />
@@ -1527,7 +1527,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => handleDeleteMemo(s.id!)}
-                                    className="p-0.5 text-[#647674] hover:text-rose-500 cursor-pointer"
+                                    className="p-0.5 text-[#6B7280] hover:text-rose-500 cursor-pointer"
                                     title="删除日程"
                                   >
                                     <Trash2 size={12} />
@@ -1545,7 +1545,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                 {/* Group: 今日 */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-[#0F2322]">
+                    <span className="text-xs font-bold text-[#1C1D21]">
                       今日 {todayDisplay}
                     </span>
                     <button
@@ -1554,7 +1554,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                         setQuickAddDate(todayStr);
                         setIsQuickAddMemo(true);
                       }}
-                      className="text-[#647674] hover:text-[#176C6B] p-0.5 cursor-pointer"
+                      className="text-[#6B7280] hover:text-[#5E6AD2] p-0.5 cursor-pointer"
                       title="添加今日日程"
                     >
                       <Plus size={13} />
@@ -1562,7 +1562,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                   </div>
 
                   {realTodayMemos.length === 0 ? (
-                    <div className="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50/60 text-xs text-[#647674]">
+                    <div className="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50/60 text-xs text-[#6B7280]">
                       <span>今日暂无日程安排</span>
                       <button
                         type="button"
@@ -1570,7 +1570,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                           setQuickAddDate(todayStr);
                           setIsQuickAddMemo(true);
                         }}
-                        className="text-[#176C6B] hover:underline font-medium text-xs flex items-center gap-0.5 cursor-pointer"
+                        className="text-[#5E6AD2] hover:underline font-medium text-xs flex items-center gap-0.5 cursor-pointer"
                       >
                         <Plus size={12} />
                         <span>添加</span>
@@ -1580,10 +1580,10 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                     <div className="space-y-2">
                       {realTodayMemos.map((s) => (
                         <div key={s.id} className="flex items-center justify-between text-xs py-1.5 px-2 rounded-lg hover:bg-slate-50 transition-colors group">
-                          <span className="w-14 text-[#647674] font-mono text-[11px] flex-shrink-0">{s.time}</span>
-                          <span className={`flex-1 font-medium truncate pr-2 ${s.completed ? 'line-through text-[#647674]' : 'text-[#3A4B4A]'}`}>{s.title}</span>
+                          <span className="w-14 text-[#6B7280] font-mono text-[11px] flex-shrink-0">{s.time}</span>
+                          <span className={`flex-1 font-medium truncate pr-2 ${s.completed ? 'line-through text-[#6B7280]' : 'text-[#43474F]'}`}>{s.title}</span>
                           <div className="flex items-center gap-1.5 flex-shrink-0">
-                            <span className="text-[10px] px-2 py-0.5 rounded-full font-medium bg-teal-50 text-[#176C6B]">
+                            <span className="text-[10px] px-2 py-0.5 rounded-full font-medium bg-teal-50 text-[#5E6AD2]">
                               {s.tag}
                             </span>
                             {s.rawMemo && (
@@ -1591,7 +1591,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => handleToggleMemoStatus(s.rawMemo!)}
-                                  className="p-0.5 text-[#647674] hover:text-[#176C6B] cursor-pointer"
+                                  className="p-0.5 text-[#6B7280] hover:text-[#5E6AD2] cursor-pointer"
                                   title={s.completed ? "标记未完成" : "标记完成"}
                                 >
                                   <CheckSquare size={12} />
@@ -1599,7 +1599,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteMemo(s.id!)}
-                                  className="p-0.5 text-[#647674] hover:text-rose-500 cursor-pointer"
+                                  className="p-0.5 text-[#6B7280] hover:text-rose-500 cursor-pointer"
                                   title="删除日程"
                                 >
                                   <Trash2 size={12} />
@@ -1616,7 +1616,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                 {/* Group: 明日 */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-[#0F2322]">
+                    <span className="text-xs font-bold text-[#1C1D21]">
                       明日 {tomorrowDisplay}
                     </span>
                     <button
@@ -1625,7 +1625,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                         setQuickAddDate(addDays(todayStr, 1));
                         setIsQuickAddMemo(true);
                       }}
-                      className="text-[#647674] hover:text-[#176C6B] p-0.5 cursor-pointer"
+                      className="text-[#6B7280] hover:text-[#5E6AD2] p-0.5 cursor-pointer"
                       title="添加明日日程"
                     >
                       <Plus size={13} />
@@ -1633,7 +1633,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                   </div>
 
                   {realTomorrowMemos.length === 0 ? (
-                    <div className="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50/60 text-xs text-[#647674]">
+                    <div className="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50/60 text-xs text-[#6B7280]">
                       <span>明日暂无日程安排</span>
                       <button
                         type="button"
@@ -1641,7 +1641,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                           setQuickAddDate(addDays(todayStr, 1));
                           setIsQuickAddMemo(true);
                         }}
-                        className="text-[#176C6B] hover:underline font-medium text-xs flex items-center gap-0.5 cursor-pointer"
+                        className="text-[#5E6AD2] hover:underline font-medium text-xs flex items-center gap-0.5 cursor-pointer"
                       >
                         <Plus size={12} />
                         <span>添加</span>
@@ -1651,10 +1651,10 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                     <div className="space-y-2">
                       {realTomorrowMemos.map((s) => (
                         <div key={s.id} className="flex items-center justify-between text-xs py-1.5 px-2 rounded-lg hover:bg-slate-50 transition-colors group">
-                          <span className="w-14 text-[#647674] font-mono text-[11px] flex-shrink-0">{s.time}</span>
-                          <span className={`flex-1 font-medium truncate pr-2 ${s.completed ? 'line-through text-[#647674]' : 'text-[#3A4B4A]'}`}>{s.title}</span>
+                          <span className="w-14 text-[#6B7280] font-mono text-[11px] flex-shrink-0">{s.time}</span>
+                          <span className={`flex-1 font-medium truncate pr-2 ${s.completed ? 'line-through text-[#6B7280]' : 'text-[#43474F]'}`}>{s.title}</span>
                           <div className="flex items-center gap-1.5 flex-shrink-0">
-                            <span className="text-[10px] px-2 py-0.5 rounded-full font-medium bg-teal-50 text-[#176C6B]">
+                            <span className="text-[10px] px-2 py-0.5 rounded-full font-medium bg-teal-50 text-[#5E6AD2]">
                               {s.tag}
                             </span>
                             {s.rawMemo && (
@@ -1662,7 +1662,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => handleToggleMemoStatus(s.rawMemo!)}
-                                  className="p-0.5 text-[#647674] hover:text-[#176C6B] cursor-pointer"
+                                  className="p-0.5 text-[#6B7280] hover:text-[#5E6AD2] cursor-pointer"
                                   title={s.completed ? "标记未完成" : "标记完成"}
                                 >
                                   <CheckSquare size={12} />
@@ -1670,7 +1670,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteMemo(s.id!)}
-                                  className="p-0.5 text-[#647674] hover:text-rose-500 cursor-pointer"
+                                  className="p-0.5 text-[#6B7280] hover:text-rose-500 cursor-pointer"
                                   title="删除日程"
                                 >
                                   <Trash2 size={12} />
@@ -1687,11 +1687,11 @@ export const MainDashboard: FC<MainDashboardProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="pt-3 border-t border-[rgba(16,38,38,0.08)] mt-4 text-center flex-shrink-0">
+            <div className="pt-3 border-t border-[rgba(28,29,33,0.08)] mt-4 text-center flex-shrink-0">
               <button
                 type="button"
                 onClick={() => onNavigateView?.('calendar')}
-                className="text-xs text-[#647674] hover:text-[#176C6B] transition-colors inline-flex items-center justify-center gap-1 cursor-pointer font-medium"
+                className="text-xs text-[#6B7280] hover:text-[#5E6AD2] transition-colors inline-flex items-center justify-center gap-1 cursor-pointer font-medium"
               >
                 <span>查看更多日程</span>
                 <ChevronRight size={13} />
@@ -1703,46 +1703,46 @@ export const MainDashboard: FC<MainDashboardProps> = ({
 
       {/* 4. 本周专注 + 工作日报 */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4.5">
-        <section className="lg:col-span-2 rounded-2xl bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-[0_1px_3px_rgba(19,61,74,0.05)] p-5">
+        <section className="lg:col-span-2 rounded-2xl bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] shadow-[0_1px_3px_rgba(28,29,33,0.05)] p-5">
           <div className="flex items-baseline gap-2.5">
-            <h3 className="text-[15px] font-semibold text-[#0F2322]">本周专注</h3>
-            <span className="text-[12.5px] text-[#647674]" style={{ fontVariantNumeric: 'tabular-nums' }}>
+            <h3 className="text-[15px] font-semibold text-[#1C1D21]">本周专注</h3>
+            <span className="text-[12.5px] text-[#6B7280]" style={{ fontVariantNumeric: 'tabular-nums' }}>
               共 {Math.round(weekFocus.reduce((sum, d) => sum + d.hours, 0) * 10) / 10} 小时
             </span>
           </div>
           <div className="flex items-end gap-3 h-[118px] pt-3">
             {weekFocus.map((d, i) => (
               <div key={d.label} className="flex-1 flex flex-col items-center justify-end gap-1.5 h-full">
-                <span className={`text-[11px] font-semibold ${d.isToday ? 'text-[#C4633F]' : 'text-[#647674]'}`} style={{ fontVariantNumeric: 'tabular-nums' }}>
+                <span className={`text-[11px] font-semibold ${d.isToday ? 'text-[#D97706]' : 'text-[#6B7280]'}`} style={{ fontVariantNumeric: 'tabular-nums' }}>
                   {d.hours}
                 </span>
                 <div
-                  className={`wb-bar-grow w-full max-w-[36px] rounded-t-[5px] rounded-b-[2px] ${d.isToday ? 'bg-[#C4633F]' : 'bg-[rgba(23,108,107,0.28)]'}`}
+                  className={`wb-bar-grow w-full max-w-[36px] rounded-t-[5px] rounded-b-[2px] ${d.isToday ? 'bg-[#D97706]' : 'bg-[rgba(94,106,210,0.28)]'}`}
                   style={{ height: `${Math.max(4, Math.round((d.hours / Math.max(1, ...weekFocus.map((x) => x.hours))) * 72))}px`, animationDelay: `${i * 50}ms` }}
                 />
-                <span className="text-[12px] text-[#647674]">{d.label}</span>
+                <span className="text-[12px] text-[#6B7280]">{d.label}</span>
               </div>
             ))}
-            {weekFocus.length === 0 && <p className="text-[13px] text-[#647674] pb-6">暂无专注记录，用工具里的计时器开始第一次专注。</p>}
+            {weekFocus.length === 0 && <p className="text-[13px] text-[#6B7280] pb-6">暂无专注记录，用工具里的计时器开始第一次专注。</p>}
           </div>
         </section>
-        <section className="rounded-2xl bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-[0_1px_3px_rgba(19,61,74,0.05)] p-5 flex flex-col">
-          <h3 className="text-[15px] font-semibold text-[#0F2322]">工作日报</h3>
-          <p className="text-[13.5px] text-[#3A4B4A] leading-relaxed mt-2">
-            今天已完成 <b className="text-[#0F2322]">{completedNum} 件</b>，专注 <b className="text-[#0F2322]">{focusHours} 小时</b>。完成项会自动汇总进日报，周五可直接生成周报。
+        <section className="rounded-2xl bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] shadow-[0_1px_3px_rgba(28,29,33,0.05)] p-5 flex flex-col">
+          <h3 className="text-[15px] font-semibold text-[#1C1D21]">工作日报</h3>
+          <p className="text-[13.5px] text-[#43474F] leading-relaxed mt-2">
+            今天已完成 <b className="text-[#1C1D21]">{completedNum} 件</b>，专注 <b className="text-[#1C1D21]">{focusHours} 小时</b>。完成项会自动汇总进日报，周五可直接生成周报。
           </p>
           <div className="flex gap-2.5 mt-auto pt-4">
             <button
               type="button"
               onClick={() => onNavigateView?.('reports')}
-              className="min-h-9 px-4 rounded-[9px] bg-[#176C6B] hover:bg-[#125856] text-white text-[13.5px] font-semibold cursor-pointer"
+              className="min-h-9 px-4 rounded-[9px] bg-[#5E6AD2] hover:bg-[#4B57B8] text-white text-[13.5px] font-semibold cursor-pointer"
             >
               写今天的日报
             </button>
             <button
               type="button"
               onClick={() => onNavigateView?.('statistics')}
-              className="min-h-9 px-4 rounded-[9px] border border-[rgba(16,38,38,0.14)] hover:border-[#176C6B] hover:text-[#176C6B] text-[#3A4B4A] text-[13.5px] font-semibold cursor-pointer"
+              className="min-h-9 px-4 rounded-[9px] border border-[rgba(28,29,33,0.14)] hover:border-[#5E6AD2] hover:text-[#5E6AD2] text-[#43474F] text-[13.5px] font-semibold cursor-pointer"
             >
               AI 写周报
             </button>
@@ -1846,21 +1846,21 @@ export const MainDashboard: FC<MainDashboardProps> = ({
       {/* POPUP MODAL 3.5: 新建日程安排备忘 */}
       {isQuickAddMemo && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 animate-fade-in">
-          <div className="bg-[#FDFEFE] rounded-2xl w-full max-w-sm p-5 shadow-xl border border-[rgba(16,38,38,0.08)] select-none animate-scale-up">
-            <div className="flex items-center justify-between pb-3 border-b border-[rgba(16,38,38,0.08)] mb-4">
+          <div className="bg-[#FFFFFF] rounded-2xl w-full max-w-sm p-5 shadow-xl border border-[rgba(28,29,33,0.08)] select-none animate-scale-up">
+            <div className="flex items-center justify-between pb-3 border-b border-[rgba(28,29,33,0.08)] mb-4">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-teal-50 text-[#176C6B] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl bg-teal-50 text-[#5E6AD2] flex items-center justify-center">
                   <CalendarIcon size={16} strokeWidth={2} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#0F2322]">新建日程安排</h3>
-                  <p className="text-[11px] text-[#647674] mt-0.5">添加最近日程与备忘事项</p>
+                  <h3 className="text-sm font-bold text-[#1C1D21]">新建日程安排</h3>
+                  <p className="text-[11px] text-[#6B7280] mt-0.5">添加最近日程与备忘事项</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsQuickAddMemo(false)}
-                className="text-[#647674] hover:text-[#3A4B4A] p-1 rounded-lg transition-colors cursor-pointer"
+                className="text-[#6B7280] hover:text-[#43474F] p-1 rounded-lg transition-colors cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -1868,46 +1868,46 @@ export const MainDashboard: FC<MainDashboardProps> = ({
 
             <form onSubmit={handleQuickAddMemoSubmit} className="space-y-3.5">
               <div>
-                <label className="text-xs text-[#3A4B4A] font-medium mb-1 block">日期</label>
+                <label className="text-xs text-[#43474F] font-medium mb-1 block">日期</label>
                 <input
                   type="date"
                   value={quickAddDate || todayStr}
                   onChange={(e) => setQuickAddDate(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-[rgba(16,38,38,0.08)] bg-transparent focus:bg-[#FDFEFE] focus:outline-none focus:border-[#176C6B] text-[#0F2322]"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-[rgba(28,29,33,0.08)] bg-transparent focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5E6AD2] text-[#1C1D21]"
                 />
               </div>
               <div>
-                <label className="text-xs text-[#3A4B4A] font-medium mb-1 block">时间</label>
+                <label className="text-xs text-[#43474F] font-medium mb-1 block">时间</label>
                 <input
                   type="text"
                   placeholder="例如: 09:30 - 11:00 或 全天"
                   value={newMemoTime}
                   onChange={(e) => setNewMemoTime(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-[rgba(16,38,38,0.08)] bg-transparent focus:bg-[#FDFEFE] focus:outline-none focus:border-[#176C6B] text-[#0F2322]"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-[rgba(28,29,33,0.08)] bg-transparent focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5E6AD2] text-[#1C1D21]"
                 />
               </div>
               <div>
-                <label className="text-xs text-[#3A4B4A] font-medium mb-1 block">日程内容</label>
+                <label className="text-xs text-[#43474F] font-medium mb-1 block">日程内容</label>
                 <input
                   type="text"
                   placeholder="请输入日程安排事项..."
                   value={newMemoContent}
                   onChange={(e) => setNewMemoContent(e.target.value)}
                   autoFocus
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-[rgba(16,38,38,0.08)] bg-transparent focus:bg-[#FDFEFE] focus:outline-none focus:border-[#176C6B] text-[#0F2322]"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-[rgba(28,29,33,0.08)] bg-transparent focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5E6AD2] text-[#1C1D21]"
                 />
               </div>
               <div className="flex items-center justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setIsQuickAddMemo(false)}
-                  className="px-3.5 py-1.5 text-xs rounded-xl text-[#3A4B4A] hover:bg-slate-100 transition-colors cursor-pointer"
+                  className="px-3.5 py-1.5 text-xs rounded-xl text-[#43474F] hover:bg-slate-100 transition-colors cursor-pointer"
                 >
                   取消
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 text-xs font-semibold rounded-xl bg-[#176C6B] text-white hover:bg-teal-700 shadow-xs transition-colors cursor-pointer"
+                  className="px-4 py-1.5 text-xs font-semibold rounded-xl bg-[#5E6AD2] text-white hover:bg-teal-700 shadow-xs transition-colors cursor-pointer"
                 >
                   保存
                 </button>
@@ -1920,21 +1920,21 @@ export const MainDashboard: FC<MainDashboardProps> = ({
       {/* POPUP MODAL 4: 自定义在此页面展示的功能 */}
       {isToolConfigModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 animate-fade-in">
-          <div className="bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-2xl rounded-2xl w-full max-w-md p-6 select-none animate-scale-up">
-            <div className="flex items-center justify-between pb-3.5 border-b border-[rgba(16,38,38,0.08)]">
+          <div className="bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] shadow-2xl rounded-2xl w-full max-w-md p-6 select-none animate-scale-up">
+            <div className="flex items-center justify-between pb-3.5 border-b border-[rgba(28,29,33,0.08)]">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-teal-50 text-[#176C6B] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl bg-teal-50 text-[#5E6AD2] flex items-center justify-center">
                   <SlidersHorizontal size={16} strokeWidth={2} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#0F2322]">自定义在此页面展示的功能</h3>
-                  <p className="text-[11px] text-[#647674] mt-0.5">勾选要在首页「常用工具」中展示的工具卡片</p>
+                  <h3 className="text-sm font-bold text-[#1C1D21]">自定义在此页面展示的功能</h3>
+                  <p className="text-[11px] text-[#6B7280] mt-0.5">勾选要在首页「常用工具」中展示的工具卡片</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsToolConfigModalOpen(false)}
-                className="p-1 rounded-xl text-[#647674] hover:text-[#3A4B4A] hover:bg-slate-100 transition-colors cursor-pointer"
+                className="p-1 rounded-xl text-[#6B7280] hover:text-[#43474F] hover:bg-slate-100 transition-colors cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -1951,8 +1951,8 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                     onClick={() => handleToggleToolVisibility(tool.id)}
                     className={`p-3 rounded-2xl border transition-all flex items-center justify-between cursor-pointer ${
                       isSelected
-                        ? 'bg-teal-50/50 border-[#176C6B]/30 shadow-2xs'
-                        : 'bg-slate-50/60 border-[rgba(16,38,38,0.08)] hover:bg-slate-50'
+                        ? 'bg-teal-50/50 border-[#5E6AD2]/30 shadow-2xs'
+                        : 'bg-slate-50/60 border-[rgba(28,29,33,0.08)] hover:bg-slate-50'
                     }`}
                   >
                     <div className="flex items-center gap-3 flex-1 min-w-0 pr-2">
@@ -1963,14 +1963,14 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-xs font-bold text-[#0F2322] truncate">
+                          <span className="text-xs font-bold text-[#1C1D21] truncate">
                             {tool.name}
                           </span>
-                          <span className="text-[9px] font-semibold px-1.5 py-0.2 rounded-md bg-slate-100 text-[#3A4B4A]">
+                          <span className="text-[9px] font-semibold px-1.5 py-0.2 rounded-md bg-slate-100 text-[#43474F]">
                             {tool.tag}
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#647674] truncate mt-0.5">
+                        <p className="text-[11px] text-[#6B7280] truncate mt-0.5">
                           {tool.description}
                         </p>
                       </div>
@@ -1979,24 +1979,24 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                     {/* Switch Toggle */}
                     <div
                       className={`w-10 h-6 rounded-full transition-colors p-0.5 flex items-center ${
-                        isSelected ? 'bg-[#176C6B] justify-end' : 'bg-slate-300 justify-start'
+                        isSelected ? 'bg-[#5E6AD2] justify-end' : 'bg-slate-300 justify-start'
                       }`}
                     >
-                      <div className="w-5 h-5 rounded-full bg-[#FDFEFE] shadow-sm"></div>
+                      <div className="w-5 h-5 rounded-full bg-[#FFFFFF] shadow-sm"></div>
                     </div>
                   </div>
                 );
               })}
             </div>
 
-            <div className="pt-3.5 border-t border-[rgba(16,38,38,0.08)] flex items-center justify-between">
-              <span className="text-[11px] text-[#647674] font-mono">
+            <div className="pt-3.5 border-t border-[rgba(28,29,33,0.08)] flex items-center justify-between">
+              <span className="text-[11px] text-[#6B7280] font-mono">
                 已选 {visibleToolIds.filter((id) => TOOL_ITEMS.some((t) => t.id === id)).length} / {TOOL_ITEMS.length} 个工具
               </span>
               <button
                 type="button"
                 onClick={() => setIsToolConfigModalOpen(false)}
-                className="px-4 py-1.5 text-xs font-semibold rounded-xl shadow-xs transition-all cursor-pointer text-white bg-[#176C6B] hover:bg-teal-700"
+                className="px-4 py-1.5 text-xs font-semibold rounded-xl shadow-xs transition-all cursor-pointer text-white bg-[#5E6AD2] hover:bg-teal-700"
               >
                 完成
               </button>
@@ -2008,21 +2008,21 @@ export const MainDashboard: FC<MainDashboardProps> = ({
       {/* POPUP MODAL 5: 快速翻译 */}
       {isTranslateModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 animate-fade-in">
-          <div className="bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-2xl rounded-2xl w-full max-w-lg p-6 select-none animate-scale-up">
-            <div className="flex items-center justify-between pb-3.5 border-b border-[rgba(16,38,38,0.08)]">
+          <div className="bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] shadow-2xl rounded-2xl w-full max-w-lg p-6 select-none animate-scale-up">
+            <div className="flex items-center justify-between pb-3.5 border-b border-[rgba(28,29,33,0.08)]">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                   <Languages size={17} strokeWidth={2} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#0F2322]">快速翻译</h3>
-                  <p className="text-[11px] text-[#647674] mt-0.5">支持中英双向即时互译</p>
+                  <h3 className="text-sm font-bold text-[#1C1D21]">快速翻译</h3>
+                  <p className="text-[11px] text-[#6B7280] mt-0.5">支持中英双向即时互译</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsTranslateModalOpen(false)}
-                className="p-1 rounded-xl text-[#647674] hover:text-[#3A4B4A] hover:bg-slate-100 transition-colors cursor-pointer"
+                className="p-1 rounded-xl text-[#6B7280] hover:text-[#43474F] hover:bg-slate-100 transition-colors cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -2030,8 +2030,8 @@ export const MainDashboard: FC<MainDashboardProps> = ({
 
             <div className="py-4 space-y-3.5">
               {/* Language Switcher */}
-              <div className="flex items-center justify-between px-3 py-1.5 bg-transparent border border-[rgba(16,38,38,0.08)] rounded-xl text-xs">
-                <span className="font-semibold text-[#3A4B4A]">
+              <div className="flex items-center justify-between px-3 py-1.5 bg-transparent border border-[rgba(28,29,33,0.08)] rounded-xl text-xs">
+                <span className="font-semibold text-[#43474F]">
                   {translateLang === 'zh-en' ? '中文 (简体)' : 'English (英文)'}
                 </span>
                 <button
@@ -2041,13 +2041,13 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                     setTranslateInput(translateOutput);
                     setTranslateOutput('');
                   }}
-                  className="p-1 text-[#647674] hover:text-[#176C6B] hover:bg-[#FDFEFE] rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
+                  className="p-1 text-[#6B7280] hover:text-[#5E6AD2] hover:bg-[#FFFFFF] rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
                   title="切换语言方向"
                 >
                   <ArrowRightLeft size={13} />
                   <span className="text-[11px]">切换</span>
                 </button>
-                <span className="font-semibold text-[#3A4B4A]">
+                <span className="font-semibold text-[#43474F]">
                   {translateLang === 'zh-en' ? 'English (英文)' : '中文 (简体)'}
                 </span>
               </div>
@@ -2064,7 +2064,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                     }
                   }}
                   placeholder={translateLang === 'zh-en' ? '输入要翻译的中文内容 (按 Ctrl+Enter 快速翻译)...' : 'Type English text here (Ctrl+Enter to translate)...'}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[rgba(16,38,38,0.08)] bg-transparent focus:bg-[#FDFEFE] focus:outline-none focus:border-[#176C6B] text-[#0F2322] resize-none transition-colors"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[rgba(28,29,33,0.08)] bg-transparent focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5E6AD2] text-[#1C1D21] resize-none transition-colors"
                   autoFocus
                 />
               </div>
@@ -2075,7 +2075,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                   type="button"
                   onClick={handleTranslate}
                   disabled={isTranslating || !translateInput.trim()}
-                  className="px-4 py-1.5 text-xs font-semibold rounded-xl bg-[#176C6B] text-white hover:bg-teal-700 disabled:opacity-50 disabled:cursor-not-allowed shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
+                  className="px-4 py-1.5 text-xs font-semibold rounded-xl bg-[#5E6AD2] text-white hover:bg-teal-700 disabled:opacity-50 disabled:cursor-not-allowed shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
                 >
                   {isTranslating ? (
                     <>
@@ -2096,7 +2096,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                     <button
                       type="button"
                       onClick={handleCopyTranslateResult}
-                      className="text-[11px] text-emerald-600 hover:text-emerald-800 flex items-center gap-1 cursor-pointer bg-[#FDFEFE] px-2 py-0.5 rounded-md border border-emerald-200 shadow-2xs"
+                      className="text-[11px] text-emerald-600 hover:text-emerald-800 flex items-center gap-1 cursor-pointer bg-[#FFFFFF] px-2 py-0.5 rounded-md border border-emerald-200 shadow-2xs"
                     >
                       {copiedTranslate ? (
                         <>
@@ -2111,7 +2111,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                       )}
                     </button>
                   </div>
-                  <p className="text-xs text-[#0F2322] whitespace-pre-wrap leading-relaxed select-text font-sans">
+                  <p className="text-xs text-[#1C1D21] whitespace-pre-wrap leading-relaxed select-text font-sans">
                     {translateOutput}
                   </p>
                 </div>
@@ -2124,21 +2124,21 @@ export const MainDashboard: FC<MainDashboardProps> = ({
       {/* POPUP MODAL 6: 便携计算器 */}
       {isCalculatorModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 animate-fade-in">
-          <div className="bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-2xl rounded-2xl w-full max-w-xs p-5 select-none animate-scale-up">
-            <div className="flex items-center justify-between pb-3 border-b border-[rgba(16,38,38,0.08)]">
+          <div className="bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] shadow-2xl rounded-2xl w-full max-w-xs p-5 select-none animate-scale-up">
+            <div className="flex items-center justify-between pb-3 border-b border-[rgba(28,29,33,0.08)]">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-slate-100 text-[#3A4B4A] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl bg-slate-100 text-[#43474F] flex items-center justify-center">
                   <Calculator size={17} strokeWidth={2} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#0F2322]">便携计算器</h3>
-                  <p className="text-[11px] text-[#647674] mt-0.5">即时日常运算辅助</p>
+                  <h3 className="text-sm font-bold text-[#1C1D21]">便携计算器</h3>
+                  <p className="text-[11px] text-[#6B7280] mt-0.5">即时日常运算辅助</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsCalculatorModalOpen(false)}
-                className="p-1 rounded-xl text-[#647674] hover:text-[#3A4B4A] hover:bg-slate-100 transition-colors cursor-pointer"
+                className="p-1 rounded-xl text-[#6B7280] hover:text-[#43474F] hover:bg-slate-100 transition-colors cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -2147,7 +2147,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
             <div className="py-4 space-y-3">
               {/* LCD Display */}
               <div className="bg-slate-900 text-white rounded-2xl p-3.5 shadow-inner flex flex-col justify-between min-h-[72px]">
-                <div className="text-[11px] text-[#647674] font-mono text-right truncate h-4">
+                <div className="text-[11px] text-[#6B7280] font-mono text-right truncate h-4">
                   {calcExpression || '0'}
                 </div>
                 <div className="text-2xl font-bold font-mono text-right truncate text-emerald-400">
@@ -2159,29 +2159,29 @@ export const MainDashboard: FC<MainDashboardProps> = ({
               <div className="grid grid-cols-4 gap-2">
                 {[
                   { label: 'C', val: 'C', color: 'text-rose-500 bg-rose-50 hover:bg-rose-100' },
-                  { label: 'DEL', val: 'DEL', color: 'text-[#3A4B4A] bg-slate-100 hover:bg-slate-200' },
-                  { label: '(', val: '(', color: 'text-[#3A4B4A] bg-slate-100 hover:bg-slate-200' },
-                  { label: ')', val: ')', color: 'text-[#3A4B4A] bg-slate-100 hover:bg-slate-200' },
+                  { label: 'DEL', val: 'DEL', color: 'text-[#43474F] bg-slate-100 hover:bg-slate-200' },
+                  { label: '(', val: '(', color: 'text-[#43474F] bg-slate-100 hover:bg-slate-200' },
+                  { label: ')', val: ')', color: 'text-[#43474F] bg-slate-100 hover:bg-slate-200' },
                   
-                  { label: '7', val: '7', color: 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-                  { label: '8', val: '8', color: 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-                  { label: '9', val: '9', color: 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-                  { label: '÷', val: '/', color: 'text-[#176C6B] bg-teal-50 hover:bg-teal-100' },
+                  { label: '7', val: '7', color: 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+                  { label: '8', val: '8', color: 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+                  { label: '9', val: '9', color: 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+                  { label: '÷', val: '/', color: 'text-[#5E6AD2] bg-teal-50 hover:bg-teal-100' },
 
-                  { label: '4', val: '4', color: 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-                  { label: '5', val: '5', color: 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-                  { label: '6', val: '6', color: 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-                  { label: '×', val: '*', color: 'text-[#176C6B] bg-teal-50 hover:bg-teal-100' },
+                  { label: '4', val: '4', color: 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+                  { label: '5', val: '5', color: 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+                  { label: '6', val: '6', color: 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+                  { label: '×', val: '*', color: 'text-[#5E6AD2] bg-teal-50 hover:bg-teal-100' },
 
-                  { label: '1', val: '1', color: 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-                  { label: '2', val: '2', color: 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-                  { label: '3', val: '3', color: 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-                  { label: '-', val: '-', color: 'text-[#176C6B] bg-teal-50 hover:bg-teal-100' },
+                  { label: '1', val: '1', color: 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+                  { label: '2', val: '2', color: 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+                  { label: '3', val: '3', color: 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+                  { label: '-', val: '-', color: 'text-[#5E6AD2] bg-teal-50 hover:bg-teal-100' },
 
-                  { label: '0', val: '0', color: 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-                  { label: '.', val: '.', color: 'text-[#0F2322] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] hover:bg-slate-50' },
-                  { label: '=', val: '=', color: 'text-white bg-[#176C6B] hover:bg-teal-700 font-bold shadow-xs' },
-                  { label: '+', val: '+', color: 'text-[#176C6B] bg-teal-50 hover:bg-teal-100' },
+                  { label: '0', val: '0', color: 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+                  { label: '.', val: '.', color: 'text-[#1C1D21] bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] hover:bg-slate-50' },
+                  { label: '=', val: '=', color: 'text-white bg-[#5E6AD2] hover:bg-teal-700 font-bold shadow-xs' },
+                  { label: '+', val: '+', color: 'text-[#5E6AD2] bg-teal-50 hover:bg-teal-100' },
                 ].map((btn) => (
                   <button
                     key={btn.label}
@@ -2199,7 +2199,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyCalcResult}
-                  className="text-xs text-[#176C6B] hover:underline flex items-center gap-1 cursor-pointer font-medium"
+                  className="text-xs text-[#5E6AD2] hover:underline flex items-center gap-1 cursor-pointer font-medium"
                 >
                   {copiedCalc ? <Check size={13} /> : <Copy size={13} />}
                   <span>{copiedCalc ? '已复制结果' : '复制计算结果'}</span>
@@ -2207,7 +2207,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsCalculatorModalOpen(false)}
-                  className="px-3.5 py-1 text-xs font-semibold rounded-xl text-[#647674] hover:bg-slate-100 transition-colors cursor-pointer"
+                  className="px-3.5 py-1 text-xs font-semibold rounded-xl text-[#6B7280] hover:bg-slate-100 transition-colors cursor-pointer"
                 >
                   关闭
                 </button>

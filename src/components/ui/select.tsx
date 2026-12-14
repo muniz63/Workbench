@@ -16,7 +16,7 @@ const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      'flex h-9 w-full items-center justify-between rounded-xl border border-black/[0.1] bg-[#FDFEFE] px-3 py-2 text-[13.5px] text-[#0F2322] shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-all placeholder:text-[#647674] focus:outline-none focus:ring-2 focus:ring-[#176C6B]/30 disabled:cursor-not-allowed disabled:opacity-40 [&>span]:line-clamp-1 dark:border-white/[0.1] dark:bg-[#0C0F11]/70 dark:text-[#F2F5F5] dark:placeholder:text-[#8FA8A4] dark:focus:ring-[#5FC4BE]/30',
+      'flex h-9 w-full items-center justify-between rounded-xl border border-black/[0.1] bg-[#FFFFFF] px-3 py-2 text-[13.5px] text-[#1C1D21] shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-all placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#5E6AD2]/30 disabled:cursor-not-allowed disabled:opacity-40 [&>span]:line-clamp-1 dark:border-white/[0.1] dark:bg-[#0C0F11]/70 dark:text-[#F1F2F4] dark:placeholder:text-[#6B7280] dark:focus:ring-[#828FFF]/30',
       className
     )}
     {...props}
@@ -36,7 +36,7 @@ const SelectScrollUpButton = React.forwardRef<
   <SelectPrimitive.ScrollUpButton
     ref={ref}
     className={cn(
-      'flex cursor-default items-center justify-center py-1 text-[#647674] dark:text-[#8FA8A4]',
+      'flex cursor-default items-center justify-center py-1 text-[#6B7280] dark:text-[#6B7280]',
       className
     )}
     {...props}
@@ -53,7 +53,7 @@ const SelectScrollDownButton = React.forwardRef<
   <SelectPrimitive.ScrollDownButton
     ref={ref}
     className={cn(
-      'flex cursor-default items-center justify-center py-1 text-[#647674] dark:text-[#8FA8A4]',
+      'flex cursor-default items-center justify-center py-1 text-[#6B7280] dark:text-[#6B7280]',
       className
     )}
     {...props}
@@ -72,7 +72,7 @@ const SelectContent = React.forwardRef<
     <SelectPrimitive.Content
       ref={ref}
       className={cn(
-        'relative z-50 max-h-96 min-w-[8rem] overflow-hidden rounded-xl border border-[rgba(16,38,38,0.08)] bg-[#FDFEFE] p-1 text-[#0F2322] shadow-[0_12px_32px_rgba(0,0,0,0.12)] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 dark:border-white/10 dark:bg-[#0C0F11]/90 dark:text-[#F2F5F5] dark:shadow-[0_16px_40px_rgba(0,0,0,0.6)]',
+        'relative z-50 max-h-96 min-w-[8rem] overflow-hidden rounded-xl border border-[rgba(28,29,33,0.08)] bg-[#FFFFFF] p-1 text-[#1C1D21] shadow-[0_12px_32px_rgba(0,0,0,0.12)] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 dark:border-white/10 dark:bg-[#0C0F11]/90 dark:text-[#F1F2F4] dark:shadow-[0_16px_40px_rgba(0,0,0,0.6)]',
         position === 'popper' &&
           'data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1',
         className
@@ -102,7 +102,7 @@ const SelectLabel = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.Label
     ref={ref}
-    className={cn('px-2.5 py-1.5 text-[11px] font-semibold text-[#647674] dark:text-[#8FA8A4]', className)}
+    className={cn('px-2.5 py-1.5 text-[11px] font-semibold text-[#6B7280] dark:text-[#6B7280]', className)}
     {...props}
   />
 ))
@@ -115,7 +115,7 @@ const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      'relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-8 pr-2.5 text-[13.5px] outline-none transition-colors focus:bg-[#176C6B] focus:text-white data-[disabled]:pointer-events-none data-[disabled]:opacity-40 dark:focus:bg-[#5FC4BE] dark:focus:text-black dark:focus:font-medium',
+      'relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-8 pr-2.5 text-[13.5px] outline-none transition-colors focus:bg-[#5E6AD2] focus:text-white data-[disabled]:pointer-events-none data-[disabled]:opacity-40 dark:focus:bg-[#828FFF] dark:focus:text-black dark:focus:font-medium',
       className
     )}
     {...props}

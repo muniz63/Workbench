@@ -278,7 +278,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             {/* Top Page Header */}
             <div className="flex items-center justify-between">
               <div>
-                <h1 className={`text-[20px] font-bold tracking-tight leading-[1.3] tracking-tight ${isOledTheme ? 'text-[#F2F5F5] font-mono' : 'text-[#0F2322]'}`}>
+                <h1 className={`text-[20px] font-bold tracking-tight leading-[1.3] tracking-tight ${isOledTheme ? 'text-[#F1F2F4] font-mono' : 'text-[#1C1D21]'}`}>
                   设置
                 </h1>
               </div>
@@ -300,7 +300,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <div className={`${
               isOledTheme 
                 ? 'bg-[#0C0F11] border border-white/[0.08] shadow-[0_12px_40px_rgba(0,0,0,0.6)]' 
-                : 'liquid-glass bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-sm'
+                : 'liquid-glass bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] shadow-sm'
             } rounded-2xl p-5 relative overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-4`}>
               <div className="flex items-center gap-4">
                 <div className={`w-16 h-16 rounded-2xl overflow-hidden shadow-md border-2 ${
@@ -313,23 +313,23 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <User size={28} className={isOledTheme ? 'text-[#3A4B4A]' : 'text-[#647674]'} />
+                    <User size={28} className={isOledTheme ? 'text-[#43474F]' : 'text-[#6B7280]'} />
                   )}
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h2 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F2F5F5] font-mono' : 'text-[#0F2322]'}`}>
+                    <h2 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F1F2F4] font-mono' : 'text-[#1C1D21]'}`}>
                       {currentUser?.username || '未登录'}
                     </h2>
                     <span className={`px-2.5 py-0.5 rounded-full ${
                       isOledTheme 
-                        ? 'bg-[#5FC4BE]/10 text-[#5FC4BE] border border-[#5FC4BE]/30 font-mono' 
-                        : 'bg-teal-50 text-[#176C6B] border border-teal-200/60'
+                        ? 'bg-[#828FFF]/10 text-[#828FFF] border border-[#828FFF]/30 font-mono' 
+                        : 'bg-teal-50 text-[#5E6AD2] border border-teal-200/60'
                     } text-[12px] font-medium`}>
                       个人版
                     </span>
                   </div>
-                  <p className={`text-[13px] ${isOledTheme ? 'text-[#8FA8A4] font-mono' : 'text-[#3A4B4A]'} mt-0.5`}>
+                  <p className={`text-[13px] ${isOledTheme ? 'text-[#6B7280] font-mono' : 'text-[#43474F]'} mt-0.5`}>
                     创建于 {currentUser?.created_at ? new Date(currentUser.created_at).toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\//g, '.') : '2026.09.03'}
                   </p>
                 </div>
@@ -340,8 +340,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 onClick={() => setActiveSection('profile')}
                 className={`flex items-center gap-1.5 px-4 py-2 rounded-xl ${
                   isOledTheme 
-                    ? 'bg-[#5FC4BE] hover:bg-[#5FC4BE] text-[#050607] font-mono' 
-                    : 'bg-[#176C6B] hover:bg-teal-700 text-white'
+                    ? 'bg-[#828FFF] hover:bg-[#828FFF] text-[#050607] font-mono' 
+                    : 'bg-[#5E6AD2] hover:bg-teal-700 text-white'
                 } text-[14px] font-medium shadow-xs transition-all active:scale-95 cursor-pointer`}
               >
                 <User size={15} />
@@ -356,8 +356,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 onClick={() => setActiveSection('profile')}
                 className={`p-5 rounded-2xl border ${
                   isOledTheme 
-                    ? 'bg-[#0C0F11] hover:bg-[#111417] border-white/[0.08] hover:border-[#5FC4BE]/30 shadow-[0_8px_30px_rgba(0,0,0,0.5)]' 
-                    : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] shadow-xs hover:shadow-md'
+                    ? 'bg-[#0C0F11] hover:bg-[#111417] border-white/[0.08] hover:border-[#828FFF]/30 shadow-[0_8px_30px_rgba(0,0,0,0.5)]' 
+                    : 'bg-[#FFFFFF] border-[rgba(28,29,33,0.08)] shadow-xs hover:shadow-md'
                 } transition-all group cursor-pointer flex flex-col justify-between`}
               >
                 <div>
@@ -368,19 +368,19 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       } flex items-center justify-center shadow-2xs`}>
                         <Sparkles size={20} />
                       </div>
-                      <h3 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F2F5F5] group-hover:text-[#5FC4BE]' : 'text-[#0F2322] group-hover:text-[#176C6B]'} transition-colors`}>
+                      <h3 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F1F2F4] group-hover:text-[#828FFF]' : 'text-[#1C1D21] group-hover:text-[#5E6AD2]'} transition-colors`}>
                         个人资料
                       </h3>
                     </div>
                     <span className={`text-[12px] px-2.5 py-0.5 rounded-full font-medium ${
-                      isOledTheme ? 'bg-white/[0.06] text-[#8FA8A4] font-mono' : 'bg-slate-100 text-[#3A4B4A]'
+                      isOledTheme ? 'bg-white/[0.06] text-[#6B7280] font-mono' : 'bg-slate-100 text-[#43474F]'
                     }`}>
                       {currentUser?.avatar_url ? '已同步' : '默认预设'}
                     </span>
                   </div>
                 </div>
-                <div className={`pt-3 border-t ${isOledTheme ? 'border-white/[0.08]' : 'border-[rgba(16,38,38,0.08)]'} flex items-center justify-between`}>
-                  <span className={`text-[13px] ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'} font-medium`}>
+                <div className={`pt-3 border-t ${isOledTheme ? 'border-white/[0.08]' : 'border-[rgba(28,29,33,0.08)]'} flex items-center justify-between`}>
+                  <span className={`text-[13px] ${isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F]'} font-medium`}>
                     8 款预设 · 本地导入
                   </span>
                   <button
@@ -390,7 +390,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       setActiveSection('profile');
                     }}
                     className={`flex items-center gap-1 text-[13px] font-medium ${
-                      isOledTheme ? 'text-[#5FC4BE] font-mono' : 'text-[#176C6B]'
+                      isOledTheme ? 'text-[#828FFF] font-mono' : 'text-[#5E6AD2]'
                     } group-hover:translate-x-0.5 transition-transform`}
                   >
                     <span>进入设置</span>
@@ -404,8 +404,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 onClick={() => setActiveSection('ai')}
                 className={`p-5 rounded-2xl border ${
                   isOledTheme 
-                    ? 'bg-[#0C0F11] hover:bg-[#111417] border-white/[0.08] hover:border-[#5FC4BE]/30 shadow-[0_8px_30px_rgba(0,0,0,0.5)]' 
-                    : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] shadow-xs hover:shadow-md'
+                    ? 'bg-[#0C0F11] hover:bg-[#111417] border-white/[0.08] hover:border-[#828FFF]/30 shadow-[0_8px_30px_rgba(0,0,0,0.5)]' 
+                    : 'bg-[#FFFFFF] border-[rgba(28,29,33,0.08)] shadow-xs hover:shadow-md'
                 } transition-all group cursor-pointer flex flex-col justify-between`}
               >
                 <div>
@@ -413,26 +413,26 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     <div className="flex items-center gap-3">
                       <div className={`w-10 h-10 rounded-xl ${
                         isOledTheme 
-                          ? 'bg-[#5FC4BE]/10 text-[#5FC4BE] border border-[#5FC4BE]/20' 
-                          : 'bg-[#176C6B] text-white'
+                          ? 'bg-[#828FFF]/10 text-[#828FFF] border border-[#828FFF]/20' 
+                          : 'bg-[#5E6AD2] text-white'
                       } flex items-center justify-center shadow-2xs`}>
                         <Bot size={20} />
                       </div>
-                      <h3 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F2F5F5] group-hover:text-[#5FC4BE]' : 'text-[#0F2322] group-hover:text-[#176C6B]'} transition-colors`}>
+                      <h3 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F1F2F4] group-hover:text-[#828FFF]' : 'text-[#1C1D21] group-hover:text-[#5E6AD2]'} transition-colors`}>
                         模型服务
                       </h3>
                     </div>
                     <span className={`text-[12px] px-2.5 py-0.5 rounded-full font-medium ${
                       hasAiKey 
                         ? (isOledTheme ? 'bg-[#7FB069]/10 text-[#7FB069] border border-[#7FB069]/30 font-mono' : 'bg-emerald-50 text-emerald-700 border border-emerald-200/80') 
-                        : (isOledTheme ? 'bg-white/[0.06] text-[#8FA8A4]' : 'bg-slate-100 text-[#3A4B4A]')
+                        : (isOledTheme ? 'bg-white/[0.06] text-[#6B7280]' : 'bg-slate-100 text-[#43474F]')
                     }`}>
                       {hasAiKey ? (aiModel || '已连接') : '未连接'}
                     </span>
                   </div>
                 </div>
-                <div className={`pt-3 border-t ${isOledTheme ? 'border-white/[0.08]' : 'border-[rgba(16,38,38,0.08)]'} flex items-center justify-between`}>
-                  <span className={`text-[13px] ${isOledTheme ? 'text-[#8FA8A4] font-mono' : 'text-[#3A4B4A]'} font-medium`}>
+                <div className={`pt-3 border-t ${isOledTheme ? 'border-white/[0.08]' : 'border-[rgba(28,29,33,0.08)]'} flex items-center justify-between`}>
+                  <span className={`text-[13px] ${isOledTheme ? 'text-[#6B7280] font-mono' : 'text-[#43474F]'} font-medium`}>
                     模型：{aiModel || '未配置'} · 语义解析
                   </span>
                   <button
@@ -442,7 +442,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       setActiveSection('ai');
                     }}
                     className={`flex items-center gap-1 text-[13px] font-medium ${
-                      isOledTheme ? 'text-[#5FC4BE] font-mono' : 'text-[#176C6B]'
+                      isOledTheme ? 'text-[#828FFF] font-mono' : 'text-[#5E6AD2]'
                     } group-hover:translate-x-0.5 transition-transform`}
                   >
                     <span>进入设置</span>
@@ -456,8 +456,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 onClick={() => setActiveSection('security')}
                 className={`p-5 rounded-2xl border ${
                   isOledTheme 
-                    ? 'bg-[#0C0F11] hover:bg-[#111417] border-white/[0.08] hover:border-[#5FC4BE]/30 shadow-[0_8px_30px_rgba(0,0,0,0.5)]' 
-                    : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] shadow-xs hover:shadow-md'
+                    ? 'bg-[#0C0F11] hover:bg-[#111417] border-white/[0.08] hover:border-[#828FFF]/30 shadow-[0_8px_30px_rgba(0,0,0,0.5)]' 
+                    : 'bg-[#FFFFFF] border-[rgba(28,29,33,0.08)] shadow-xs hover:shadow-md'
                 } transition-all group cursor-pointer flex flex-col justify-between`}
               >
                 <div>
@@ -470,7 +470,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       } flex items-center justify-center shadow-2xs`}>
                         <ShieldCheck size={20} />
                       </div>
-                      <h3 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F2F5F5] group-hover:text-[#5FC4BE]' : 'text-[#0F2322] group-hover:text-[#176C6B]'} transition-colors`}>
+                      <h3 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F1F2F4] group-hover:text-[#828FFF]' : 'text-[#1C1D21] group-hover:text-[#5E6AD2]'} transition-colors`}>
                         账号与安全
                       </h3>
                     </div>
@@ -483,8 +483,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     </span>
                   </div>
                 </div>
-                <div className={`pt-3 border-t ${isOledTheme ? 'border-white/[0.08]' : 'border-[rgba(16,38,38,0.08)]'} flex items-center justify-between`}>
-                  <span className={`text-[13px] ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'} font-medium`}>
+                <div className={`pt-3 border-t ${isOledTheme ? 'border-white/[0.08]' : 'border-[rgba(28,29,33,0.08)]'} flex items-center justify-between`}>
+                  <span className={`text-[13px] ${isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F]'} font-medium`}>
                     会话锁屏 · 本地加密
                   </span>
                   <button
@@ -494,7 +494,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       setActiveSection('security');
                     }}
                     className={`flex items-center gap-1 text-[13px] font-medium ${
-                      isOledTheme ? 'text-[#5FC4BE] font-mono' : 'text-[#176C6B]'
+                      isOledTheme ? 'text-[#828FFF] font-mono' : 'text-[#5E6AD2]'
                     } group-hover:translate-x-0.5 transition-transform`}
                   >
                     <span>进入设置</span>
@@ -508,31 +508,31 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 onClick={() => setActiveSection('about')}
                 className={`p-5 rounded-2xl border ${
                   isOledTheme 
-                    ? 'bg-[#0C0F11] hover:bg-[#111417] border-white/[0.08] hover:border-[#5FC4BE]/30 shadow-[0_8px_30px_rgba(0,0,0,0.5)]' 
-                    : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] shadow-xs hover:shadow-md'
+                    ? 'bg-[#0C0F11] hover:bg-[#111417] border-white/[0.08] hover:border-[#828FFF]/30 shadow-[0_8px_30px_rgba(0,0,0,0.5)]' 
+                    : 'bg-[#FFFFFF] border-[rgba(28,29,33,0.08)] shadow-xs hover:shadow-md'
                 } transition-all group cursor-pointer flex flex-col justify-between`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-3">
                       <div className={`w-10 h-10 rounded-xl ${
-                        isOledTheme ? 'bg-white/[0.04] text-[#8FA8A4] border border-white/[0.08]' : 'bg-slate-100 text-[#3A4B4A]'
+                        isOledTheme ? 'bg-white/[0.04] text-[#6B7280] border border-white/[0.08]' : 'bg-slate-100 text-[#43474F]'
                       } flex items-center justify-center shadow-2xs`}>
                         <Info size={20} />
                       </div>
-                      <h3 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F2F5F5] group-hover:text-[#5FC4BE]' : 'text-[#0F2322] group-hover:text-[#176C6B]'} transition-colors`}>
+                      <h3 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F1F2F4] group-hover:text-[#828FFF]' : 'text-[#1C1D21] group-hover:text-[#5E6AD2]'} transition-colors`}>
                         关于与存储
                       </h3>
                     </div>
                     <span className={`text-[12px] px-2.5 py-0.5 rounded-full font-medium ${
-                      isOledTheme ? 'bg-white/[0.06] text-[#8FA8A4] font-mono' : 'bg-slate-100 text-[#3A4B4A]'
+                      isOledTheme ? 'bg-white/[0.06] text-[#6B7280] font-mono' : 'bg-slate-100 text-[#43474F]'
                     }`}>
                       v2.0
                     </span>
                   </div>
                 </div>
-                <div className={`pt-3 border-t ${isOledTheme ? 'border-white/[0.08]' : 'border-[rgba(16,38,38,0.08)]'} flex items-center justify-between`}>
-                  <span className={`text-[13px] ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'} font-medium`}>
+                <div className={`pt-3 border-t ${isOledTheme ? 'border-white/[0.08]' : 'border-[rgba(28,29,33,0.08)]'} flex items-center justify-between`}>
+                  <span className={`text-[13px] ${isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F]'} font-medium`}>
                     数据存储 · 缓存清理
                   </span>
                   <button
@@ -542,7 +542,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       setActiveSection('about');
                     }}
                     className={`flex items-center gap-1 text-[13px] font-medium ${
-                      isOledTheme ? 'text-[#5FC4BE] font-mono' : 'text-[#176C6B]'
+                      isOledTheme ? 'text-[#828FFF] font-mono' : 'text-[#5E6AD2]'
                     } group-hover:translate-x-0.5 transition-transform`}
                   >
                     <span>查看详情</span>
@@ -555,15 +555,15 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         ) : (
           <div className="space-y-6 animate-fade-in">
             {/* Top Navigation Bar with Back Button */}
-            <div className={`flex items-center justify-between border-b ${isOledTheme ? 'border-white/[0.08]' : 'border-[rgba(16,38,38,0.08)]'} pb-4`}>
+            <div className={`flex items-center justify-between border-b ${isOledTheme ? 'border-white/[0.08]' : 'border-[rgba(28,29,33,0.08)]'} pb-4`}>
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={() => setActiveSection(null)}
                   className={`p-2 rounded-xl ${
                     isOledTheme 
-                      ? 'bg-[#111417] hover:bg-[#161B1E] border border-white/[0.08] text-[#F2F5F5]' 
-                      : 'bg-[#FDFEFE] hover:bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] text-[#0F2322]'
+                      ? 'bg-[#111417] hover:bg-[#161B1E] border border-white/[0.08] text-[#F1F2F4]' 
+                      : 'bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] text-[#1C1D21]'
                   } shadow-2xs transition-all active:scale-95 cursor-pointer flex items-center gap-1.5 text-[14px] font-medium`}
                   title="返回设置列表"
                 >
@@ -571,12 +571,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   <span>返回</span>
                 </button>
                 <div className={`h-4 w-px ${isOledTheme ? 'bg-white/[0.1]' : 'bg-slate-200'}`} />
-                <div className={`flex items-center gap-1.5 text-[14px] ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'}`}>
-                  <span className={`${isOledTheme ? 'hover:text-[#5FC4BE]' : 'hover:text-[#176C6B]'} cursor-pointer`} onClick={() => setActiveSection(null)}>
+                <div className={`flex items-center gap-1.5 text-[14px] ${isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F]'}`}>
+                  <span className={`${isOledTheme ? 'hover:text-[#828FFF]' : 'hover:text-[#5E6AD2]'} cursor-pointer`} onClick={() => setActiveSection(null)}>
                     设置
                   </span>
                   <span>/</span>
-                  <span className={`font-semibold ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>
+                  <span className={`font-semibold ${isOledTheme ? 'text-[#F1F2F4]' : 'text-[#1C1D21]'}`}>
                     {activeSection === 'profile' && '个人资料'}
                     {activeSection === 'ai' && '模型服务'}
                     {activeSection === 'security' && '账号与安全'}
@@ -599,8 +599,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     onClick={() => setActiveSection(tab.id as SettingSection)}
                     className={`px-3 py-1 text-[13px] rounded-lg font-medium transition-all cursor-pointer ${
                       activeSection === tab.id
-                        ? (isOledTheme ? 'bg-[#5FC4BE] text-[#050607] font-bold shadow-xs' : 'bg-[#FDFEFE] text-[#176C6B] shadow-2xs font-semibold')
-                        : (isOledTheme ? 'text-[#8FA8A4] hover:text-[#F2F5F5]' : 'text-[#3A4B4A] hover:text-[#0F2322]')
+                        ? (isOledTheme ? 'bg-[#828FFF] text-[#050607] font-bold shadow-xs' : 'bg-[#FFFFFF] text-[#5E6AD2] shadow-2xs font-semibold')
+                        : (isOledTheme ? 'text-[#6B7280] hover:text-[#F1F2F4]' : 'text-[#43474F] hover:text-[#1C1D21]')
                     }`}
                   >
                     {tab.label}
@@ -616,12 +616,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className={`${
                   isOledTheme 
                     ? 'bg-[#0C0F11] border border-white/[0.08] shadow-[0_12px_40px_rgba(0,0,0,0.6)]' 
-                    : 'liquid-glass bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-sm'
+                    : 'liquid-glass bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] shadow-sm'
                 } rounded-2xl p-6 space-y-4`}>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Sparkles size={18} className={isOledTheme ? 'text-[#5FC4BE]' : 'text-[#176C6B]'} />
-                      <h3 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F2F5F5] font-mono' : 'text-[#0F2322]'}`}>
+                      <Sparkles size={18} className={isOledTheme ? 'text-[#828FFF]' : 'text-[#5E6AD2]'} />
+                      <h3 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F1F2F4] font-mono' : 'text-[#1C1D21]'}`}>
                         用户头像
                       </h3>
                     </div>
@@ -642,7 +642,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
                   {/* Preset Avatars Grid */}
                   <div>
-                    <div className={`text-[11px] font-semibold ${isOledTheme ? 'text-[#8FA8A4] font-mono' : 'text-[#647674]'} mb-2.5`}>
+                    <div className={`text-[11px] font-semibold ${isOledTheme ? 'text-[#6B7280] font-mono' : 'text-[#6B7280]'} mb-2.5`}>
                       预设图库
                     </div>
                     <div className="grid grid-cols-4 sm:grid-cols-8 gap-3">
@@ -655,19 +655,19 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                             onClick={() => handleSelectPreset(preset.url)}
                             className={`group relative p-1.5 rounded-2xl transition-all duration-200 cursor-pointer flex flex-col items-center gap-1 ${
                               isSelected
-                                ? (isOledTheme ? 'bg-[#5FC4BE]/10 ring-2 ring-[#5FC4BE] shadow-sm' : 'bg-teal-50 ring-2 ring-[#176C6B] shadow-sm')
-                                : (isOledTheme ? 'hover:bg-white/[0.04] border border-transparent hover:border-white/[0.08]' : 'hover:bg-slate-100/80 border border-transparent hover:border-[rgba(16,38,38,0.08)]')
+                                ? (isOledTheme ? 'bg-[#828FFF]/10 ring-2 ring-[#828FFF] shadow-sm' : 'bg-teal-50 ring-2 ring-[#5E6AD2] shadow-sm')
+                                : (isOledTheme ? 'hover:bg-white/[0.04] border border-transparent hover:border-white/[0.08]' : 'hover:bg-slate-100/80 border border-transparent hover:border-[rgba(28,29,33,0.08)]')
                             }`}
                             title={preset.title}
                           >
                             <div className="w-12 h-12 rounded-xl overflow-hidden shadow-2xs group-hover:scale-105 transition-transform duration-200">
                               <img src={preset.url} alt={preset.title} className="w-full h-full object-cover" />
                             </div>
-                            <span className={`text-[10px] ${isOledTheme ? 'text-[#8FA8A4] group-hover:text-[#F2F5F5]' : 'text-[#647674] group-hover:text-[#0F2322]'} truncate w-full text-center`}>
+                            <span className={`text-[10px] ${isOledTheme ? 'text-[#6B7280] group-hover:text-[#F1F2F4]' : 'text-[#6B7280] group-hover:text-[#1C1D21]'} truncate w-full text-center`}>
                               {preset.title}
                             </span>
                             {isSelected && (
-                              <div className={`absolute top-1 right-1 w-4 h-4 rounded-full ${isOledTheme ? 'bg-[#5FC4BE] text-[#050607]' : 'bg-[#176C6B] text-white'} flex items-center justify-center shadow-xs`}>
+                              <div className={`absolute top-1 right-1 w-4 h-4 rounded-full ${isOledTheme ? 'bg-[#828FFF] text-[#050607]' : 'bg-[#5E6AD2] text-white'} flex items-center justify-center shadow-xs`}>
                                 <Check size={10} strokeWidth={3} />
                               </div>
                             )}
@@ -678,7 +678,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   </div>
 
                   {/* Custom Upload Trigger */}
-                  <div className={`pt-3 flex items-center justify-end border-t ${isOledTheme ? 'border-white/[0.08]' : 'border-[rgba(16,38,38,0.08)]'}`}>
+                  <div className={`pt-3 flex items-center justify-end border-t ${isOledTheme ? 'border-white/[0.08]' : 'border-[rgba(28,29,33,0.08)]'}`}>
                     <input
                       ref={fileInputRef}
                       type="file"
@@ -692,8 +692,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       disabled={isUploadingAvatar}
                       className={`px-4 py-2 rounded-xl ${
                         isOledTheme 
-                          ? 'bg-[#111417] hover:bg-[#161B1E] text-[#F2F5F5] border border-white/[0.08]' 
-                          : 'bg-slate-100 hover:bg-slate-200/80 text-[#0F2322] border border-[rgba(16,38,38,0.08)]'
+                          ? 'bg-[#111417] hover:bg-[#161B1E] text-[#F1F2F4] border border-white/[0.08]' 
+                          : 'bg-slate-100 hover:bg-slate-200/80 text-[#1C1D21] border border-[rgba(28,29,33,0.08)]'
                       } active:scale-98 text-[14px] font-medium flex items-center gap-2 transition-all cursor-pointer disabled:opacity-60`}
                     >
                       <Upload size={15} />
@@ -706,11 +706,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className={`${
                   isOledTheme 
                     ? 'bg-[#0C0F11] border border-white/[0.08] shadow-[0_12px_40px_rgba(0,0,0,0.6)]' 
-                    : 'liquid-glass bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-sm'
+                    : 'liquid-glass bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] shadow-sm'
                 } rounded-2xl p-6 space-y-4`}>
                   <div className="flex items-center gap-2">
-                    <User size={18} className={isOledTheme ? 'text-[#5FC4BE]' : 'text-[#176C6B]'} />
-                    <h3 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F2F5F5] font-mono' : 'text-[#0F2322]'}`}>
+                    <User size={18} className={isOledTheme ? 'text-[#828FFF]' : 'text-[#5E6AD2]'} />
+                    <h3 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F1F2F4] font-mono' : 'text-[#1C1D21]'}`}>
                       修改昵称
                     </h3>
                   </div>
@@ -737,8 +737,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         placeholder="输入新昵称 (2-16 位)"
                         className={`w-full px-4 py-2.5 text-[15px] leading-[24px] rounded-xl ${
                           isOledTheme 
-                            ? 'bg-[#111417] border-white/[0.08] text-[#F2F5F5] placeholder-[#3A4B4A] focus:border-[#5FC4BE] focus:ring-2 focus:ring-[#5FC4BE]/20' 
-                            : 'bg-slate-100/80 border-[rgba(16,38,38,0.08)] text-[#0F2322] placeholder-[#647674] focus:bg-[#FDFEFE] focus:border-[#176C6B] focus:ring-3 focus:ring-[#176C6B]/15'
+                            ? 'bg-[#111417] border-white/[0.08] text-[#F1F2F4] placeholder-[#43474F] focus:border-[#828FFF] focus:ring-2 focus:ring-[#828FFF]/20' 
+                            : 'bg-slate-100/80 border-[rgba(28,29,33,0.08)] text-[#1C1D21] placeholder-[#6B7280] focus:bg-[#FFFFFF] focus:border-[#5E6AD2] focus:ring-3 focus:ring-[#5E6AD2]/15'
                         } border outline-none transition-all`}
                       />
                     </div>
@@ -747,8 +747,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       disabled={isUpdatingUsername}
                       className={`px-5 py-2.5 rounded-xl ${
                         isOledTheme 
-                          ? 'bg-[#5FC4BE] hover:bg-[#5FC4BE] text-[#050607] font-mono' 
-                          : 'bg-[#176C6B] hover:bg-teal-700 text-white'
+                          ? 'bg-[#828FFF] hover:bg-[#828FFF] text-[#050607] font-mono' 
+                          : 'bg-[#5E6AD2] hover:bg-teal-700 text-white'
                       } text-[14px] font-medium shadow-xs transition-all active:scale-98 cursor-pointer disabled:opacity-60 flex-shrink-0 flex items-center justify-center gap-1.5`}
                     >
                       <Check size={15} />
@@ -764,18 +764,18 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <div className={`${
                 isOledTheme 
                   ? 'bg-[#0C0F11] border border-white/[0.08] shadow-[0_12px_40px_rgba(0,0,0,0.6)]' 
-                  : 'liquid-glass bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-sm'
+                  : 'liquid-glass bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] shadow-sm'
               } rounded-2xl p-6 space-y-5 animate-fade-in`}>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <div className={`w-8 h-8 rounded-xl ${
                       isOledTheme 
-                        ? 'bg-[#5FC4BE]/10 text-[#5FC4BE] border border-[#5FC4BE]/30' 
-                        : 'bg-[#176C6B] text-white'
+                        ? 'bg-[#828FFF]/10 text-[#828FFF] border border-[#828FFF]/30' 
+                        : 'bg-[#5E6AD2] text-white'
                     } flex items-center justify-center shadow-2xs`}>
                       <Bot size={18} />
                     </div>
-                    <h3 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F2F5F5] font-mono' : 'text-[#0F2322]'} flex items-center gap-2`}>
+                    <h3 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F1F2F4] font-mono' : 'text-[#1C1D21]'} flex items-center gap-2`}>
                       <span>模型服务</span>
                       {hasAiKey && (
                         <span className={`px-2.5 py-0.5 rounded-full ${
@@ -790,13 +790,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   </div>
                 </div>
 
-                <p className="text-[13px] text-[#647674] leading-relaxed">
+                <p className="text-[13px] text-[#6B7280] leading-relaxed">
                   智能速记与 AI 写周报共用此配置。周报会抓本周日报、已完成待办和专注时长生成草稿。
                 </p>
 
                 {/* Quick Presets */}
                 <div>
-                  <label className={`block text-[14px] font-medium ${isOledTheme ? 'text-[#8FA8A4] font-mono' : 'text-[#0F2322]'} mb-2 tracking-wider`}>
+                  <label className={`block text-[14px] font-medium ${isOledTheme ? 'text-[#6B7280] font-mono' : 'text-[#1C1D21]'} mb-2 tracking-wider`}>
                     常用预设
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -807,8 +807,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         onClick={() => handleSelectAiPreset(p)}
                         className={`px-3 py-1.5 rounded-xl text-[13px] font-medium border transition-all cursor-pointer ${
                           aiBaseUrl === p.url
-                            ? (isOledTheme ? 'bg-[#5FC4BE]/15 border-[#5FC4BE]/40 text-[#5FC4BE] font-mono shadow-xs' : 'bg-teal-50 border-teal-200 text-[#176C6B] shadow-2xs')
-                            : (isOledTheme ? 'bg-[#111417] border-white/[0.08] text-[#8FA8A4] hover:border-white/[0.2]' : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] text-[#3A4B4A] hover:bg-slate-100')
+                            ? (isOledTheme ? 'bg-[#828FFF]/15 border-[#828FFF]/40 text-[#828FFF] font-mono shadow-xs' : 'bg-teal-50 border-teal-200 text-[#5E6AD2] shadow-2xs')
+                            : (isOledTheme ? 'bg-[#111417] border-white/[0.08] text-[#6B7280] hover:border-white/[0.2]' : 'bg-[#FFFFFF] border-[rgba(28,29,33,0.08)] text-[#43474F] hover:bg-slate-100')
                         }`}
                       >
                         {p.name}
@@ -821,7 +821,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <form onSubmit={handleSaveAiConfig} className="space-y-4">
                   {/* API Base URL */}
                   <div>
-                    <label className={`block text-[14px] font-medium ${isOledTheme ? 'text-[#8FA8A4] font-mono' : 'text-[#0F2322]'} mb-1.5`}>
+                    <label className={`block text-[14px] font-medium ${isOledTheme ? 'text-[#6B7280] font-mono' : 'text-[#1C1D21]'} mb-1.5`}>
                       接口地址 (Base URL)
                     </label>
                     <input
@@ -831,15 +831,15 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       placeholder="https://api.openai.com/v1"
                       className={`w-full px-4 py-2.5 text-[15px] leading-[24px] font-mono rounded-xl ${
                         isOledTheme 
-                          ? 'bg-[#111417] border-white/[0.08] text-[#F2F5F5] placeholder-[#3A4B4A] focus:border-[#5FC4BE] focus:ring-2 focus:ring-[#5FC4BE]/20' 
-                          : 'bg-slate-100/80 border-[rgba(16,38,38,0.08)] text-[#0F2322] placeholder-[#647674] focus:bg-[#FDFEFE] focus:border-[#176C6B] focus:ring-3 focus:ring-[#176C6B]/15'
+                          ? 'bg-[#111417] border-white/[0.08] text-[#F1F2F4] placeholder-[#43474F] focus:border-[#828FFF] focus:ring-2 focus:ring-[#828FFF]/20' 
+                          : 'bg-slate-100/80 border-[rgba(28,29,33,0.08)] text-[#1C1D21] placeholder-[#6B7280] focus:bg-[#FFFFFF] focus:border-[#5E6AD2] focus:ring-3 focus:ring-[#5E6AD2]/15'
                       } border outline-none transition-all`}
                     />
                   </div>
 
                   {/* API Key */}
                   <div>
-                    <label className={`block text-[14px] font-medium ${isOledTheme ? 'text-[#8FA8A4] font-mono' : 'text-[#0F2322]'} mb-1.5`}>
+                    <label className={`block text-[14px] font-medium ${isOledTheme ? 'text-[#6B7280] font-mono' : 'text-[#1C1D21]'} mb-1.5`}>
                       API 密钥 (API Key)
                     </label>
                     <div className="relative">
@@ -850,14 +850,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         placeholder="sk-..."
                         className={`w-full pl-4 pr-11 py-2.5 text-[15px] leading-[24px] font-mono rounded-xl ${
                           isOledTheme 
-                            ? 'bg-[#111417] border-white/[0.08] text-[#F2F5F5] placeholder-[#3A4B4A] focus:border-[#5FC4BE] focus:ring-2 focus:ring-[#5FC4BE]/20' 
-                            : 'bg-slate-100/80 border-[rgba(16,38,38,0.08)] text-[#0F2322] placeholder-[#647674] focus:bg-[#FDFEFE] focus:border-[#176C6B] focus:ring-3 focus:ring-[#176C6B]/15'
+                            ? 'bg-[#111417] border-white/[0.08] text-[#F1F2F4] placeholder-[#43474F] focus:border-[#828FFF] focus:ring-2 focus:ring-[#828FFF]/20' 
+                            : 'bg-slate-100/80 border-[rgba(28,29,33,0.08)] text-[#1C1D21] placeholder-[#6B7280] focus:bg-[#FFFFFF] focus:border-[#5E6AD2] focus:ring-3 focus:ring-[#5E6AD2]/15'
                         } border outline-none transition-all`}
                       />
                       <button
                         type="button"
                         onClick={() => setShowAiKey(!showAiKey)}
-                        className={`absolute right-3 top-1/2 -translate-y-1/2 ${isOledTheme ? 'text-[#8FA8A4] hover:text-[#F2F5F5]' : 'text-[#647674] hover:text-[#3A4B4A]'} transition-colors p-1 cursor-pointer`}
+                        className={`absolute right-3 top-1/2 -translate-y-1/2 ${isOledTheme ? 'text-[#6B7280] hover:text-[#F1F2F4]' : 'text-[#6B7280] hover:text-[#43474F]'} transition-colors p-1 cursor-pointer`}
                         title={showAiKey ? '隐藏密钥' : '显示密钥'}
                       >
                         {showAiKey ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -867,7 +867,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
                   {/* Model Name */}
                   <div>
-                    <label className={`block text-[14px] font-medium ${isOledTheme ? 'text-[#8FA8A4] font-mono' : 'text-[#0F2322]'} mb-1.5`}>
+                    <label className={`block text-[14px] font-medium ${isOledTheme ? 'text-[#6B7280] font-mono' : 'text-[#1C1D21]'} mb-1.5`}>
                       模型标识 (Model)
                     </label>
                     <input
@@ -877,19 +877,19 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       placeholder="例如 gpt-4o-mini 或 deepseek-chat"
                       className={`w-full px-4 py-2.5 text-[15px] leading-[24px] font-mono rounded-xl ${
                         isOledTheme 
-                          ? 'bg-[#111417] border-white/[0.08] text-[#F2F5F5] placeholder-[#3A4B4A] focus:border-[#5FC4BE] focus:ring-2 focus:ring-[#5FC4BE]/20' 
-                          : 'bg-slate-100/80 border-[rgba(16,38,38,0.08)] text-[#0F2322] placeholder-[#647674] focus:bg-[#FDFEFE] focus:border-[#176C6B] focus:ring-3 focus:ring-[#176C6B]/15'
+                          ? 'bg-[#111417] border-white/[0.08] text-[#F1F2F4] placeholder-[#43474F] focus:border-[#828FFF] focus:ring-2 focus:ring-[#828FFF]/20' 
+                          : 'bg-slate-100/80 border-[rgba(28,29,33,0.08)] text-[#1C1D21] placeholder-[#6B7280] focus:bg-[#FFFFFF] focus:border-[#5E6AD2] focus:ring-3 focus:ring-[#5E6AD2]/15'
                       } border outline-none transition-all`}
                     />
                     <div className="flex items-center gap-1.5 mt-1.5">
-                      <span className={`text-[12px] ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'}`}>推荐模型:</span>
+                      <span className={`text-[12px] ${isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F]'}`}>推荐模型:</span>
                       {['gpt-4o-mini', 'gpt-4o', 'deepseek-chat', 'moonshot-v1-8k', 'qwen-turbo'].map((m) => (
                         <button
                           key={m}
                           type="button"
                           onClick={() => setAiModel(m)}
                           className={`text-[12px] font-mono ${
-                            isOledTheme ? 'text-[#5FC4BE] bg-[#5FC4BE]/10 border border-[#5FC4BE]/30' : 'text-[#176C6B] bg-teal-50/80'
+                            isOledTheme ? 'text-[#828FFF] bg-[#828FFF]/10 border border-[#828FFF]/30' : 'text-[#5E6AD2] bg-teal-50/80'
                           } hover:underline px-1.5 py-0.5 rounded cursor-pointer`}
                         >
                           {m}
@@ -920,18 +920,18 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       disabled={isTestingAi || !aiApiKey}
                       className={`px-4 py-2.5 rounded-xl ${
                         isOledTheme 
-                          ? 'bg-[#111417] hover:bg-[#161B1E] text-[#F2F5F5] border border-white/[0.08]' 
-                          : 'bg-slate-100 hover:bg-slate-200/80 text-[#0F2322] border border-[rgba(16,38,38,0.08)]'
+                          ? 'bg-[#111417] hover:bg-[#161B1E] text-[#F1F2F4] border border-white/[0.08]' 
+                          : 'bg-slate-100 hover:bg-slate-200/80 text-[#1C1D21] border border-[rgba(28,29,33,0.08)]'
                       } text-[14px] font-medium transition-all active:scale-98 cursor-pointer disabled:opacity-50 flex items-center gap-1.5`}
                     >
                       {isTestingAi ? (
                         <>
-                          <RefreshCw size={14} className={`animate-spin ${isOledTheme ? 'text-[#5FC4BE]' : 'text-[#176C6B]'}`} />
+                          <RefreshCw size={14} className={`animate-spin ${isOledTheme ? 'text-[#828FFF]' : 'text-[#5E6AD2]'}`} />
                           <span>测试中...</span>
                         </>
                       ) : (
                         <>
-                          <Activity size={14} className={isOledTheme ? 'text-[#5FC4BE]' : 'text-[#176C6B]'} />
+                          <Activity size={14} className={isOledTheme ? 'text-[#828FFF]' : 'text-[#5E6AD2]'} />
                           <span>测试连接</span>
                         </>
                       )}
@@ -942,8 +942,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       disabled={isSavingAi}
                       className={`px-5 py-2.5 rounded-xl ${
                         isOledTheme 
-                          ? 'bg-[#5FC4BE] hover:bg-[#5FC4BE] text-[#050607] font-mono' 
-                          : 'bg-[#176C6B] hover:bg-teal-700 text-white'
+                          ? 'bg-[#828FFF] hover:bg-[#828FFF] text-[#050607] font-mono' 
+                          : 'bg-[#5E6AD2] hover:bg-teal-700 text-white'
                       } text-[14px] font-medium shadow-xs transition-all active:scale-98 cursor-pointer disabled:opacity-60 flex items-center gap-1.5`}
                     >
                       <Check size={15} />
@@ -959,7 +959,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <div className={`${
                 isOledTheme 
                   ? 'bg-[#0C0F11] border border-white/[0.08] shadow-[0_12px_40px_rgba(0,0,0,0.6)]' 
-                  : 'liquid-glass bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-sm'
+                  : 'liquid-glass bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] shadow-sm'
               } rounded-2xl p-6 space-y-5 animate-fade-in`}>
                 <div className="flex items-center gap-2.5">
                   <div className={`w-8 h-8 rounded-xl ${
@@ -967,7 +967,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   } flex items-center justify-center shadow-2xs`}>
                     <KeyRound size={18} />
                   </div>
-                  <h3 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F2F5F5] font-mono' : 'text-[#0F2322]'}`}>
+                  <h3 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F1F2F4] font-mono' : 'text-[#1C1D21]'}`}>
                     修改密码
                   </h3>
                 </div>
@@ -987,7 +987,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
                 <form onSubmit={handleSavePassword} className="space-y-3 max-w-lg">
                   <div>
-                    <label className={`block text-[14px] font-medium ${isOledTheme ? 'text-[#8FA8A4] font-mono' : 'text-[#0F2322]'} mb-1`}>
+                    <label className={`block text-[14px] font-medium ${isOledTheme ? 'text-[#6B7280] font-mono' : 'text-[#1C1D21]'} mb-1`}>
                       原密码
                     </label>
                     <input
@@ -997,15 +997,15 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       placeholder="输入当前原密码"
                       className={`w-full px-4 py-2.5 text-[15px] leading-[24px] rounded-xl ${
                         isOledTheme 
-                          ? 'bg-[#111417] border-white/[0.08] text-[#F2F5F5] placeholder-[#3A4B4A] focus:border-[#5FC4BE] focus:ring-2 focus:ring-[#5FC4BE]/20' 
-                          : 'bg-slate-100/80 border-[rgba(16,38,38,0.08)] text-[#0F2322] placeholder-[#647674] focus:bg-[#FDFEFE] focus:border-[#176C6B] focus:ring-3 focus:ring-[#176C6B]/15'
+                          ? 'bg-[#111417] border-white/[0.08] text-[#F1F2F4] placeholder-[#43474F] focus:border-[#828FFF] focus:ring-2 focus:ring-[#828FFF]/20' 
+                          : 'bg-slate-100/80 border-[rgba(28,29,33,0.08)] text-[#1C1D21] placeholder-[#6B7280] focus:bg-[#FFFFFF] focus:border-[#5E6AD2] focus:ring-3 focus:ring-[#5E6AD2]/15'
                       } border outline-none transition-all`}
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className={`block text-[14px] font-medium ${isOledTheme ? 'text-[#8FA8A4] font-mono' : 'text-[#0F2322]'} mb-1`}>
+                      <label className={`block text-[14px] font-medium ${isOledTheme ? 'text-[#6B7280] font-mono' : 'text-[#1C1D21]'} mb-1`}>
                         新密码（至少 6 位）
                       </label>
                       <input
@@ -1015,13 +1015,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         placeholder="输入新密码"
                         className={`w-full px-4 py-2.5 text-[15px] leading-[24px] rounded-xl ${
                           isOledTheme 
-                            ? 'bg-[#111417] border-white/[0.08] text-[#F2F5F5] placeholder-[#3A4B4A] focus:border-[#5FC4BE] focus:ring-2 focus:ring-[#5FC4BE]/20' 
-                            : 'bg-slate-100/80 border-[rgba(16,38,38,0.08)] text-[#0F2322] placeholder-[#647674] focus:bg-[#FDFEFE] focus:border-[#176C6B] focus:ring-3 focus:ring-[#176C6B]/15'
+                            ? 'bg-[#111417] border-white/[0.08] text-[#F1F2F4] placeholder-[#43474F] focus:border-[#828FFF] focus:ring-2 focus:ring-[#828FFF]/20' 
+                            : 'bg-slate-100/80 border-[rgba(28,29,33,0.08)] text-[#1C1D21] placeholder-[#6B7280] focus:bg-[#FFFFFF] focus:border-[#5E6AD2] focus:ring-3 focus:ring-[#5E6AD2]/15'
                         } border outline-none transition-all`}
                       />
                     </div>
                     <div>
-                      <label className={`block text-[14px] font-medium ${isOledTheme ? 'text-[#8FA8A4] font-mono' : 'text-[#0F2322]'} mb-1`}>
+                      <label className={`block text-[14px] font-medium ${isOledTheme ? 'text-[#6B7280] font-mono' : 'text-[#1C1D21]'} mb-1`}>
                         确认新密码
                       </label>
                       <input
@@ -1031,8 +1031,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         placeholder="再次输入新密码"
                         className={`w-full px-4 py-2.5 text-[15px] leading-[24px] rounded-xl ${
                           isOledTheme 
-                            ? 'bg-[#111417] border-white/[0.08] text-[#F2F5F5] placeholder-[#3A4B4A] focus:border-[#5FC4BE] focus:ring-2 focus:ring-[#5FC4BE]/20' 
-                            : 'bg-slate-100/80 border-[rgba(16,38,38,0.08)] text-[#0F2322] placeholder-[#647674] focus:bg-[#FDFEFE] focus:border-[#176C6B] focus:ring-3 focus:ring-[#176C6B]/15'
+                            ? 'bg-[#111417] border-white/[0.08] text-[#F1F2F4] placeholder-[#43474F] focus:border-[#828FFF] focus:ring-2 focus:ring-[#828FFF]/20' 
+                            : 'bg-slate-100/80 border-[rgba(28,29,33,0.08)] text-[#1C1D21] placeholder-[#6B7280] focus:bg-[#FFFFFF] focus:border-[#5E6AD2] focus:ring-3 focus:ring-[#5E6AD2]/15'
                         } border outline-none transition-all`}
                       />
                     </div>
@@ -1043,8 +1043,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     disabled={isUpdatingPassword}
                     className={`mt-2 px-5 py-2.5 rounded-xl ${
                       isOledTheme 
-                        ? 'bg-[#5FC4BE] hover:bg-[#5FC4BE] text-[#050607] font-mono' 
-                        : 'bg-[#176C6B] hover:bg-teal-700 text-white'
+                        ? 'bg-[#828FFF] hover:bg-[#828FFF] text-[#050607] font-mono' 
+                        : 'bg-[#5E6AD2] hover:bg-teal-700 text-white'
                     } text-[14px] font-medium shadow-xs transition-all active:scale-98 cursor-pointer disabled:opacity-60 flex items-center gap-1.5`}
                   >
                     <ShieldCheck size={15} />
@@ -1059,66 +1059,66 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <div className={`${
                 isOledTheme 
                   ? 'bg-[#0C0F11] border border-white/[0.08] shadow-[0_12px_40px_rgba(0,0,0,0.6)]' 
-                  : 'liquid-glass bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-sm'
+                  : 'liquid-glass bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] shadow-sm'
               } rounded-2xl p-6 space-y-5 animate-fade-in`}>
                 <div className="flex items-center gap-2.5">
                   <div className={`w-8 h-8 rounded-xl ${
-                    isOledTheme ? 'bg-white/[0.04] text-[#8FA8A4] border border-white/[0.08]' : 'bg-slate-100 text-[#3A4B4A]'
+                    isOledTheme ? 'bg-white/[0.04] text-[#6B7280] border border-white/[0.08]' : 'bg-slate-100 text-[#43474F]'
                   } flex items-center justify-center shadow-2xs`}>
                     <Database size={18} />
                   </div>
-                  <h3 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F2F5F5] font-mono' : 'text-[#0F2322]'}`}>
+                  <h3 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F1F2F4] font-mono' : 'text-[#1C1D21]'}`}>
                     系统与存储
                   </h3>
                 </div>
 
                 <div className="space-y-3 text-[14px]">
                   <div className={`p-3.5 rounded-2xl ${
-                    isOledTheme ? 'bg-[#111417] border border-white/[0.08] text-[#F2F5F5]' : 'bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] text-[#3A4B4A]'
+                    isOledTheme ? 'bg-[#111417] border border-white/[0.08] text-[#F1F2F4]' : 'bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] text-[#43474F]'
                   } flex items-center justify-between`}>
-                    <span className={isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A] font-medium'}>应用版本</span>
-                    <span className={`font-mono font-semibold tabular-nums ${isOledTheme ? 'text-[#5FC4BE]' : 'text-[#0F2322]'}`}>Workbench v2.5.0</span>
+                    <span className={isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F] font-medium'}>应用版本</span>
+                    <span className={`font-mono font-semibold tabular-nums ${isOledTheme ? 'text-[#828FFF]' : 'text-[#1C1D21]'}`}>Workbench v2.5.0</span>
                   </div>
 
                   <div className={`p-3.5 rounded-2xl ${
-                    isOledTheme ? 'bg-[#111417] border border-white/[0.08] text-[#F2F5F5]' : 'bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] text-[#3A4B4A]'
+                    isOledTheme ? 'bg-[#111417] border border-white/[0.08] text-[#F1F2F4]' : 'bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] text-[#43474F]'
                   } flex items-center justify-between`}>
-                    <span className={isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A] font-medium'}>存储引擎</span>
-                    <span className={`font-mono font-semibold tabular-nums ${isOledTheme ? 'text-[#7FB069]' : 'text-[#0F2322]'}`}>SQLite 3 (WAL 模式)</span>
+                    <span className={isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F] font-medium'}>存储引擎</span>
+                    <span className={`font-mono font-semibold tabular-nums ${isOledTheme ? 'text-[#7FB069]' : 'text-[#1C1D21]'}`}>SQLite 3 (WAL 模式)</span>
                   </div>
 
                   <div className={`p-3.5 rounded-2xl ${
-                    isOledTheme ? 'bg-[#111417] border border-white/[0.08] text-[#F2F5F5]' : 'bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] text-[#3A4B4A]'
+                    isOledTheme ? 'bg-[#111417] border border-white/[0.08] text-[#F1F2F4]' : 'bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] text-[#43474F]'
                   } flex items-center justify-between`}>
-                    <span className={isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A] font-medium'}>数据库路径</span>
-                    <span className={`font-mono text-[13px] ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'}`}>server/data/workbench.db</span>
+                    <span className={isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F] font-medium'}>数据库路径</span>
+                    <span className={`font-mono text-[13px] ${isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F]'}`}>server/data/workbench.db</span>
                   </div>
 
                   <div className={`p-3.5 rounded-2xl ${
-                    isOledTheme ? 'bg-[#111417] border border-white/[0.08] text-[#F2F5F5]' : 'bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] text-[#3A4B4A]'
+                    isOledTheme ? 'bg-[#111417] border border-white/[0.08] text-[#F1F2F4]' : 'bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] text-[#43474F]'
                   } flex items-center justify-between`}>
-                    <span className={isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A] font-medium'}>前端架构</span>
-                    <span className={`font-mono ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>React 19 · Tailwind · Vite</span>
+                    <span className={isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F] font-medium'}>前端架构</span>
+                    <span className={`font-mono ${isOledTheme ? 'text-[#F1F2F4]' : 'text-[#1C1D21]'}`}>React 19 · Tailwind · Vite</span>
                   </div>
 
                   <div className={`p-3.5 rounded-2xl ${
                     isOledTheme 
-                      ? 'bg-[#5FC4BE]/10 border border-[#5FC4BE]/30 text-[#5FC4BE]' 
-                      : 'bg-teal-50/70 border border-teal-200/60 text-[#176C6B]'
+                      ? 'bg-[#828FFF]/10 border border-[#828FFF]/30 text-[#828FFF]' 
+                      : 'bg-teal-50/70 border border-teal-200/60 text-[#5E6AD2]'
                   } flex items-center gap-2 text-[13px]`}>
                     <Info size={15} className="shrink-0" />
                     <span>
-                      本地 SQLite 离线保护 · 备份目录 <code className={`font-mono px-1 py-0.5 ${isOledTheme ? 'bg-[#050607] text-[#5FC4BE]' : 'bg-[#FDFEFE] text-[#0F2322]'} rounded`}>server/data/workbench.db</code>
+                      本地 SQLite 离线保护 · 备份目录 <code className={`font-mono px-1 py-0.5 ${isOledTheme ? 'bg-[#050607] text-[#828FFF]' : 'bg-[#FFFFFF] text-[#1C1D21]'} rounded`}>server/data/workbench.db</code>
                     </span>
                   </div>
 
                   {/* PWA Desktop & Mobile App Card */}
                   <div className={`p-4 rounded-2xl ${
-                    isOledTheme ? 'bg-[#111417] border border-white/[0.08]' : 'bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)]'
+                    isOledTheme ? 'bg-[#111417] border border-white/[0.08]' : 'bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)]'
                   } flex flex-col sm:flex-row sm:items-center justify-between gap-3`}>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className={`text-[15px] font-semibold ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>
+                        <span className={`text-[15px] font-semibold ${isOledTheme ? 'text-[#F1F2F4]' : 'text-[#1C1D21]'}`}>
                           桌面/手机应用 (PWA)
                         </span>
                         {isStandalone ? (
@@ -1126,12 +1126,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                             已安装独立运行
                           </span>
                         ) : (
-                          <span className="text-[12px] bg-teal-50 text-[#176C6B] border border-teal-200/60 px-2.5 py-0.5 rounded-full font-medium">
+                          <span className="text-[12px] bg-teal-50 text-[#5E6AD2] border border-teal-200/60 px-2.5 py-0.5 rounded-full font-medium">
                             可免安装直装
                           </span>
                         )}
                       </div>
-                      <p className={`text-[13px] ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'} mt-1 leading-relaxed`}>
+                      <p className={`text-[13px] ${isOledTheme ? 'text-[#6B7280]' : 'text-[#43474F]'} mt-1 leading-relaxed`}>
                         脱离浏览器标签页以独立原生窗口运行，拥有专属图标、桌面快捷方式与启动加速
                       </p>
                     </div>
@@ -1142,8 +1142,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         onClick={installApp}
                         className={`px-4 py-2 rounded-xl ${
                           isOledTheme 
-                            ? 'bg-[#5FC4BE] hover:bg-[#5FC4BE] text-[#050607] font-mono' 
-                            : 'bg-[#176C6B] hover:bg-teal-700 text-white'
+                            ? 'bg-[#828FFF] hover:bg-[#828FFF] text-[#050607] font-mono' 
+                            : 'bg-[#5E6AD2] hover:bg-teal-700 text-white'
                         } text-[14px] font-medium shadow-xs flex items-center justify-center gap-1.5 transition-all shrink-0 cursor-pointer active:scale-95`}
                       >
                         <Download size={15} />
