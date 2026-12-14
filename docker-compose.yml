@@ -1,6 +1,6 @@
 services:
   workbench:
-    image: ghcr.io/wwenxiong/workbench:latest
+    image: ghcr.io/muniz63/workbench:latest
     container_name: workbench
     restart: unless-stopped
     command: ["node", "server/index.js"]
