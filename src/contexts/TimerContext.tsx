@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
-import confetti from 'canvas-confetti';
 
 interface TimerContextType {
   totalSeconds: number;
@@ -78,16 +77,6 @@ export const TimerProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       playTimerDoneChime();
     }
 
-    try {
-      confetti({
-        particleCount: 80,
-        spread: 70,
-        origin: { y: 0.65 },
-        colors: ['#0071E3', '#34C759', '#FF9500', '#AF52DE'],
-      });
-    } catch {
-      // ignore
-    }
 
     // Trigger custom event so Toast can pick it up
     window.dispatchEvent(

@@ -1473,10 +1473,9 @@ app.get('/api/reports/export/excel', async (req, res) => {
 });
 
 // Weekly report aggregation
-app.get('/api/reports/weekly', (req, res) => {
-  const targetDateStr = req.query.date ? String(req.query.date) : new Date().toISOString().slice(0, 10);
+// 汇总一周数据: 已完成待办 + 专注 + 日报 (规则版周报与 AI 周报共用)
+function buildWeeklyData(targetDateStr) {
   const targetDate = new Date(targetDateStr);
-
   const day = targetDate.getDay();
   const diffToMonday = day === 0 ? -6 : 1 - day;
   const monday = new Date(targetDate);
@@ -1488,21 +1487,33 @@ app.get('/api/reports/weekly', (req, res) => {
     d.setDate(monday.getDate() + i);
     weekDates.push(d.toISOString().slice(0, 10));
   }
-
   const mondayStr = weekDates[0];
   const fridayStr = weekDates[4];
   const sundayStr = weekDates[6];
+  const workdayDates = weekDates.slice(0, 5);
 
-  const allTasks = taskRepo.getAll();
-  const weekTasks = allTasks.filter(t => {
+  const weekTasks = taskRepo.getAll().filter(t => {
     if (!t.completed || !t.completedAt) return false;
-    const d = t.completedAt.slice(0, 10);
-    return weekDates.includes(d);
+    return weekDates.includes(t.completedAt.slice(0, 10));
   });
 
-  const allLogs = focusRepo.getAll();
-  const weekLogs = allLogs.filter(l => weekDates.includes(l.date));
-  const totalWeekFocusMinutes = weekLogs.reduce((s, l) => s + (l.durationMinutes || 0), 0);
+  const totalWeekFocusMinutes = focusRepo.getAll()
+    .filter(l => weekDates.includes(l.date))
+    .reduce((sum, l) => sum + (l.durationMinutes || 0), 0);
+
+  const allReports = dailyReportRepo.getAll();
+  const dailyReports = workdayDates
+    .map(date => ({ date, report: allReports[date] || null }))
+    .filter(x => x.report && (x.report.deliverables || x.report.blockers || x.report.tomorrowPlan || x.report.customNotes))
+    .map(x => ({
+      date: x.date,
+      deliverables: x.report.deliverables || '',
+      blockers: x.report.blockers || '',
+      tomorrowPlan: x.report.tomorrowPlan || '',
+      customNotes: x.report.customNotes || '',
+    }));
+  const coveredDates = dailyReports.map(r => r.date);
+  const missingDates = workdayDates.filter(d => !coveredDates.includes(d));
 
   const tagGroups = {};
   weekTasks.forEach(task => {
@@ -1510,7 +1521,6 @@ app.get('/api/reports/weekly', (req, res) => {
     if (!tagGroups[tag]) tagGroups[tag] = [];
     tagGroups[tag].push(task);
   });
-
   let deliverablesSummary = '';
   Object.keys(tagGroups).forEach(tag => {
     deliverablesSummary += `### 【${tag}】\n`;
@@ -1519,40 +1529,117 @@ app.get('/api/reports/weekly', (req, res) => {
     });
     deliverablesSummary += '\n';
   });
-
   if (!deliverablesSummary) {
     deliverablesSummary = '本周暂无已完成的结构化待办交付。';
   }
 
-  const generatedDraft = `# 本周工作总结 (${mondayStr} ~ ${fridayStr})
+  const weeklyDraft = `# 本周工作总结 (${mondayStr} ~ ${fridayStr})\n\n## 一、 本周完成工作\n- **完成任务**：${weekTasks.length} 项\n- **工作用时**：${(totalWeekFocusMinutes / 60).toFixed(1)} 小时\n\n${deliverablesSummary.trim()}\n\n## 二、 总结与体会\n- 本周各项工作按计划完成，整体进展顺利。\n\n## 三、 下周工作计划\n1. 继续跟进未完成的工作；\n2. 按计划推进下周重点事项；\n3. 做好日常工作记录。\n`;
 
-## 一、 本周完成工作
-- **完成任务**：${weekTasks.length} 项
-- **工作用时**：${(totalWeekFocusMinutes / 60).toFixed(1)} 小时
+  return {
+    startDate: mondayStr,
+    endDate: sundayStr,
+    workdayEndDate: fridayStr,
+    totalCompletedTasks: weekTasks.length,
+    totalFocusMinutes: totalWeekFocusMinutes,
+    completedTasks: weekTasks,
+    dailyReports,
+    dailyReportDates: coveredDates,
+    missingDates,
+    weeklyDraft,
+  };
+}
 
-${deliverablesSummary.trim()}
+app.get('/api/reports/weekly', (req, res) => {
+  const targetDateStr = req.query.date ? String(req.query.date) : new Date().toISOString().slice(0, 10);
+  res.json({ success: true, data: { ...buildWeeklyData(targetDateStr), source: 'rules' } });
+});
 
-## 二、 总结与体会
-- 本周各项工作按计划完成，整体进展顺利。
+// AI 写周报: 抓本周日报 + 已完成待办 + 专注时长, 用设置里已配的模型生成草稿
+// 没配 AI 或调用失败时退回规则版, 并在 source/message 里标明
+app.post('/api/reports/weekly/ai', async (req, res) => {
+  const targetDateStr = (req.body && req.body.date) ? String(req.body.date) : new Date().toISOString().slice(0, 10);
+  const data = buildWeeklyData(targetDateStr);
+  const config = aiConfigRepo.getConfig();
+  const hasAiConfig = !!(config && config.hasKey && config.apiKey && config.apiKey.trim());
 
-## 三、 下周工作计划
-1. 继续跟进未完成的工作；
-2. 按计划推进下周重点事项；
-3. 做好日常工作记录。
-`;
+  if (!hasAiConfig) {
+    return res.json({
+      success: true,
+      data: { ...data, source: 'rules', message: '未配置 AI 模型，已生成规则版周报。在设置「模型服务」里配置后可用 AI 生成。' },
+    });
+  }
+  if (data.dailyReports.length === 0 && data.completedTasks.length === 0) {
+    return res.json({
+      success: true,
+      data: { ...data, source: 'rules', message: '本周还没有日报和已完成待办，先写日报再生成周报。' },
+    });
+  }
 
-  res.json({
-    success: true,
-    data: {
-      startDate: mondayStr,
-      endDate: sundayStr,
-      workdayEndDate: fridayStr,
-      totalCompletedTasks: weekTasks.length,
-      totalFocusMinutes: totalWeekFocusMinutes,
-      completedTasks: weekTasks,
-      weeklyDraft: generatedDraft
+  const reportText = data.dailyReports.map(r => [
+    `【${r.date} 日报】`,
+    r.deliverables && `今日完成:\n${r.deliverables}`,
+    r.blockers && `遇到的问题:\n${r.blockers}`,
+    r.tomorrowPlan && `明日计划:\n${r.tomorrowPlan}`,
+    r.customNotes && `备注:\n${r.customNotes}`,
+  ].filter(Boolean).join('\n')).join('\n\n');
+  const taskText = data.completedTasks
+    .map(t => `- ${t.title}（${(t.completedAt || '').slice(0, 10)}，耗时约 ${t.actualMinutes || t.estimatedMinutes || 0} 分钟${t.tags && t.tags[0] ? `，标签 ${t.tags[0]}` : ''}）`)
+    .join('\n');
+
+  const systemPrompt = `你是一名工作周报撰写助手。根据用户本周的日报和已完成待办，写一份中文工作周报（Markdown）。
+
+要求：
+1. 把工作归入对应的工作条目（按工作类型分组，条目名用简短名词短语），同一条目下逐项列出；
+2. 重复出现的日常工作要计数合并（如「指标监控 5 次」），不要逐天罗列；
+3. 尽量量化：数量、时长、覆盖范围能写数字就写数字，数字只能来自材料；
+4. 不编造材料里没有的工作、结果和数字；材料没写的下周计划不要虚构，只能从「明日计划」和未完成事项推导，并写得保守；
+5. 材料中数字前后矛盾或无法确认的地方，在该处标注「（数字待核对）」，不要自行修正；
+6. 结构：一、本周完成工作（按条目） 二、问题与跟进 三、下周工作计划。标题行写「# 本周工作总结 (${data.startDate} ~ ${data.workdayEndDate})」；
+7. 语言平实具体，不用套话和口号。只输出周报正文，不要前言后语。`;
+
+  const userPrompt = `本周周期：${data.startDate} ~ ${data.workdayEndDate}
+完成任务：${data.totalCompletedTasks} 项，专注时长：${(data.totalFocusMinutes / 60).toFixed(1)} 小时
+日报覆盖：${data.dailyReportDates.join('、') || '无'}${data.missingDates.length ? `（缺 ${data.missingDates.join('、')}）` : ''}
+
+=== 本周日报 ===
+${reportText || '（本周无日报）'}
+
+=== 本周已完成待办 ===
+${taskText || '（本周无已完成待办）'}`;
+
+  try {
+    const baseUrl = (config.baseUrl || 'https://api.openai.com/v1').trim().replace(/\/+$/, '');
+    const response = await fetch(`${baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${config.apiKey}`,
+      },
+      body: JSON.stringify({
+        model: config.model || 'gpt-4o-mini',
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt },
+        ],
+        temperature: 0.3,
+      }),
+      signal: AbortSignal.timeout(60000),
+    });
+    if (!response.ok) {
+      throw new Error(`AI 接口调用失败 (${response.status})`);
     }
-  });
+    const json = await response.json();
+    const draft = json.choices && json.choices[0] && json.choices[0].message
+      ? String(json.choices[0].message.content || '').trim()
+      : '';
+    if (!draft) throw new Error('AI 返回内容为空');
+    return res.json({ success: true, data: { ...data, weeklyDraft: draft, source: 'ai' } });
+  } catch (err) {
+    return res.json({
+      success: true,
+      data: { ...data, source: 'rules', message: `AI 生成失败（${err.message}），已退回规则版周报。` },
+    });
+  }
 });
 
 // ==================== CALENDAR SUMMARY API ====================

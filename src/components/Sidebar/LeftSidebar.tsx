@@ -1,17 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Home, 
-  CheckSquare, 
-  Edit3, 
-  Calendar, 
-  FileText, 
-  FileSpreadsheet, 
-  Wrench, 
-  Settings, 
+import {
+  Home,
+  CheckSquare,
+  Edit3,
+  Calendar,
+  FileText,
+  BarChart3,
+  FileSpreadsheet,
+  Wrench,
+  Settings,
   Lock,
   ChevronDown,
   LogOut,
-  Download
+  Download,
+  Crosshair
 } from 'lucide-react';
 import { useTimer } from '../../contexts/TimerContext';
 import { usePWAInstall } from '../../hooks/usePWAInstall';
@@ -34,6 +36,8 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
   activeView,
   setActiveView,
   tasks = [],
+  focusHours = 0,
+  focusGoalHours = 5,
   onLock,
   currentUser,
   onOpenSettings,
@@ -59,136 +63,160 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
     ? `${Math.floor(remainingSeconds / 60)}:${String(remainingSeconds % 60).padStart(2, '0')}`
     : undefined;
 
-  const menuItems = [
-    { id: 'dashboard', label: '首页', icon: Home },
-    { id: 'todos', label: '待办事项', icon: CheckSquare, badge: pendingCount > 0 ? String(pendingCount) : undefined },
-    { id: 'reports', label: '工作日报', icon: FileText },
-    { id: 'notes', label: '快速记录', icon: Edit3 },
-    { id: 'calendar', label: '日程', icon: Calendar },
-    { id: 'files', label: '文件', icon: FileSpreadsheet },
-    { id: 'tools', label: '工具', icon: Wrench, badge: timerBadge },
-    { id: 'settings', label: '设置', icon: Settings },
+  const menuGroups = [
+    {
+      label: '工作',
+      items: [
+        { id: 'dashboard', label: '首页', icon: Home },
+        { id: 'todos', label: '待办事项', icon: CheckSquare, badge: pendingCount > 0 ? String(pendingCount) : undefined },
+        { id: 'reports', label: '工作日报', icon: FileText },
+        { id: 'statistics', label: '周报', icon: BarChart3 },
+      ],
+    },
+    {
+      label: '记录',
+      items: [
+        { id: 'notes', label: '快速记录', icon: Edit3 },
+        { id: 'calendar', label: '日程', icon: Calendar },
+        { id: 'files', label: '文件', icon: FileSpreadsheet },
+      ],
+    },
+    {
+      label: '其他',
+      items: [
+        { id: 'tools', label: '工具', icon: Wrench, badge: timerBadge },
+        { id: 'settings', label: '设置', icon: Settings },
+      ],
+    },
   ];
 
+  const focusPercent = focusGoalHours > 0
+    ? Math.min(100, Math.round((focusHours / focusGoalHours) * 100))
+    : 0;
+
   return (
-    <aside className="w-[230px] h-[calc(100vh-24px)] m-3 mr-0 bg-white/90 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between flex-shrink-0 select-none p-4 z-20 transition-all duration-300">
-      <div>
-        {/* Brand Logo & Title */}
-        <div className="flex items-center gap-3 px-1.5 py-1.5 mb-5">
-          <div className="w-10 h-10 rounded-xl bg-[#1677FF] flex items-center justify-center text-white font-bold text-[16px] shadow-xs flex-shrink-0">
-            Ai
-          </div>
-          <div className="min-w-0">
-            <div className="text-[16px] font-semibold tracking-tight text-[#1D2129] truncate">个人工作台</div>
-            <div className="text-[13px] text-[#4E5969] font-normal mt-0.5 truncate">专注 · 高效 · 成长</div>
-          </div>
+    <aside className="w-[204px] h-screen bg-[#10201F] text-[#DCE8E6] flex flex-col flex-shrink-0 select-none px-3 py-5 z-20">
+      {/* Brand */}
+      <div className="flex items-center gap-2.5 px-2 mb-6">
+        <div className="w-[30px] h-[30px] rounded-[9px] bg-[#176C6B] flex items-center justify-center text-white flex-shrink-0">
+          <Crosshair size={16} strokeWidth={1.9} />
         </div>
-
-        {/* Navigation Menu */}
-        <nav className="flex flex-col gap-1">
-          {menuItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeView === item.id;
-
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveView(item.id)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[14px] leading-normal cursor-pointer transition-all duration-150 ${
-                  isActive
-                    ? 'bg-[#EBF4FF] text-[#1677FF] font-semibold'
-                    : 'text-[#1D2129] hover:text-blue-600 hover:bg-slate-100/70 font-medium'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <Icon 
-                    size={17} 
-                    strokeWidth={isActive ? 2.2 : 1.8} 
-                    className={isActive ? 'text-[#1677FF]' : 'text-[#4E5969]'}
-                  />
-                  <span>{item.label}</span>
-                </div>
-
-                {item.badge && (
-                  <span 
-                    className={`text-[13px] font-mono px-2 py-0.5 rounded-full ${
-                      isActive ? 'bg-blue-100/60 text-[#1677FF] font-semibold' : 'bg-slate-100 text-[#4E5969]'
-                    }`}
-                    style={{ fontVariantNumeric: 'tabular-nums' }}
-                  >
-                    {item.badge}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </nav>
+        <div className="min-w-0">
+          <div className="text-[15px] font-semibold tracking-tight text-white truncate leading-tight">个人工作台</div>
+          <div className="text-[11.5px] text-[#8FA8A4] truncate">两江网优</div>
+        </div>
       </div>
 
-      {/* PWA Install Button (Shown when not already running in standalone mode) */}
-      {!isStandalone && (
-        <div className="pt-2">
-          <button
-            type="button"
-            onClick={installApp}
-            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs bg-blue-50/80 hover:bg-blue-100/90 text-[#1677FF] border border-blue-200/80 font-semibold transition-all cursor-pointer shadow-2xs hover:shadow-xs group active:scale-98"
-            title="将工作台安装为独立桌面/手机应用"
-          >
-            <div className="flex items-center gap-2">
-              <Download size={14} className="group-hover:translate-y-0.5 transition-transform" />
-              <span>安装为桌面应用</span>
+      {/* Grouped Navigation */}
+      <nav className="flex flex-col">
+        {menuGroups.map((group) => (
+          <div key={group.label} className="mb-4 last:mb-0">
+            <div className="px-2.5 mb-1.5 text-[11px] tracking-[0.06em] text-[#8FA8A4]">{group.label}</div>
+            <div className="flex flex-col gap-0.5">
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeView === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveView(item.id)}
+                    className={`w-full min-h-9 flex items-center justify-between px-2.5 py-2 rounded-[9px] text-[13.5px] cursor-pointer ${
+                      isActive
+                        ? 'bg-[#FDFEFE] text-white font-semibold'
+                        : 'text-[#8FA8A4] hover:bg-white/[0.06] hover:text-[#DCE8E6] font-medium'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Icon
+                        size={17}
+                        strokeWidth={isActive ? 2.1 : 1.8}
+                        className={isActive ? 'text-[#5FC4BE]' : undefined}
+                      />
+                      <span>{item.label}</span>
+                    </span>
+                    {item.badge && (
+                      <span
+                        className="text-[11.5px] font-semibold text-[#E8A183]"
+                        style={{ fontVariantNumeric: 'tabular-nums' }}
+                      >
+                        {item.badge}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
-            <span className="text-[10px] bg-white text-[#1677FF] px-1.5 py-0.5 rounded font-mono font-bold shadow-2xs">
-              PWA
-            </span>
-          </button>
-        </div>
+          </div>
+        ))}
+      </nav>
+
+      <div className="flex-1" />
+
+      {/* PWA Install */}
+      {!isStandalone && (
+        <button
+          type="button"
+          onClick={installApp}
+          className="w-full min-h-9 flex items-center justify-between px-2.5 py-2 mb-3 rounded-[9px] text-[12.5px] bg-white/[0.06] hover:bg-[#FDFEFE] text-[#DCE8E6] border border-white/10 font-medium cursor-pointer"
+          title="将工作台安装为独立桌面/手机应用"
+        >
+          <span className="flex items-center gap-2">
+            <Download size={14} />
+            <span>安装为桌面应用</span>
+          </span>
+          <span className="text-[10px] text-[#8FA8A4] font-mono font-bold">PWA</span>
+        </button>
       )}
 
-      {/* Bottom Profile Card & Quick Lock (Integrated) */}
-      <div className="pt-2 relative left-sidebar-user-menu-container">
-        <div className="rounded-xl border border-slate-200/90 bg-slate-50/70 hover:bg-slate-50/90 p-2 flex items-center justify-between gap-2 shadow-2xs transition-colors">
-          {/* User Info Section */}
-          <div 
+      {/* Focus + User */}
+      <div className="border-t border-white/[0.09] pt-3.5 relative left-sidebar-user-menu-container">
+        <div className="px-2">
+          <div className="flex items-center justify-between text-[11.5px] text-[#8FA8A4]">
+            <span>今日专注</span>
+            <span style={{ fontVariantNumeric: 'tabular-nums' }}>{focusPercent}%</span>
+          </div>
+          <div className="text-[19px] font-semibold text-white mt-1 mb-2" style={{ fontVariantNumeric: 'tabular-nums' }}>
+            {focusHours} <span className="text-[12px] font-medium text-[#8FA8A4]">/ {focusGoalHours} 小时</span>
+          </div>
+          <div className="h-1 rounded-full bg-white/[0.14] overflow-hidden">
+            <div className="h-full rounded-full bg-[#5FC4BE]" style={{ width: `${focusPercent}%` }} />
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between gap-2 mt-3.5 px-1">
+          <div
             onClick={() => setShowUserMenu(!showUserMenu)}
-            className="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer group select-none"
+            className="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer select-none"
             title="个人选项"
           >
-            <div className="w-8 h-8 rounded-full bg-[#1677FF] flex items-center justify-center text-white text-[13px] font-semibold ring-1.5 ring-white shadow-xs overflow-hidden flex-shrink-0">
+            <div className="w-7 h-7 rounded-full bg-[#2A423F] text-[#BFE0DB] flex items-center justify-center text-[12.5px] font-semibold overflow-hidden flex-shrink-0">
               {currentUser?.avatar_url ? (
-                <img 
-                  src={currentUser.avatar_url} 
-                  alt={currentUser.username} 
-                  className="w-full h-full object-cover"
-                />
+                <img src={currentUser.avatar_url} alt={currentUser.username} className="w-full h-full object-cover" />
               ) : (
                 <span>{currentUser?.username ? currentUser.username.slice(0, 1) : '邬'}</span>
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-[14px] font-semibold text-[#1D2129] group-hover:text-[#1677FF] transition-colors truncate">
+              <div className="text-[13px] font-semibold text-white truncate leading-tight">
                 {currentUser?.username || '邬文雄'}
               </div>
+              <div className="text-[11.5px] text-[#8FA8A4] truncate">中兴区域优化项目组</div>
             </div>
-            <ChevronDown 
-              size={13} 
-              className={`text-[#4E5969] group-hover:text-slate-800 transition-transform duration-200 flex-shrink-0 ${showUserMenu ? 'rotate-180' : ''}`} 
+            <ChevronDown
+              size={13}
+              className={`text-[#8FA8A4] transition-transform duration-200 flex-shrink-0 ${showUserMenu ? 'rotate-180' : ''}`}
             />
           </div>
 
-          {/* Vertical Divider "|" */}
-          <div className="h-4 w-px bg-slate-200 flex-shrink-0" />
-
-          {/* Quick Lock Button */}
           {onLock && (
             <button
               type="button"
               onClick={onLock}
-              className="flex items-center gap-1 py-1 px-2 rounded-lg hover:bg-slate-200/60 text-[#4E5969] hover:text-[#1D2129] text-[13px] font-medium transition-colors cursor-pointer flex-shrink-0"
+              className="flex items-center gap-1 min-h-8 py-1 px-2 rounded-lg hover:bg-[#FDFEFE] text-[#8FA8A4] hover:text-white text-[12.5px] font-medium cursor-pointer flex-shrink-0"
               title="锁定工作台"
             >
-              <Lock size={13} className="text-[#4E5969] flex-shrink-0" />
+              <Lock size={13} className="flex-shrink-0" />
               <span>锁定</span>
             </button>
           )}
@@ -196,12 +224,12 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
 
         {/* Upward Dropdown Menu */}
         {showUserMenu && (
-          <div className="absolute left-0 bottom-full mb-2 w-full bg-white border border-slate-200/90 rounded-2xl shadow-xl py-2 z-50 animate-fade-in">
-            <div className="px-3.5 py-2 border-b border-slate-100 mb-1">
-              <div className="text-[14px] font-semibold text-[#1D2129] truncate">
+          <div className="absolute left-0 bottom-full mb-2 w-full bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] rounded-2xl shadow-[0_16px_44px_-12px_rgba(16,38,38,0.22)] py-2 z-50 animate-fade-in">
+            <div className="px-3.5 py-2 border-b border-[rgba(16,38,38,0.08)] mb-1">
+              <div className="text-[14px] font-semibold text-[#0F2322] truncate">
                 {currentUser?.username || '未登录'}
               </div>
-              <div className="text-[12px] text-[#4E5969]">个人空间</div>
+              <div className="text-[12px] text-[#647674]">个人空间</div>
             </div>
             {!isStandalone && (
               <button
@@ -210,7 +238,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
                   setShowUserMenu(false);
                   installApp();
                 }}
-                className="w-full px-3.5 py-2 text-[14px] text-left text-[#1677FF] hover:bg-blue-50 flex items-center gap-2.5 transition-colors cursor-pointer font-medium"
+                className="w-full min-h-9 px-3.5 py-2 text-[14px] text-left text-[#176C6B] hover:bg-[#F1F5F4] flex items-center gap-2.5 cursor-pointer font-medium"
               >
                 <Download size={15} />
                 <span>安装为独立应用</span>
@@ -223,7 +251,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
                   setShowUserMenu(false);
                   onOpenSettings();
                 }}
-                className="w-full px-3.5 py-2 text-[14px] text-left text-[#1D2129] hover:bg-blue-50 hover:text-[#1677FF] flex items-center gap-2.5 transition-colors cursor-pointer"
+                className="w-full min-h-9 px-3.5 py-2 text-[14px] text-left text-[#0F2322] hover:bg-[#F1F5F4] flex items-center gap-2.5 cursor-pointer"
               >
                 <Settings size={15} />
                 <span>个人设置</span>
@@ -236,7 +264,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
                   setShowUserMenu(false);
                   onLogout();
                 }}
-                className="w-full px-3.5 py-2 text-[14px] text-left text-rose-600 hover:bg-rose-50 flex items-center gap-2.5 transition-colors cursor-pointer"
+                className="w-full min-h-9 px-3.5 py-2 text-[14px] text-left text-[#C0453C] hover:bg-[#F1F5F4] flex items-center gap-2.5 cursor-pointer"
               >
                 <LogOut size={15} />
                 <span>退出登录</span>
@@ -246,7 +274,6 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
         )}
       </div>
 
-      {/* PWA Installation Guidance Modal */}
       <PWAInstallModal
         isOpen={showGuideModal}
         onClose={() => setShowGuideModal(false)}
@@ -259,4 +286,3 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
 };
 
 export default LeftSidebar;
-

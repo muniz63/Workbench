@@ -72,6 +72,17 @@ export interface WeeklyReportData {
   totalFocusMinutes: number;
   completedTasks: Task[];
   weeklyDraft: string;
+  dailyReports?: Array<{
+    date: string;
+    deliverables: string;
+    blockers: string;
+    tomorrowPlan: string;
+    customNotes: string;
+  }>;
+  dailyReportDates?: string[];
+  missingDates?: string[];
+  source?: 'ai' | 'rules';
+  message?: string;
 }
 
 export interface MonitoredCell {

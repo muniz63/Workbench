@@ -244,19 +244,19 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
   );
 
   return (
-    <div className={`flex flex-col h-full ${isOledTheme ? 'bg-[#050607] text-[#F2F5F5]' : 'bg-[#F7F8FA]'} p-7 overflow-hidden select-none`}>
+    <div className={`flex flex-col h-full ${isOledTheme ? 'bg-[#050607] text-[#F2F5F5]' : 'bg-[#E9EEED]'} p-7 overflow-hidden select-none`}>
       {/* 1. Header Toolbar */}
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-3">
           <div className={`w-10 h-10 rounded-2xl flex items-center justify-center shadow-xs ${
             isOledTheme
-              ? 'bg-[#00E5FF]/20 text-[#00E5FF] border border-[#00E5FF]/40 shadow-[0_0_15px_rgba(0,229,255,0.2)]'
-              : 'bg-[#1677FF] text-white shadow-blue-500/20'
+              ? 'bg-[#5FC4BE]/20 text-[#5FC4BE] border border-[#5FC4BE]/40 shadow-[0_0_15px_rgba(0,229,255,0.2)]'
+              : 'bg-[#176C6B] text-white shadow-sm'
           }`}>
             <CalendarIcon size={20} strokeWidth={2} />
           </div>
           <div>
-            <h1 className={`text-[26px] font-semibold leading-[1.3] tracking-tight ${isOledTheme ? 'text-[#F2F5F5] font-mono' : 'text-[#1D2129]'}`}>
+            <h1 className={`text-[20px] font-bold tracking-tight leading-[1.3] tracking-tight ${isOledTheme ? 'text-[#F2F5F5] font-mono' : 'text-[#0F2322]'}`}>
               日程管理
             </h1>
           </div>
@@ -266,8 +266,8 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
           {/* Legend */}
           <div className={`hidden md:flex items-center gap-3.5 px-3.5 py-1.5 rounded-2xl text-[13px] shadow-2xs border ${
             isOledTheme
-              ? 'bg-[#111417] border-white/[0.08] text-[#7D858A]'
-              : 'bg-white/75 backdrop-blur-md border-white/90 text-[#4E5969]'
+              ? 'bg-[#111417] border-white/[0.08] text-[#8FA8A4]'
+              : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] text-[#3A4B4A]'
           }`}>
             <div className="flex items-center gap-1.5">
               <span className="px-1.5 py-0.2 text-[10px] font-bold rounded bg-rose-500 text-white leading-none">休</span>
@@ -278,33 +278,33 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
               <span>调休补班</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#B7FF3C]" />
+              <span className="w-2 h-2 rounded-full bg-[#7FB069]" />
               <span>有工作日报</span>
             </div>
           </div>
 
           {/* Month Switcher */}
           <div className={`flex items-center gap-1 rounded-2xl p-1 shadow-2xs border ${
-            isOledTheme ? 'bg-[#111417] border-white/[0.08]' : 'bg-white/75 backdrop-blur-md border-white/90'
+            isOledTheme ? 'bg-[#111417] border-white/[0.08]' : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)]'
           }`}>
             <button
               type="button"
               onClick={() => changeMonth(-1)}
               className={`p-1.5 rounded-xl transition-colors cursor-pointer ${
-                isOledTheme ? 'text-[#7D858A] hover:text-[#F2F5F5] hover:bg-white/5' : 'text-[#4E5969] hover:text-[#1D2129] hover:bg-slate-100'
+                isOledTheme ? 'text-[#8FA8A4] hover:text-[#F2F5F5] hover:bg-[#FDFEFE]' : 'text-[#3A4B4A] hover:text-[#0F2322] hover:bg-slate-100'
               }`}
               title="上一月"
             >
               <ChevronLeft size={16} strokeWidth={1.75} />
             </button>
-            <span className={`px-3 text-[14px] font-semibold font-mono ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#1D2129]'}`} style={{ fontVariantNumeric: 'tabular-nums' }}>
+            <span className={`px-3 text-[14px] font-semibold font-mono ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`} style={{ fontVariantNumeric: 'tabular-nums' }}>
               {year}年 {month + 1}月
             </span>
             <button
               type="button"
               onClick={() => changeMonth(1)}
               className={`p-1.5 rounded-xl transition-colors cursor-pointer ${
-                isOledTheme ? 'text-[#7D858A] hover:text-[#F2F5F5] hover:bg-white/5' : 'text-[#4E5969] hover:text-[#1D2129] hover:bg-slate-100'
+                isOledTheme ? 'text-[#8FA8A4] hover:text-[#F2F5F5] hover:bg-[#FDFEFE]' : 'text-[#3A4B4A] hover:text-[#0F2322] hover:bg-slate-100'
               }`}
               title="下一月"
             >
@@ -321,8 +321,8 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
             }}
             className={`px-3 py-1.5 text-[14px] font-medium rounded-2xl transition-colors cursor-pointer border ${
               isOledTheme
-                ? 'text-[#00E5FF] bg-[#00E5FF]/10 hover:bg-[#00E5FF]/20 border-[#00E5FF]/30'
-                : 'text-[#1677FF] bg-blue-50/80 hover:bg-blue-100/80 border-blue-200/50'
+                ? 'text-[#5FC4BE] bg-[#5FC4BE]/10 hover:bg-[#5FC4BE]/20 border-[#5FC4BE]/30'
+                : 'text-[#176C6B] bg-teal-50/80 hover:bg-teal-100/80 border-teal-200/50'
             }`}
           >
             返回今天
@@ -333,20 +333,20 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
       {/* 2. Main 2-Col Split Grid */}
       <div className="flex-1 grid grid-cols-12 gap-5 min-h-0">
         {/* Left 7 cols: Calendar Month Grid */}
-        <div className={`col-span-7 liquid-glass-card p-5 rounded-[28px] flex flex-col ${
+        <div className={`col-span-7 liquid-glass-card p-5 rounded-2xl flex flex-col ${
           isOledTheme ? 'bg-[#080A0C] border-white/[0.08]' : ''
         }`}>
           {/* Weekday headers */}
           <div className={`grid grid-cols-7 mb-2 text-center text-[14px] font-medium ${
-            isOledTheme ? 'text-[#7D858A]' : 'text-[#4E5969]'
+            isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'
           }`}>
             <div>周一</div>
             <div>周二</div>
             <div>周三</div>
             <div>周四</div>
             <div>周五</div>
-            <div className={isOledTheme ? 'text-[#00E5FF]' : 'text-[#1677FF]'}>周六</div>
-            <div className={isOledTheme ? 'text-[#00E5FF]' : 'text-[#1677FF]'}>周日</div>
+            <div className={isOledTheme ? 'text-[#5FC4BE]' : 'text-[#176C6B]'}>周六</div>
+            <div className={isOledTheme ? 'text-[#5FC4BE]' : 'text-[#176C6B]'}>周日</div>
           </div>
 
           {/* Day Cells */}
@@ -376,16 +376,16 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                   className={`flex flex-col justify-between p-2 rounded-2xl text-left border transition-all cursor-pointer relative overflow-hidden ${
                     isSelected
                       ? isOledTheme
-                        ? 'border-[#00E5FF] bg-[#00E5FF]/15 ring-2 ring-[#00E5FF]/30 shadow-xs'
-                        : 'border-[#1677FF] bg-[#1677FF]/10 ring-2 ring-[#1677FF]/20 shadow-xs'
+                        ? 'border-[#5FC4BE] bg-[#5FC4BE]/15 ring-2 ring-[#5FC4BE]/30 shadow-xs'
+                        : 'border-[#176C6B] bg-[#176C6B]/10 ring-2 ring-[#176C6B]/20 shadow-xs'
                       : isToday
                       ? isOledTheme
-                        ? 'border-[#00E5FF]/40 bg-[#111417] ring-1 ring-[#00E5FF]/20 shadow-2xs'
-                        : 'border-blue-300 bg-white/95 ring-1 ring-blue-200 shadow-2xs'
+                        ? 'border-[#5FC4BE]/40 bg-[#111417] ring-1 ring-[#5FC4BE]/20 shadow-2xs'
+                        : 'border-[#C4633F]/50 bg-[#FDFEFE] ring-1 ring-[#C4633F]/25 shadow-2xs'
                       : item.isCurrentMonth
                       ? isOledTheme
                         ? 'border-white/[0.06] bg-[#0C0F11] hover:bg-[#111417] hover:border-white/[0.12] shadow-2xs'
-                        : 'border-white/80 bg-white/75 hover:bg-white hover:border-slate-200 shadow-2xs'
+                        : 'border-[rgba(16,38,38,0.08)] bg-[#FDFEFE] hover:bg-[#FDFEFE] hover:border-[rgba(16,38,38,0.08)] shadow-2xs'
                       : isOledTheme
                       ? 'border-transparent bg-white/[0.02] opacity-30'
                       : 'border-transparent bg-slate-100/40 opacity-40'
@@ -398,13 +398,13 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                       className={`text-[14px] font-medium font-mono ${
                         isToday
                           ? isOledTheme
-                            ? 'w-6 h-6 rounded-full bg-[#00E5FF] text-[#050607] flex items-center justify-center font-bold shadow-xs'
-                            : 'w-6 h-6 rounded-full bg-[#1677FF] text-white flex items-center justify-center shadow-xs'
+                            ? 'w-6 h-6 rounded-full bg-[#5FC4BE] text-[#050607] flex items-center justify-center font-bold shadow-xs'
+                            : 'w-6 h-6 rounded-full bg-[#C4633F] text-white flex items-center justify-center shadow-xs'
                           : isSelected
-                          ? isOledTheme ? 'text-[#00E5FF]' : 'text-[#1677FF]'
+                          ? isOledTheme ? 'text-[#5FC4BE]' : 'text-[#176C6B]'
                           : item.isCurrentMonth
-                          ? isOledTheme ? 'text-[#F2F5F5]' : 'text-[#1D2129]'
-                          : isOledTheme ? 'text-[#7D858A]' : 'text-[#86909C]'
+                          ? isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'
+                          : isOledTheme ? 'text-[#8FA8A4]' : 'text-[#647674]'
                       }`}
                     >
                       {item.dayNum}
@@ -450,9 +450,9 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                         lunar.isFestival
                           ? 'text-rose-600 font-bold'
                           : lunar.term
-                          ? 'text-[#1677FF] font-medium'
+                          ? 'text-[#176C6B] font-medium'
                           : item.isCurrentMonth
-                          ? 'text-[#86909C]'
+                          ? 'text-[#647674]'
                           : 'text-[#AEAEB2]'
                       }`}
                       title={lunar.fullLunarString}
@@ -464,12 +464,12 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                   {/* Bottom: Memo Count or Task Count */}
                   <div className="mt-auto">
                     {dayMemosCount > 0 ? (
-                      <div className="text-[11px] text-[#1677FF] font-medium leading-tight truncate flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#1677FF]" />
+                      <div className="text-[11px] text-[#176C6B] font-medium leading-tight truncate flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#176C6B]" />
                         <span>{dayMemosCount} 备忘</span>
                       </div>
                     ) : taskCount > 0 ? (
-                      <div className="text-[11px] text-[#4E5969] font-mono leading-tight truncate flex items-center gap-1" style={{ fontVariantNumeric: 'tabular-nums' }}>
+                      <div className="text-[11px] text-[#3A4B4A] font-mono leading-tight truncate flex items-center gap-1" style={{ fontVariantNumeric: 'tabular-nums' }}>
                         <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
                         <span>{taskCount} 待办</span>
                       </div>
@@ -484,18 +484,18 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
         </div>
 
         {/* Right 5 cols: Day Inspector (Liquid Glass Panel) */}
-        <div className={`col-span-5 liquid-glass-card p-5 rounded-[28px] flex flex-col overflow-y-auto custom-scrollbar ${
+        <div className={`col-span-5 liquid-glass-card p-5 rounded-2xl flex flex-col overflow-y-auto custom-scrollbar ${
           isOledTheme ? 'bg-[#080A0C] border-white/[0.08]' : ''
         }`}>
           {/* Header Card */}
-          <div className={`pb-3 border-b mb-3.5 ${isOledTheme ? 'border-white/[0.06]' : 'border-slate-100'}`}>
+          <div className={`pb-3 border-b mb-3.5 ${isOledTheme ? 'border-white/[0.06]' : 'border-[rgba(16,38,38,0.08)]'}`}>
             <div className="flex items-center justify-between">
               <div>
-                <h2 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F2F5F5] font-mono' : 'text-[#1D2129]'}`}>
+                <h2 className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F2F5F5] font-mono' : 'text-[#0F2322]'}`}>
                   {formatChineseDate(activeDate)}
                 </h2>
                 <div className="flex flex-wrap items-center gap-1.5 mt-1">
-                  <span className={`text-[13px] font-normal ${isOledTheme ? 'text-[#7D858A]' : 'text-[#4E5969]'}`}>
+                  <span className={`text-[13px] font-normal ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'}`}>
                     农历 {activeLunar.fullLunarString}
                   </span>
                   {activeLunar.holidayName && (
@@ -509,7 +509,7 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                   )}
                   {activeLunar.term && (
                     <span className={`px-2 py-0.5 rounded text-[12px] font-medium border ${
-                      isOledTheme ? 'bg-[#00E5FF]/20 text-[#00E5FF] border-[#00E5FF]/40' : 'bg-blue-50 text-[#1677FF] border border-blue-200'
+                      isOledTheme ? 'bg-[#5FC4BE]/20 text-[#5FC4BE] border-[#5FC4BE]/40' : 'bg-teal-50 text-[#176C6B] border border-teal-200'
                     }`}>
                       节气 · {activeLunar.term}
                     </span>
@@ -521,7 +521,7 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                 type="button"
                 onClick={() => onSelectDateForDashboard(activeDate)}
                 className={`flex items-center gap-1 text-[14px] hover:underline font-medium cursor-pointer shrink-0 ${
-                  isOledTheme ? 'text-[#00E5FF]' : 'text-[#1677FF]'
+                  isOledTheme ? 'text-[#5FC4BE]' : 'text-[#176C6B]'
                 }`}
               >
                 <span>工作台</span>
@@ -532,7 +532,7 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
 
           {/* 3-Tab Switcher: 日程备忘 vs 工作日报 vs 工作待办 */}
           <div className={`flex rounded-xl p-1 mb-3.5 border ${
-            isOledTheme ? 'bg-[#111417] border-white/[0.08]' : 'bg-slate-100/80 border-slate-200/60'
+            isOledTheme ? 'bg-[#111417] border-white/[0.08]' : 'bg-slate-100/80 border-[rgba(16,38,38,0.08)]'
           }`}>
             {/* Tab 1: 日程备忘 */}
             <button
@@ -540,8 +540,8 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
               onClick={() => setActiveTab('memos')}
               className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 text-[14px] font-medium rounded-lg transition-all cursor-pointer ${
                 activeTab === 'memos'
-                  ? isOledTheme ? 'bg-[#00E5FF] text-[#050607] shadow-xs font-semibold' : 'bg-white text-[#1677FF] shadow-xs font-semibold'
-                  : isOledTheme ? 'text-[#7D858A] hover:text-[#F2F5F5]' : 'text-[#4E5969] hover:text-[#1D2129]'
+                  ? isOledTheme ? 'bg-[#5FC4BE] text-[#050607] shadow-xs font-semibold' : 'bg-[#FDFEFE] text-[#176C6B] shadow-xs font-semibold'
+                  : isOledTheme ? 'text-[#8FA8A4] hover:text-[#F2F5F5]' : 'text-[#3A4B4A] hover:text-[#0F2322]'
               }`}
               title="个人备忘、日程提醒与随手记录（不计入工作日报成果）"
             >
@@ -555,14 +555,14 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
               onClick={() => setActiveTab('report')}
               className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 text-[14px] font-medium rounded-lg transition-all cursor-pointer ${
                 activeTab === 'report'
-                  ? isOledTheme ? 'bg-[#00E5FF] text-[#050607] shadow-xs font-semibold' : 'bg-white text-[#1677FF] shadow-xs font-semibold'
-                  : isOledTheme ? 'text-[#7D858A] hover:text-[#F2F5F5]' : 'text-[#4E5969] hover:text-[#1D2129]'
+                  ? isOledTheme ? 'bg-[#5FC4BE] text-[#050607] shadow-xs font-semibold' : 'bg-[#FDFEFE] text-[#176C6B] shadow-xs font-semibold'
+                  : isOledTheme ? 'text-[#8FA8A4] hover:text-[#F2F5F5]' : 'text-[#3A4B4A] hover:text-[#0F2322]'
               }`}
               title="工作日报、已交付成果与明日推进计划"
             >
               <FileText size={14} strokeWidth={2} />
               <span>工作日报</span>
-              {hasActiveReport && <span className="w-1.5 h-1.5 rounded-full bg-[#B7FF3C] ml-0.5" />}
+              {hasActiveReport && <span className="w-1.5 h-1.5 rounded-full bg-[#7FB069] ml-0.5" />}
             </button>
 
             {/* Tab 3: 工作待办 */}
@@ -571,8 +571,8 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
               onClick={() => setActiveTab('tasks')}
               className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 text-[14px] font-medium rounded-lg transition-all cursor-pointer ${
                 activeTab === 'tasks'
-                  ? isOledTheme ? 'bg-[#00E5FF] text-[#050607] shadow-xs font-semibold' : 'bg-white text-[#1677FF] shadow-xs font-semibold'
-                  : isOledTheme ? 'text-[#7D858A] hover:text-[#F2F5F5]' : 'text-[#4E5969] hover:text-[#1D2129]'
+                  ? isOledTheme ? 'bg-[#5FC4BE] text-[#050607] shadow-xs font-semibold' : 'bg-[#FDFEFE] text-[#176C6B] shadow-xs font-semibold'
+                  : isOledTheme ? 'text-[#8FA8A4] hover:text-[#F2F5F5]' : 'text-[#3A4B4A] hover:text-[#0F2322]'
               }`}
               title="待办事项"
             >
@@ -586,11 +586,11 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
             <div className="flex-1 flex flex-col gap-3 min-h-0">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className={`text-[16px] font-semibold flex items-center gap-1.5 ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#1D2129]'}`}>
-                    <Bookmark size={15} strokeWidth={2} className={isOledTheme ? 'text-[#00E5FF]' : 'text-[#1677FF]'} />
+                  <h3 className={`text-[16px] font-semibold flex items-center gap-1.5 ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>
+                    <Bookmark size={15} strokeWidth={2} className={isOledTheme ? 'text-[#5FC4BE]' : 'text-[#176C6B]'} />
                     <span>备忘 (<span style={{ fontVariantNumeric: 'tabular-nums' }}>{completedMemosCount}/{activeDayMemos.length}</span>)</span>
                   </h3>
-                  <p className={`text-[13px] ${isOledTheme ? 'text-[#7D858A]' : 'text-[#4E5969]'} mt-0.5`}>
+                  <p className={`text-[13px] ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'} mt-0.5`}>
                     记录个人提醒与备忘
                   </p>
                 </div>
@@ -598,7 +598,7 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
 
               {/* Quick Add Memo Input Form */}
               <form onSubmit={handleAddMemoSubmit} className={`flex items-center gap-2 p-2 rounded-2xl border ${
-                isOledTheme ? 'bg-[#111417] border-white/[0.08]' : 'bg-white/90 border-slate-200/80 shadow-2xs'
+                isOledTheme ? 'bg-[#111417] border-white/[0.08]' : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] shadow-2xs'
               }`}>
                 <input
                   type="text"
@@ -606,14 +606,14 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                   value={newMemoContent}
                   onChange={(e) => setNewMemoContent(e.target.value)}
                   className={`flex-1 px-2.5 py-1.5 text-[15px] leading-[24px] bg-transparent focus:outline-none ${
-                    isOledTheme ? 'text-[#F2F5F5] placeholder-[#7D858A]' : 'text-[#1D2129] placeholder-[#86909C]'
+                    isOledTheme ? 'text-[#F2F5F5] placeholder-[#8FA8A4]' : 'text-[#0F2322] placeholder-[#647674]'
                   }`}
                 />
                 <select
                   value={newMemoTime}
                   onChange={(e) => setNewMemoTime(e.target.value)}
                   className={`text-[13px] font-mono px-2 py-1.5 rounded-xl border focus:outline-none cursor-pointer ${
-                    isOledTheme ? 'bg-[#0C0F11] border-white/[0.1] text-[#F2F5F5]' : 'bg-slate-100 border-slate-200 text-[#4E5969]'
+                    isOledTheme ? 'bg-[#0C0F11] border-white/[0.1] text-[#F2F5F5]' : 'bg-slate-100 border-[rgba(16,38,38,0.08)] text-[#3A4B4A]'
                   }`}
                   style={{ fontVariantNumeric: 'tabular-nums' }}
                 >
@@ -633,8 +633,8 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                   disabled={isAddingMemo || !newMemoContent.trim()}
                   className={`px-3.5 py-1.5 text-[14px] font-medium rounded-xl shadow-xs transition-all cursor-pointer shrink-0 ${
                     isOledTheme
-                      ? 'text-[#050607] bg-[#00E5FF] hover:bg-[#00cce6]'
-                      : 'text-white bg-[#1677FF] hover:bg-blue-600'
+                      ? 'text-[#050607] bg-[#5FC4BE] hover:bg-[#2E8B87]'
+                      : 'text-white bg-[#176C6B] hover:bg-teal-700'
                   }`}
                 >
                   添加
@@ -649,8 +649,8 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                       key={m.id}
                       className={`p-3 rounded-2xl border transition-all flex items-start justify-between gap-2.5 ${
                         m.completed
-                          ? isOledTheme ? 'bg-[#080A0C]/50 border-white/[0.04] opacity-50' : 'bg-slate-50/70 border-slate-200/60 opacity-60'
-                          : isOledTheme ? 'bg-[#0C0F11] border-white/[0.08] hover:border-[#00E5FF]/40' : 'bg-white border-slate-100 shadow-2xs hover:border-blue-200'
+                          ? isOledTheme ? 'bg-[#080A0C]/50 border-white/[0.04] opacity-50' : 'bg-slate-50/70 border-[rgba(16,38,38,0.08)] opacity-60'
+                          : isOledTheme ? 'bg-[#0C0F11] border-white/[0.08] hover:border-[#5FC4BE]/40' : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] shadow-2xs hover:border-teal-200'
                       }`}
                     >
                       <div className="flex items-start gap-2.5 flex-1 min-w-0">
@@ -658,12 +658,12 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                           type="button"
                           onClick={() => handleToggleMemo(m)}
                           className={`mt-1 transition-colors cursor-pointer ${
-                            isOledTheme ? 'text-[#7D858A] hover:text-[#00E5FF]' : 'text-[#4E5969] hover:text-[#1677FF]'
+                            isOledTheme ? 'text-[#8FA8A4] hover:text-[#5FC4BE]' : 'text-[#3A4B4A] hover:text-[#176C6B]'
                           }`}
                           title={m.completed ? '标记为未完成' : '标记为已完成'}
                         >
                           {m.completed ? (
-                            <CheckCircle2 size={16} strokeWidth={2} className={isOledTheme ? 'text-[#B7FF3C]' : 'text-emerald-500'} />
+                            <CheckCircle2 size={16} strokeWidth={2} className={isOledTheme ? 'text-[#7FB069]' : 'text-emerald-500'} />
                           ) : (
                             <Square size={16} strokeWidth={1.75} />
                           )}
@@ -671,20 +671,20 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-1.5 mb-0.5">
                             <span className={`text-[13px] font-mono px-1.5 py-0.2 rounded ${
-                              isOledTheme ? 'bg-[#00E5FF]/10 text-[#00E5FF]' : 'bg-blue-50 text-[#1677FF]'
+                              isOledTheme ? 'bg-[#5FC4BE]/10 text-[#5FC4BE]' : 'bg-teal-50 text-[#176C6B]'
                             }`} style={{ fontVariantNumeric: 'tabular-nums' }}>
                               {m.time || '全天'}
                             </span>
                             <span className={`text-[12px] font-medium px-1.5 py-0.2 rounded ${
-                              isOledTheme ? 'bg-white/5 text-[#7D858A]' : 'bg-slate-100 text-[#4E5969]'
+                              isOledTheme ? 'bg-[#FDFEFE] text-[#8FA8A4]' : 'bg-slate-100 text-[#3A4B4A]'
                             }`}>
                               备忘
                             </span>
                           </div>
                           <p className={`text-[15px] leading-[24px] whitespace-pre-wrap ${
                             m.completed 
-                              ? isOledTheme ? 'line-through text-[#52595E]' : 'line-through text-[#4E5969]'
-                              : isOledTheme ? 'text-[#F2F5F5] font-normal' : 'text-[#1D2129] font-normal'
+                              ? isOledTheme ? 'line-through text-[#3A4B4A]' : 'line-through text-[#3A4B4A]'
+                              : isOledTheme ? 'text-[#F2F5F5] font-normal' : 'text-[#0F2322] font-normal'
                           }`}>
                             {m.content}
                           </p>
@@ -695,7 +695,7 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                         type="button"
                         onClick={() => handleDeleteMemo(m.id)}
                         className={`p-1 rounded-lg transition-colors cursor-pointer ${
-                          isOledTheme ? 'text-white/20 hover:text-rose-400' : 'text-slate-300 hover:text-rose-500'
+                          isOledTheme ? 'text-white/20 hover:text-rose-400' : 'text-[#8FA8A4] hover:text-rose-500'
                         }`}
                         title="删除该备忘"
                       >
@@ -706,15 +706,15 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                 </div>
               ) : (
                 <div className={`flex-1 border border-dashed rounded-2xl p-6 flex flex-col items-center justify-center text-center ${
-                  isOledTheme ? 'border-white/[0.08] bg-[#0C0F11]/30' : 'border-slate-200'
+                  isOledTheme ? 'border-white/[0.08] bg-[#0C0F11]/30' : 'border-[rgba(16,38,38,0.08)]'
                 }`}>
                   <div className={`w-10 h-10 rounded-2xl flex items-center justify-center mb-2 ${
-                    isOledTheme ? 'bg-[#00E5FF]/10 text-[#00E5FF]' : 'bg-blue-50 text-[#1677FF]'
+                    isOledTheme ? 'bg-[#5FC4BE]/10 text-[#5FC4BE]' : 'bg-teal-50 text-[#176C6B]'
                   }`}>
                     <Bookmark size={18} strokeWidth={1.75} />
                   </div>
-                  <p className={`text-[14px] mb-1 ${isOledTheme ? 'text-[#7D858A]' : 'text-[#4E5969]'}`}>暂无备忘</p>
-                  <p className={`text-[13px] ${isOledTheme ? 'text-white/30' : 'text-[#86909C]'}`}>在上方输入后回车保存</p>
+                  <p className={`text-[14px] mb-1 ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'}`}>暂无备忘</p>
+                  <p className={`text-[13px] ${isOledTheme ? 'text-white/30' : 'text-[#647674]'}`}>在上方输入后回车保存</p>
                 </div>
               )}
             </div>
@@ -725,11 +725,11 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
             <div className="flex-1 flex flex-col gap-3 min-h-0">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className={`text-[16px] font-semibold flex items-center gap-1.5 ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#1D2129]'}`}>
-                    <FileText size={15} strokeWidth={2} className={isOledTheme ? 'text-[#00E5FF]' : 'text-[#1677FF]'} />
+                  <h3 className={`text-[16px] font-semibold flex items-center gap-1.5 ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>
+                    <FileText size={15} strokeWidth={2} className={isOledTheme ? 'text-[#5FC4BE]' : 'text-[#176C6B]'} />
                     <span>工作日报</span>
                   </h3>
-                  <p className={`text-[13px] ${isOledTheme ? 'text-[#7D858A]' : 'text-[#4E5969]'} mt-0.5`}>
+                  <p className={`text-[13px] ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'} mt-0.5`}>
                     当天完成的工作与用时
                   </p>
                 </div>
@@ -739,8 +739,8 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                     onClick={() => setIsReportModalOpen(true)}
                     className={`flex items-center gap-1 text-[13px] px-2.5 py-1 rounded-xl font-medium transition-colors cursor-pointer border ${
                       isOledTheme
-                        ? 'text-[#00E5FF] bg-[#00E5FF]/10 hover:bg-[#00E5FF]/20 border-[#00E5FF]/30'
-                        : 'text-[#1677FF] hover:text-blue-700 bg-blue-50/80 border-blue-200/50'
+                        ? 'text-[#5FC4BE] bg-[#5FC4BE]/10 hover:bg-[#5FC4BE]/20 border-[#5FC4BE]/30'
+                        : 'text-[#176C6B] hover:text-teal-800 bg-teal-50/80 border-teal-200/50'
                     }`}
                   >
                     {hasActiveReport ? <Edit3 size={13} strokeWidth={2} /> : <Plus size={13} strokeWidth={2} />}
@@ -751,7 +751,7 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                       type="button"
                       onClick={handleDeleteDayReport}
                       className={`p-1 rounded-lg transition-colors cursor-pointer ${
-                        isOledTheme ? 'text-white/30 hover:text-rose-400' : 'text-slate-300 hover:text-rose-500'
+                        isOledTheme ? 'text-white/30 hover:text-rose-400' : 'text-[#8FA8A4] hover:text-rose-500'
                       }`}
                       title="删除该日工作日报"
                     >
@@ -762,17 +762,17 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
               </div>
 
               {isLoadingReport ? (
-                <div className={`flex-1 flex items-center justify-center py-10 text-[14px] ${isOledTheme ? 'text-[#7D858A]' : 'text-[#4E5969]'}`}>
+                <div className={`flex-1 flex items-center justify-center py-10 text-[14px] ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'}`}>
                   加载中...
                 </div>
               ) : hasActiveReport ? (
                 <div className={`flex flex-col gap-3 p-4 rounded-2xl border overflow-y-auto custom-scrollbar flex-1 ${
-                  isOledTheme ? 'bg-[#0C0F11] border-white/[0.08]' : 'bg-white/80 border-slate-100'
+                  isOledTheme ? 'bg-[#0C0F11] border-white/[0.08]' : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)]'
                 }`}>
                   {dayReport?.deliverables && (
                     <div>
-                      <span className={`text-[15px] font-semibold block mb-1 ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#1D2129]'}`}>今日工作：</span>
-                      <p className={`text-[15px] leading-[24px] whitespace-pre-line pl-2 border-l-2 border-[#B7FF3C] ${isOledTheme ? 'text-[#AEB7BA]' : 'text-[#1D2129]'}`}>
+                      <span className={`text-[15px] font-semibold block mb-1 ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>今日工作：</span>
+                      <p className={`text-[15px] leading-[24px] whitespace-pre-line pl-2 border-l-2 border-[#7FB069] ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#0F2322]'}`}>
                         {dayReport.deliverables}
                       </p>
                     </div>
@@ -780,23 +780,23 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                   {dayReport?.blockers && dayReport.blockers !== '无' && (
                     <div>
                       <span className="text-[15px] font-semibold text-rose-500 block mb-1">遇到问题：</span>
-                      <p className={`text-[15px] leading-[24px] whitespace-pre-line pl-2 border-l-2 border-rose-500/60 ${isOledTheme ? 'text-[#AEB7BA]' : 'text-[#1D2129]'}`}>
+                      <p className={`text-[15px] leading-[24px] whitespace-pre-line pl-2 border-l-2 border-rose-500/60 ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#0F2322]'}`}>
                         {dayReport.blockers}
                       </p>
                     </div>
                   )}
                   {dayReport?.tomorrowPlan && (
                     <div>
-                      <span className={`text-[15px] font-semibold block mb-1 ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#1D2129]'}`}>明日计划：</span>
-                      <p className={`text-[15px] leading-[24px] whitespace-pre-line pl-2 border-l-2 ${isOledTheme ? 'border-[#00E5FF] text-[#AEB7BA]' : 'border-[#1677FF] text-[#1D2129]'}`}>
+                      <span className={`text-[15px] font-semibold block mb-1 ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>明日计划：</span>
+                      <p className={`text-[15px] leading-[24px] whitespace-pre-line pl-2 border-l-2 ${isOledTheme ? 'border-[#5FC4BE] text-[#8FA8A4]' : 'border-[#176C6B] text-[#0F2322]'}`}>
                         {dayReport.tomorrowPlan}
                       </p>
                     </div>
                   )}
                   {dayReport?.customNotes && (
                     <div>
-                      <span className={`text-[15px] font-semibold block mb-1 ${isOledTheme ? 'text-[#7D858A]' : 'text-[#4E5969]'}`}>备注：</span>
-                      <p className={`text-[15px] leading-[24px] whitespace-pre-line ${isOledTheme ? 'text-[#AEB7BA]' : 'text-[#4E5969]'}`}>
+                      <span className={`text-[15px] font-semibold block mb-1 ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'}`}>备注：</span>
+                      <p className={`text-[15px] leading-[24px] whitespace-pre-line ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'}`}>
                         {dayReport.customNotes}
                       </p>
                     </div>
@@ -804,19 +804,19 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                 </div>
               ) : (
                 <div className={`flex-1 border border-dashed rounded-2xl p-6 flex flex-col items-center justify-center text-center ${
-                  isOledTheme ? 'border-white/[0.08] bg-[#0C0F11]/30' : 'border-slate-200'
+                  isOledTheme ? 'border-white/[0.08] bg-[#0C0F11]/30' : 'border-[rgba(16,38,38,0.08)]'
                 }`}>
                   <div className={`w-10 h-10 rounded-2xl flex items-center justify-center mb-2 ${
-                    isOledTheme ? 'bg-white/5 text-[#7D858A]' : 'bg-slate-100 text-[#4E5969]'
+                    isOledTheme ? 'bg-[#FDFEFE] text-[#8FA8A4]' : 'bg-slate-100 text-[#3A4B4A]'
                   }`}>
                     <FileText size={18} strokeWidth={1.75} />
                   </div>
-                  <p className={`text-[14px] mb-2 ${isOledTheme ? 'text-[#7D858A]' : 'text-[#4E5969]'}`}>暂无日报</p>
+                  <p className={`text-[14px] mb-2 ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'}`}>暂无日报</p>
                   <button
                     type="button"
                     onClick={() => setIsReportModalOpen(true)}
                     className={`px-3.5 py-1.5 text-[14px] font-medium rounded-xl shadow-xs transition-all cursor-pointer ${
-                      isOledTheme ? 'text-[#050607] bg-[#00E5FF] hover:bg-[#00cce6]' : 'text-white bg-[#1677FF] hover:bg-blue-600'
+                      isOledTheme ? 'text-[#050607] bg-[#5FC4BE] hover:bg-[#2E8B87]' : 'text-white bg-[#176C6B] hover:bg-teal-700'
                     }`}
                   >
                     写日报
@@ -831,11 +831,11 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
             <div className="flex-1 flex flex-col gap-3 min-h-0">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className={`text-[16px] font-semibold flex items-center gap-1.5 ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#1D2129]'}`}>
-                    <Briefcase size={15} strokeWidth={2} className={isOledTheme ? 'text-[#00E5FF]' : 'text-[#1677FF]'} />
+                  <h3 className={`text-[16px] font-semibold flex items-center gap-1.5 ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>
+                    <Briefcase size={15} strokeWidth={2} className={isOledTheme ? 'text-[#5FC4BE]' : 'text-[#176C6B]'} />
                     <span>待办事项 (<span style={{ fontVariantNumeric: 'tabular-nums' }}>{completedTasksCount}/{activeDayTasks.length}</span>)</span>
                   </h3>
-                  <p className={`text-[13px] mt-0.5 ${isOledTheme ? 'text-[#B7FF3C]' : 'text-emerald-600'}`}>
+                  <p className={`text-[13px] mt-0.5 ${isOledTheme ? 'text-[#7FB069]' : 'text-emerald-600'}`}>
                     完成的任务会自动记入日报
                   </p>
                 </div>
@@ -843,7 +843,7 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                   type="button"
                   onClick={() => setIsTodoModalOpen(true)}
                   className={`flex items-center gap-1 text-[13px] px-2.5 py-1 rounded-xl font-medium transition-all cursor-pointer border ${
-                    isOledTheme ? 'text-[#00E5FF] bg-[#00E5FF]/10 border-[#00E5FF]/30' : 'text-[#1677FF] bg-blue-50 hover:bg-blue-100 border-blue-200/60'
+                    isOledTheme ? 'text-[#5FC4BE] bg-[#5FC4BE]/10 border-[#5FC4BE]/30' : 'text-[#176C6B] bg-teal-50 hover:bg-teal-100 border-teal-200/60'
                   }`}
                 >
                   <Plus size={13} strokeWidth={2} />
@@ -863,15 +863,15 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                         key={t.id}
                         className={`p-3 rounded-2xl border transition-all flex items-start justify-between gap-2.5 ${
                           t.completed 
-                            ? isOledTheme ? 'bg-[#080A0C]/50 border-white/[0.04] opacity-50' : 'bg-slate-50/70 border-slate-200/60 opacity-60'
-                            : isOledTheme ? 'bg-[#0C0F11] border-white/[0.08] hover:border-[#00E5FF]/40' : 'bg-white border-slate-100 shadow-2xs hover:border-blue-200'
+                            ? isOledTheme ? 'bg-[#080A0C]/50 border-white/[0.04] opacity-50' : 'bg-slate-50/70 border-[rgba(16,38,38,0.08)] opacity-60'
+                            : isOledTheme ? 'bg-[#0C0F11] border-white/[0.08] hover:border-[#5FC4BE]/40' : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] shadow-2xs hover:border-teal-200'
                         }`}
                       >
                         <div className="flex items-start gap-2.5 flex-1 min-w-0">
                           <button
                             type="button"
                             onClick={() => onToggleTask && onToggleTask(t.id, !t.completed)}
-                            className="mt-1 text-[#4E5969] hover:text-[#1677FF] transition-colors cursor-pointer"
+                            className="mt-1 text-[#3A4B4A] hover:text-[#176C6B] transition-colors cursor-pointer"
                           >
                             {t.completed ? (
                               <CheckCircle2 size={16} strokeWidth={2} className="text-emerald-500" />
@@ -881,27 +881,27 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                           </button>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-1.5 flex-wrap mb-0.5">
-                              <span className="text-[13px] font-mono px-1.5 py-0.2 rounded bg-slate-100 text-[#4E5969]" style={{ fontVariantNumeric: 'tabular-nums' }}>
+                              <span className="text-[13px] font-mono px-1.5 py-0.2 rounded bg-slate-100 text-[#3A4B4A]" style={{ fontVariantNumeric: 'tabular-nums' }}>
                                 {timePart}
                               </span>
                               {t.priority && (
                                 <span className={`text-[11px] font-bold px-1.5 py-0.2 rounded ${
                                   t.priority === 'p1' ? 'bg-rose-50 text-rose-600' :
                                   t.priority === 'p2' ? 'bg-amber-50 text-amber-600' :
-                                  t.priority === 'p3' ? 'bg-blue-50 text-[#1677FF]' :
-                                  'bg-slate-100 text-[#4E5969]'
+                                  t.priority === 'p3' ? 'bg-teal-50 text-[#176C6B]' :
+                                  'bg-slate-100 text-[#3A4B4A]'
                                 }`}>
                                   {t.priority.toUpperCase()}
                                 </span>
                               )}
                               {t.tags && t.tags[0] && (
-                                <span className="text-[12px] font-medium px-1.5 py-0.2 rounded bg-blue-50 text-[#1677FF]">
+                                <span className="text-[12px] font-medium px-1.5 py-0.2 rounded bg-teal-50 text-[#176C6B]">
                                   {t.tags[0]}
                                 </span>
                               )}
                             </div>
                             <p className={`text-[15px] leading-[24px] whitespace-pre-wrap ${
-                              t.completed ? 'line-through text-[#4E5969]' : 'text-[#1D2129] font-normal'
+                              t.completed ? 'line-through text-[#3A4B4A]' : 'text-[#0F2322] font-normal'
                             }`}>
                               {displayTitle}
                             </p>
@@ -912,7 +912,7 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                           <button
                             type="button"
                             onClick={() => onDeleteTask(t.id)}
-                            className="text-slate-300 hover:text-rose-500 p-1 rounded-lg transition-colors cursor-pointer"
+                            className="text-[#8FA8A4] hover:text-rose-500 p-1 rounded-lg transition-colors cursor-pointer"
                             title="删除该工作待办"
                           >
                             <Trash2 size={14} strokeWidth={1.75} />
@@ -923,15 +923,15 @@ export const CalendarFullView: React.FC<CalendarFullViewProps> = ({
                   })}
                 </div>
               ) : (
-                <div className="flex-1 border border-dashed border-slate-200 rounded-2xl p-6 flex flex-col items-center justify-center text-center">
-                  <div className="w-10 h-10 rounded-2xl bg-slate-100 text-[#4E5969] flex items-center justify-center mb-2">
+                <div className="flex-1 border border-dashed border-[rgba(16,38,38,0.08)] rounded-2xl p-6 flex flex-col items-center justify-center text-center">
+                  <div className="w-10 h-10 rounded-2xl bg-slate-100 text-[#3A4B4A] flex items-center justify-center mb-2">
                     <Briefcase size={18} strokeWidth={1.75} />
                   </div>
-                  <p className="text-[14px] text-[#4E5969] mb-2">该日暂未排定工作台待办任务</p>
+                  <p className="text-[14px] text-[#3A4B4A] mb-2">该日暂未排定工作台待办任务</p>
                   <button
                     type="button"
                     onClick={() => setIsTodoModalOpen(true)}
-                    className="px-3.5 py-1.5 text-[14px] font-medium text-white bg-[#1677FF] hover:bg-blue-600 rounded-xl shadow-xs transition-all cursor-pointer"
+                    className="px-3.5 py-1.5 text-[14px] font-medium text-white bg-[#176C6B] hover:bg-teal-700 rounded-xl shadow-xs transition-all cursor-pointer"
                   >
                     + 新建工作待办
                   </button>

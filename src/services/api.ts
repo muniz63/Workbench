@@ -254,6 +254,11 @@ export const api = {
   getAllDailyReports: () => request<DailyReport[]>('/reports/daily-list'),
   getWeeklyReport: (date?: string) =>
     request<WeeklyReportData>(`/reports/weekly${date ? `?date=${date}` : ''}`),
+  generateAiWeeklyReport: (date?: string) =>
+    request<WeeklyReportData>('/reports/weekly/ai', {
+      method: 'POST',
+      body: JSON.stringify({ date }),
+    }),
   getExportExcelUrl: (params?: { startDate?: string; endDate?: string; date?: string }) => {
     const query = new URLSearchParams();
     if (params?.startDate) query.set('startDate', params.startDate);

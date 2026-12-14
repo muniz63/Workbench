@@ -14,7 +14,8 @@ import {
   Copy,
   Check,
   Trash2,
-  Repeat
+  Repeat,
+  Sparkles
 } from 'lucide-react';
 import type { DailyReport } from '../../types';
 import { api } from '../../services/api';
@@ -27,11 +28,13 @@ interface DailyReportViewProps {
   onSelectDateForCalendar?: (date: string) => void;
   onSelectDateForDashboard?: (date: string) => void;
   onRefreshSummaries?: () => void;
+  onOpenWeeklyReport?: () => void;
 }
 
 export const DailyReportView: React.FC<DailyReportViewProps> = ({
   onSelectDateForCalendar,
   onRefreshSummaries,
+  onOpenWeeklyReport,
 }) => {
   const { showToast } = useToast();
   const { isOledTheme } = useTheme();
@@ -263,32 +266,32 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
   };
 
   return (
-    <div className={`w-full max-w-5xl mx-auto h-[calc(100vh-64px)] rounded-[28px] border flex flex-col overflow-hidden select-none ${
+    <div className={`w-full max-w-5xl mx-auto h-[calc(100vh-64px)] rounded-2xl border flex flex-col overflow-hidden select-none ${
       isOledTheme
         ? 'bg-[#080A0C] border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.5)]'
-        : 'liquid-glass-card border-white/90 shadow-[0_12px_40px_rgba(0,0,0,0.03)]'
+        : 'liquid-glass-card border-[rgba(16,38,38,0.08)] shadow-[0_12px_40px_rgba(0,0,0,0.03)]'
     }`}>
       {/* 1. Header Toolbar of the Container */}
-      <div className={`p-6 border-b flex flex-col gap-4 backdrop-blur-md ${
-        isOledTheme ? 'border-white/10 bg-[#0C0F11]/90' : 'border-slate-100/90 bg-white/70'
+      <div className={`p-6 border-b flex flex-col gap-4 ${
+        isOledTheme ? 'border-white/10 bg-[#0C0F11]/90' : 'border-[rgba(16,38,38,0.08)] bg-[#FDFEFE]'
       }`}>
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-3">
             <div className={`w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 ${
               isOledTheme
-                ? 'bg-[#00E5FF]/15 text-[#00E5FF] border border-[#00E5FF]/30 shadow-none'
-                : 'bg-gradient-to-tr from-[#0071E3] to-[#42A5F5] text-white shadow-xs shadow-blue-500/20'
+                ? 'bg-[#5FC4BE]/15 text-[#5FC4BE] border border-[#5FC4BE]/30 shadow-none'
+                : 'bg-[#176C6B] text-white shadow-xs shadow-sm'
             }`}>
               <FileText size={20} strokeWidth={1.75} />
             </div>
             <div>
               <div className="flex items-center gap-2.5">
-                <h1 className={`text-[26px] font-semibold leading-[1.3] ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#1D2129]'}`}>工作日报</h1>
+                <h1 className={`text-[20px] font-bold leading-tight tracking-tight ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>工作日报</h1>
                 <span 
                   className={`text-[13px] font-medium px-2.5 py-0.5 rounded-full border ${
                     isOledTheme
-                      ? 'text-[#00E5FF] bg-[#00E5FF]/10 border-[#00E5FF]/30'
-                      : 'text-[#1677FF] bg-blue-50/90 border-blue-200/60'
+                      ? 'text-[#5FC4BE] bg-[#5FC4BE]/10 border-[#5FC4BE]/30'
+                      : 'text-[#176C6B] bg-teal-50/90 border-teal-200/60'
                   }`}
                   style={{ fontVariantNumeric: 'tabular-nums' }}
                 >
@@ -298,29 +301,41 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
             </div>
           </div>
 
+          <div className="flex items-center gap-2.5">
+          {onOpenWeeklyReport && (
+            <button
+              type="button"
+              onClick={onOpenWeeklyReport}
+              className="min-h-10 flex items-center gap-1.5 px-4 py-2.5 rounded-[9px] border border-[rgba(16,38,38,0.14)] hover:border-[#176C6B] hover:text-[#176C6B] text-[#3A4B4A] text-[14px] font-semibold cursor-pointer bg-[#FDFEFE]"
+            >
+              <Sparkles size={15} />
+              <span>AI 写周报</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setIsAddModalOpen(true)}
             className={`flex items-center gap-1.5 px-4.5 py-2.5 rounded-xl text-[14px] font-semibold transition-all cursor-pointer shadow-xs ${
               isOledTheme
-                ? 'bg-[#00E5FF] hover:bg-[#33EAFF] text-[#050607] shadow-[#00E5FF]/20'
-                : 'bg-[#1677FF] hover:bg-blue-600 text-white shadow-blue-500/20'
+                ? 'bg-[#5FC4BE] hover:bg-[#5FC4BE] text-[#050607] shadow-[#5FC4BE]/20'
+                : 'bg-[#176C6B] hover:bg-teal-700 text-white shadow-sm'
             }`}
           >
             <Plus size={15} strokeWidth={2.2} />
             <span>新建日报</span>
           </button>
+          </div>
         </div>
 
         {/* Excel Export Toolbar */}
         <div className={`flex items-center justify-between flex-wrap gap-3 pt-3.5 border-t ${
-          isOledTheme ? 'border-white/10' : 'border-slate-100/80'
+          isOledTheme ? 'border-white/10' : 'border-[rgba(16,38,38,0.08)]'
         }`}>
           <div className="flex items-center gap-2.5 flex-wrap text-[13px]">
             <span className={`text-[13px] font-medium flex items-center gap-1 ${
-              isOledTheme ? 'text-[#7D858A]' : 'text-[#4E5969]'
+              isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'
             }`}>
-              <FileSpreadsheet size={15} strokeWidth={1.75} className={isOledTheme ? 'text-[#00E5FF]' : 'text-[#1677FF]'} />
+              <FileSpreadsheet size={15} strokeWidth={1.75} className={isOledTheme ? 'text-[#5FC4BE]' : 'text-[#176C6B]'} />
               <span>导出：</span>
             </span>
 
@@ -334,11 +349,11 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                 className={`px-3 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
                   exportMode === 'range'
                     ? isOledTheme
-                      ? 'bg-[#00E5FF]/15 text-[#00E5FF] font-semibold border border-[#00E5FF]/30 shadow-xs'
-                      : 'bg-white text-[#1677FF] font-semibold shadow-xs'
+                      ? 'bg-[#5FC4BE]/15 text-[#5FC4BE] font-semibold border border-[#5FC4BE]/30 shadow-xs'
+                      : 'bg-[#FDFEFE] text-[#176C6B] font-semibold shadow-xs'
                     : isOledTheme
-                      ? 'text-[#7D858A] hover:text-[#F2F5F5]'
-                      : 'text-[#4E5969] hover:text-[#1D2129]'
+                      ? 'text-[#8FA8A4] hover:text-[#F2F5F5]'
+                      : 'text-[#3A4B4A] hover:text-[#0F2322]'
                 }`}
               >
                 按日期范围
@@ -349,11 +364,11 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                 className={`px-3 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
                   exportMode === 'single'
                     ? isOledTheme
-                      ? 'bg-[#00E5FF]/15 text-[#00E5FF] font-semibold border border-[#00E5FF]/30 shadow-xs'
-                      : 'bg-white text-[#1677FF] font-semibold shadow-xs'
+                      ? 'bg-[#5FC4BE]/15 text-[#5FC4BE] font-semibold border border-[#5FC4BE]/30 shadow-xs'
+                      : 'bg-[#FDFEFE] text-[#176C6B] font-semibold shadow-xs'
                     : isOledTheme
-                      ? 'text-[#7D858A] hover:text-[#F2F5F5]'
-                      : 'text-[#4E5969] hover:text-[#1D2129]'
+                      ? 'text-[#8FA8A4] hover:text-[#F2F5F5]'
+                      : 'text-[#3A4B4A] hover:text-[#0F2322]'
                 }`}
               >
                 按单日
@@ -364,11 +379,11 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                 className={`px-3 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
                   exportMode === 'all'
                     ? isOledTheme
-                      ? 'bg-[#00E5FF]/15 text-[#00E5FF] font-semibold border border-[#00E5FF]/30 shadow-xs'
-                      : 'bg-white text-[#1677FF] font-semibold shadow-xs'
+                      ? 'bg-[#5FC4BE]/15 text-[#5FC4BE] font-semibold border border-[#5FC4BE]/30 shadow-xs'
+                      : 'bg-[#FDFEFE] text-[#176C6B] font-semibold shadow-xs'
                     : isOledTheme
-                      ? 'text-[#7D858A] hover:text-[#F2F5F5]'
-                      : 'text-[#4E5969] hover:text-[#1D2129]'
+                      ? 'text-[#8FA8A4] hover:text-[#F2F5F5]'
+                      : 'text-[#3A4B4A] hover:text-[#0F2322]'
                 }`}
               >
                 全部导出
@@ -377,15 +392,15 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
 
             {/* Range pickers */}
             {exportMode === 'range' && (
-              <div className={`flex items-center gap-1.5 text-[13px] ${isOledTheme ? 'text-[#7D858A]' : 'text-[#4E5969]'}`}>
+              <div className={`flex items-center gap-1.5 text-[13px] ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'}`}>
                 <input
                   type="date"
                   value={exportStartDate}
                   onChange={(e) => setExportStartDate(e.target.value)}
                   className={`px-3 py-1 rounded-xl focus:outline-none font-mono text-[13px] border ${
                     isOledTheme
-                      ? 'bg-[#080A0C] border-white/10 text-[#F2F5F5] focus:border-[#00E5FF]'
-                      : 'bg-white border-slate-200/80 text-[#1D2129] focus:border-[#1677FF]'
+                      ? 'bg-[#080A0C] border-white/10 text-[#F2F5F5] focus:border-[#5FC4BE]'
+                      : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] text-[#0F2322] focus:border-[#176C6B]'
                   }`}
                   style={{ fontVariantNumeric: 'tabular-nums' }}
                 />
@@ -397,8 +412,8 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                   onChange={(e) => setExportEndDate(e.target.value)}
                   className={`px-3 py-1 rounded-xl focus:outline-none font-mono text-[13px] border ${
                     isOledTheme
-                      ? 'bg-[#080A0C] border-white/10 text-[#F2F5F5] focus:border-[#00E5FF]'
-                      : 'bg-white border-slate-200/80 text-[#1D2129] focus:border-[#1677FF]'
+                      ? 'bg-[#080A0C] border-white/10 text-[#F2F5F5] focus:border-[#5FC4BE]'
+                      : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] text-[#0F2322] focus:border-[#176C6B]'
                   }`}
                   style={{ fontVariantNumeric: 'tabular-nums' }}
                 />
@@ -407,15 +422,15 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
 
             {/* Single picker */}
             {exportMode === 'single' && (
-              <div className={`flex items-center gap-1.5 text-[13px] ${isOledTheme ? 'text-[#7D858A]' : 'text-[#4E5969]'}`}>
+              <div className={`flex items-center gap-1.5 text-[13px] ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'}`}>
                 <input
                   type="date"
                   value={exportSingleDate}
                   onChange={(e) => setExportSingleDate(e.target.value)}
                   className={`px-3 py-1 rounded-xl focus:outline-none font-mono text-[13px] border ${
                     isOledTheme
-                      ? 'bg-[#080A0C] border-white/10 text-[#F2F5F5] focus:border-[#00E5FF]'
-                      : 'bg-white border-slate-200/80 text-[#1D2129] focus:border-[#1677FF]'
+                      ? 'bg-[#080A0C] border-white/10 text-[#F2F5F5] focus:border-[#5FC4BE]'
+                      : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] text-[#0F2322] focus:border-[#176C6B]'
                   }`}
                   style={{ fontVariantNumeric: 'tabular-nums' }}
                 />
@@ -430,7 +445,7 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
             disabled={isExporting}
             className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-[14px] font-semibold shadow-xs transition-all cursor-pointer disabled:opacity-50 ${
               isOledTheme
-                ? 'bg-[#B7FF3C] hover:bg-[#c9ff6a] text-[#050607] shadow-[#B7FF3C]/20'
+                ? 'bg-[#7FB069] hover:bg-[#A7C98B] text-[#050607] shadow-[#7FB069]/20'
                 : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-600/20'
             }`}
           >
@@ -442,18 +457,18 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
       {/* 2. Main Body of Container: Chronological Daily Reports Cascade */}
       <div className="flex-1 p-6 overflow-y-auto custom-scrollbar flex flex-col gap-4">
         {isLoading ? (
-          <div className={`py-20 text-center text-xs ${isOledTheme ? 'text-[#7D858A]' : 'text-[#86868B]'}`}>
+          <div className={`py-20 text-center text-xs ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#647674]'}`}>
             加载中...
           </div>
         ) : reports.length === 0 ? (
           <div className="py-20 flex flex-col items-center justify-center text-center">
             <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-3 ${
-              isOledTheme ? 'bg-[#111417] text-[#7D858A] border border-white/10' : 'bg-slate-100 text-[#86868B]'
+              isOledTheme ? 'bg-[#111417] text-[#8FA8A4] border border-white/10' : 'bg-slate-100 text-[#647674]'
             }`}>
               <FileText size={20} strokeWidth={1.75} />
             </div>
-            <h3 className={`text-sm font-bold ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#1D1D1F]'}`}>暂无日报</h3>
-            <p className={`text-xs mt-1 max-w-sm ${isOledTheme ? 'text-[#7D858A]' : 'text-[#86868B]'}`}>
+            <h3 className={`text-sm font-bold ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>暂无日报</h3>
+            <p className={`text-xs mt-1 max-w-sm ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#647674]'}`}>
               点击上方按钮新建今日日报
             </p>
             <button
@@ -461,8 +476,8 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
               onClick={() => setIsAddModalOpen(true)}
               className={`mt-4 px-4 py-2 rounded-xl text-xs font-semibold shadow-xs cursor-pointer ${
                 isOledTheme
-                  ? 'bg-[#00E5FF] hover:bg-[#33EAFF] text-[#050607]'
-                  : 'bg-[#0071E3] text-white'
+                  ? 'bg-[#5FC4BE] hover:bg-[#5FC4BE] text-[#050607]'
+                  : 'bg-[#176C6B] text-white'
               }`}
             >
               写日报
@@ -480,11 +495,11 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                 className={`rounded-2xl border transition-all ${
                   isOledTheme
                     ? isToday
-                      ? 'border-[#00E5FF]/40 bg-[#0C0F11] shadow-[0_0_20px_rgba(0,229,255,0.06)]'
+                      ? 'border-[#5FC4BE]/40 bg-[#0C0F11] shadow-[0_0_20px_rgba(0,229,255,0.06)]'
                       : 'border-white/10 bg-[#0C0F11]/80 hover:bg-[#0C0F11] hover:border-white/20'
                     : isToday
-                      ? 'border-blue-200/90 bg-white/95 shadow-sm'
-                      : 'border-slate-200/70 bg-white/80 hover:bg-white hover:border-slate-300/80 shadow-2xs'
+                      ? 'border-teal-200/90 bg-[#FDFEFE] shadow-sm'
+                      : 'border-[rgba(16,38,38,0.08)] bg-[#FDFEFE] hover:bg-[#FDFEFE] hover:border-[rgba(16,38,38,0.14)] shadow-2xs'
                 }`}
               >
                 {/* Date Header Row */}
@@ -494,14 +509,14 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                 >
                   <div className="flex items-center gap-3 flex-wrap">
                     <div className="flex items-center gap-2">
-                      <span className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#1D2129]'}`}>
+                      <span className={`text-[18px] font-semibold ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>
                         {formatChineseDate(rep.date)}
                       </span>
                       {isToday && (
                         <span className={`text-[13px] font-medium px-2.5 py-0.5 rounded-full border ${
                           isOledTheme
-                            ? 'text-[#00E5FF] bg-[#00E5FF]/10 border-[#00E5FF]/30'
-                            : 'text-[#1677FF] bg-blue-50 border-blue-200/60'
+                            ? 'text-[#5FC4BE] bg-[#5FC4BE]/10 border-[#5FC4BE]/30'
+                            : 'text-[#176C6B] bg-teal-50 border-teal-200/60'
                         }`}>
                           今天
                         </span>
@@ -509,9 +524,9 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                     </div>
 
                     {/* Stats pills */}
-                    <div className={`flex items-center gap-2 text-[13px] ${isOledTheme ? 'text-[#7D858A]' : 'text-[#4E5969]'}`}>
+                    <div className={`flex items-center gap-2 text-[13px] ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'}`}>
                       <span className="flex items-center gap-1 font-medium font-mono" style={{ fontVariantNumeric: 'tabular-nums' }}>
-                        <CheckCircle2 size={14} strokeWidth={2} className={isOledTheme ? 'text-[#B7FF3C]' : 'text-emerald-600'} />
+                        <CheckCircle2 size={14} strokeWidth={2} className={isOledTheme ? 'text-[#7FB069]' : 'text-emerald-600'} />
                         <span>{rep.completedTasksCount || 0} 项完成</span>
                       </span>
                     </div>
@@ -525,15 +540,15 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                       onClick={() => handleCopyReport(rep)}
                       className={`flex items-center gap-1 px-3 py-1 rounded-xl text-[13px] font-medium transition-colors cursor-pointer ${
                         isOledTheme
-                          ? 'text-[#7D858A] hover:text-[#00E5FF] hover:bg-[#00E5FF]/10'
-                          : 'text-[#4E5969] hover:text-[#1677FF] hover:bg-blue-50/80'
+                          ? 'text-[#8FA8A4] hover:text-[#5FC4BE] hover:bg-[#5FC4BE]/10'
+                          : 'text-[#3A4B4A] hover:text-[#176C6B] hover:bg-teal-50/80'
                       }`}
                       title="复制内容"
                     >
                       {copiedDate === rep.date ? (
                         <>
-                          <Check size={14} strokeWidth={2} className={isOledTheme ? 'text-[#B7FF3C]' : 'text-emerald-600'} />
-                          <span className={`font-medium ${isOledTheme ? 'text-[#B7FF3C]' : 'text-emerald-600'}`}>已复制</span>
+                          <Check size={14} strokeWidth={2} className={isOledTheme ? 'text-[#7FB069]' : 'text-emerald-600'} />
+                          <span className={`font-medium ${isOledTheme ? 'text-[#7FB069]' : 'text-emerald-600'}`}>已复制</span>
                         </>
                       ) : (
                         <>
@@ -550,8 +565,8 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                         onClick={() => startEdit(rep)}
                         className={`flex items-center gap-1 px-3 py-1 rounded-xl text-[13px] font-medium transition-colors cursor-pointer ${
                           isOledTheme
-                            ? 'text-[#00E5FF] hover:text-[#33EAFF] hover:bg-[#00E5FF]/10'
-                            : 'text-[#1677FF] hover:text-blue-700 hover:bg-blue-50/80'
+                            ? 'text-[#5FC4BE] hover:text-[#5FC4BE] hover:bg-[#5FC4BE]/10'
+                            : 'text-[#176C6B] hover:text-teal-800 hover:bg-teal-50/80'
                         }`}
                         title="编辑"
                       >
@@ -569,7 +584,7 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                       }}
                       className={`flex items-center gap-1 px-3 py-1 rounded-xl text-[13px] font-medium transition-colors cursor-pointer ${
                         isOledTheme
-                          ? 'text-[#B7FF3C] hover:text-[#c9ff6a] hover:bg-[#B7FF3C]/10'
+                          ? 'text-[#7FB069] hover:text-[#A7C98B] hover:bg-[#7FB069]/10'
                           : 'text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50/80'
                       }`}
                       title="导出 Excel"
@@ -584,8 +599,8 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                       onClick={() => handleDeleteReport(rep.date)}
                       className={`flex items-center gap-1 px-3 py-1 rounded-xl text-[13px] font-medium transition-colors cursor-pointer ${
                         isOledTheme
-                          ? 'text-[#7D858A] hover:text-rose-400 hover:bg-rose-500/10'
-                          : 'text-[#4E5969] hover:text-rose-600 hover:bg-rose-50/80'
+                          ? 'text-[#8FA8A4] hover:text-rose-400 hover:bg-rose-500/10'
+                          : 'text-[#3A4B4A] hover:text-rose-600 hover:bg-rose-50/80'
                       }`}
                       title="删除日报"
                     >
@@ -598,7 +613,7 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                       type="button"
                       onClick={() => toggleExpand(rep.date)}
                       className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                        isOledTheme ? 'text-[#7D858A] hover:text-[#F2F5F5]' : 'text-[#4E5969] hover:text-[#1D2129]'
+                        isOledTheme ? 'text-[#8FA8A4] hover:text-[#F2F5F5]' : 'text-[#3A4B4A] hover:text-[#0F2322]'
                       }`}
                     >
                       {isExpanded ? <ChevronUp size={17} /> : <ChevronDown size={17} />}
@@ -609,21 +624,21 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                 {/* Expanded Content Detail */}
                 {isExpanded && (
                   <div className={`px-5 pb-5 pt-1 border-t animate-fadeIn ${
-                    isOledTheme ? 'border-white/10' : 'border-slate-100/90'
+                    isOledTheme ? 'border-white/10' : 'border-[rgba(16,38,38,0.08)]'
                   }`}>
                     {isEditing ? (
                       /* Editing Form Mode */
                       <div className="flex flex-col gap-4 pt-2">
                         <div>
                           <div className="flex items-center justify-between mb-1.5">
-                            <label className={`block text-[15px] font-semibold ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#1D2129]'}`}>
+                            <label className={`block text-[15px] font-semibold ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>
                               今日工作
                             </label>
                             <button
                               type="button"
                               onClick={() => handleSyncTodayDeliverables(rep.date)}
                               className={`flex items-center gap-1.5 text-[13px] font-medium cursor-pointer ${
-                                isOledTheme ? 'text-[#00E5FF] hover:text-[#33EAFF]' : 'text-[#1677FF] hover:underline'
+                                isOledTheme ? 'text-[#5FC4BE] hover:text-[#5FC4BE]' : 'text-[#176C6B] hover:underline'
                               }`}
                               title="同步待办"
                             >
@@ -638,22 +653,22 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                             placeholder="1. XXXXX&#10;2. XXXXX"
                             className={`w-full px-3.5 py-2.5 text-[15px] leading-[24px] rounded-xl focus:outline-none border ${
                               isOledTheme
-                                ? 'bg-[#080A0C] border-white/15 text-[#F2F5F5] focus:border-[#B7FF3C] focus:ring-2 focus:ring-[#B7FF3C]/20'
-                                : 'bg-white border-emerald-300 text-[#1D2129] focus:ring-2 focus:ring-emerald-500/20'
+                                ? 'bg-[#080A0C] border-white/15 text-[#F2F5F5] focus:border-[#7FB069] focus:ring-2 focus:ring-[#7FB069]/20'
+                                : 'bg-[#FDFEFE] border-emerald-300 text-[#0F2322] focus:ring-2 focus:ring-emerald-500/20'
                             }`}
                           />
                         </div>
 
                         <div>
                           <div className="flex items-center justify-between mb-1.5">
-                            <label className={`block text-[15px] font-semibold ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#1D2129]'}`}>
+                            <label className={`block text-[15px] font-semibold ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>
                               明日计划:
                             </label>
                             <button
                               type="button"
                               onClick={() => handleAutoLinkTomorrow(rep.date)}
                               className={`flex items-center gap-1.5 text-[13px] font-medium cursor-pointer ${
-                                isOledTheme ? 'text-[#00E5FF] hover:text-[#33EAFF]' : 'text-[#1677FF] hover:underline'
+                                isOledTheme ? 'text-[#5FC4BE] hover:text-[#5FC4BE]' : 'text-[#176C6B] hover:underline'
                               }`}
                               title="导入明日计划"
                             >
@@ -668,14 +683,14 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                             placeholder="1. xxx&#10;2. xxx"
                             className={`w-full px-3.5 py-2.5 text-[15px] leading-[24px] rounded-xl focus:outline-none border ${
                               isOledTheme
-                                ? 'bg-[#080A0C] border-white/15 text-[#F2F5F5] focus:border-[#00E5FF] focus:ring-2 focus:ring-[#00E5FF]/20'
-                                : 'bg-white border-blue-300 text-[#1D2129] focus:ring-2 focus:ring-[#1677FF]/20'
+                                ? 'bg-[#080A0C] border-white/15 text-[#F2F5F5] focus:border-[#5FC4BE] focus:ring-2 focus:ring-[#5FC4BE]/20'
+                                : 'bg-[#FDFEFE] border-teal-300 text-[#0F2322] focus:ring-2 focus:ring-[#176C6B]/20'
                             }`}
                           />
                         </div>
 
                         <div>
-                          <label className={`block text-[15px] font-semibold mb-1.5 ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#1D2129]'}`}>
+                          <label className={`block text-[15px] font-semibold mb-1.5 ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>
                             遇到问题 (可选)
                           </label>
                           <textarea
@@ -686,13 +701,13 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                             className={`w-full px-3.5 py-2.5 text-[15px] leading-[24px] rounded-xl focus:outline-none border ${
                               isOledTheme
                                 ? 'bg-[#080A0C] border-white/15 text-[#F2F5F5] focus:border-rose-400 focus:ring-2 focus:ring-rose-500/20'
-                                : 'bg-white border-slate-200 text-[#1D2129] focus:ring-2 focus:ring-rose-500/20'
+                                : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] text-[#0F2322] focus:ring-2 focus:ring-rose-500/20'
                             }`}
                           />
                         </div>
 
                         <div>
-                          <label className={`block text-[15px] font-semibold mb-1.5 ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#1D2129]'}`}>
+                          <label className={`block text-[15px] font-semibold mb-1.5 ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>
                             备注 (可选)
                           </label>
                           <input
@@ -702,8 +717,8 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                             placeholder="其他说明..."
                             className={`w-full px-3.5 py-2.5 text-[15px] leading-[24px] rounded-xl focus:outline-none border ${
                               isOledTheme
-                                ? 'bg-[#080A0C] border-white/15 text-[#F2F5F5] focus:border-[#00E5FF] focus:ring-2 focus:ring-[#00E5FF]/20'
-                                : 'bg-white border-slate-200 text-[#1D2129] focus:ring-2 focus:ring-[#1677FF]/20'
+                                ? 'bg-[#080A0C] border-white/15 text-[#F2F5F5] focus:border-[#5FC4BE] focus:ring-2 focus:ring-[#5FC4BE]/20'
+                                : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] text-[#0F2322] focus:ring-2 focus:ring-[#176C6B]/20'
                             }`}
                           />
                         </div>
@@ -731,8 +746,8 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                               disabled={isSaving}
                               className={`flex items-center gap-1 px-4 py-2 rounded-xl border text-[14px] font-medium transition-colors cursor-pointer ${
                                 isOledTheme
-                                  ? 'border-white/10 bg-[#111417] text-[#7D858A] hover:text-[#F2F5F5] hover:border-white/20'
-                                  : 'border-slate-200 text-[#4E5969] hover:text-[#1D2129] hover:bg-slate-50'
+                                  ? 'border-white/10 bg-[#111417] text-[#8FA8A4] hover:text-[#F2F5F5] hover:border-white/20'
+                                  : 'border-[rgba(16,38,38,0.08)] text-[#3A4B4A] hover:text-[#0F2322] hover:bg-slate-50'
                               }`}
                             >
                               <X size={14} strokeWidth={2} />
@@ -744,8 +759,8 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                               disabled={isSaving}
                               className={`flex items-center gap-1.5 px-5 py-2 rounded-xl text-[14px] font-semibold shadow-xs transition-all cursor-pointer disabled:opacity-50 ${
                                 isOledTheme
-                                  ? 'bg-[#00E5FF] hover:bg-[#33EAFF] text-[#050607] shadow-[#00E5FF]/20'
-                                  : 'bg-[#1677FF] hover:bg-blue-600 text-white shadow-blue-500/20'
+                                  ? 'bg-[#5FC4BE] hover:bg-[#5FC4BE] text-[#050607] shadow-[#5FC4BE]/20'
+                                  : 'bg-[#176C6B] hover:bg-teal-700 text-white shadow-sm'
                               }`}
                             >
                               <Save size={14} strokeWidth={2} />
@@ -759,13 +774,13 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                       <div className="flex flex-col gap-3.5 pt-2 text-[15px]">
                         {/* 今日工作 */}
                         <div>
-                          <span className={`font-semibold text-[16px] block mb-1.5 ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#1D2129]'}`}>
+                          <span className={`font-semibold text-[16px] block mb-1.5 ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>
                             今日工作
                           </span>
                           <div className={`whitespace-pre-line leading-[24px] pl-3.5 border-l-2 p-3 rounded-r-xl ${
                             isOledTheme
-                              ? 'border-[#B7FF3C] bg-[#B7FF3C]/5 text-[#F2F5F5]'
-                              : 'border-emerald-500 bg-emerald-50/40 text-[#1D2129]'
+                              ? 'border-[#7FB069] bg-[#7FB069]/5 text-[#F2F5F5]'
+                              : 'border-emerald-500 bg-emerald-50/40 text-[#0F2322]'
                           }`}>
                             {rep.deliverables || '1. XXXXX\n2. XXXXX'}
                           </div>
@@ -773,13 +788,13 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
 
                         {/* 明日计划: */}
                         <div>
-                          <span className={`font-semibold text-[16px] block mb-1.5 ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#1D2129]'}`}>
+                          <span className={`font-semibold text-[16px] block mb-1.5 ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>
                             明日计划:
                           </span>
                           <div className={`whitespace-pre-line leading-[24px] pl-3.5 border-l-2 p-3 rounded-r-xl ${
                             isOledTheme
-                              ? 'border-[#00E5FF] bg-[#00E5FF]/5 text-[#F2F5F5]'
-                              : 'border-[#1677FF] bg-blue-50/40 text-[#1D2129]'
+                              ? 'border-[#5FC4BE] bg-[#5FC4BE]/5 text-[#F2F5F5]'
+                              : 'border-[#176C6B] bg-teal-50/40 text-[#0F2322]'
                           }`}>
                             {rep.tomorrowPlan || '1. xxx\n2. xxx'}
                           </div>
@@ -787,15 +802,15 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
 
                         {/* Custom Notes */}
                         {rep.customNotes && (
-                          <div className={`text-[13px] pt-1 ${isOledTheme ? 'text-[#7D858A]' : 'text-[#4E5969]'}`}>
-                            <span className={`font-semibold ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#1D2129]'}`}>备注：</span>
+                          <div className={`text-[13px] pt-1 ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#3A4B4A]'}`}>
+                            <span className={`font-semibold ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>备注：</span>
                             <span>{rep.customNotes}</span>
                           </div>
                         )}
 
                         {/* Footer info */}
                         <div className={`flex items-center justify-between text-[13px] pt-2.5 border-t ${
-                          isOledTheme ? 'border-white/10 text-[#7D858A]' : 'border-slate-100 text-[#4E5969]'
+                          isOledTheme ? 'border-white/10 text-[#8FA8A4]' : 'border-[rgba(16,38,38,0.08)] text-[#3A4B4A]'
                         }`}>
                           <span style={{ fontVariantNumeric: 'tabular-nums' }}>
                             更新时间：{rep.updatedAt ? new Date(rep.updatedAt).toLocaleString('zh-CN') : '暂无'}
@@ -805,7 +820,7 @@ export const DailyReportView: React.FC<DailyReportViewProps> = ({
                               type="button"
                               onClick={() => onSelectDateForCalendar(rep.date)}
                               className={`font-medium cursor-pointer ${
-                                isOledTheme ? 'text-[#00E5FF] hover:text-[#33EAFF]' : 'text-[#1677FF] hover:underline'
+                                isOledTheme ? 'text-[#5FC4BE] hover:text-[#5FC4BE]' : 'text-[#176C6B] hover:underline'
                               }`}
                             >
                               查看日历 →

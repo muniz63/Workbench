@@ -360,12 +360,7 @@ const WorkbenchContent: React.FC = () => {
   const focusHours = Number((totalFocusMinutes / 60).toFixed(1));
 
   return (
-    <div className="relative flex h-screen w-screen overflow-hidden bg-[#F4F6FB] text-slate-800 font-sans antialiased">
-      {/* Soft Ambient Sky Light */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute -top-32 right-1/4 w-[600px] h-[450px] rounded-full bg-blue-100/35 blur-[120px]" />
-        <div className="absolute bottom-0 -left-20 w-[500px] h-[500px] rounded-full bg-indigo-50/40 blur-[130px]" />
-      </div>
+    <div className="relative flex h-screen w-screen overflow-hidden bg-[#E9EEED] text-[#0F2322] font-sans antialiased">
 
       {/* Security Auth Lock Modal */}
       <AuthLockModal
@@ -466,6 +461,7 @@ const WorkbenchContent: React.FC = () => {
               handleSetActiveView('dashboard');
             }}
             onRefreshSummaries={loadCalendarSummaries}
+            onOpenWeeklyReport={() => handleSetActiveView('statistics')}
           />
         </main>
       )}
@@ -542,16 +538,16 @@ const WorkbenchContent: React.FC = () => {
       {/* Fallback for other views */}
       {!['dashboard', 'todos', 'reports', 'notes', 'calendar', 'statistics', 'files', 'tools', 'settings'].includes(activeView) && (
         <main className="flex-1 flex items-center justify-center z-10">
-          <div className="text-center p-8 rounded-3xl bg-white/70 backdrop-blur-md border border-white/80 shadow-sm">
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0071E3] flex items-center justify-center mx-auto mb-4 border border-blue-100/60 shadow-2xs">
+          <div className="text-center p-8 rounded-2xl bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-teal-50 text-[#176C6B] flex items-center justify-center mx-auto mb-4 border border-teal-100/60 shadow-2xs">
               <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                 <polygon points="12 2 2 7 12 12 22 7 12 2" />
                 <polyline points="2 17 12 22 22 17" />
                 <polyline points="2 12 12 17 22 12" />
               </svg>
             </div>
-            <h2 className="text-base font-bold text-[#1D1D1F]">模块规划中</h2>
-            <p className="text-xs text-[#86868B] mt-1.5">该功能模块已在规划路线中，敬请期待。</p>
+            <h2 className="text-base font-bold text-[#0F2322]">模块规划中</h2>
+            <p className="text-xs text-[#647674] mt-1.5">该功能模块已在规划路线中，敬请期待。</p>
           </div>
         </main>
       )}
@@ -586,21 +582,21 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, Error
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex h-screen w-screen items-center justify-center bg-[#F4F6FB] p-6">
-          <div className="max-w-md w-full p-6 rounded-3xl bg-white/95 backdrop-blur-xl border border-white/80 shadow-xl text-center space-y-4">
+        <div className="flex h-screen w-screen items-center justify-center bg-[#E9EEED] p-6">
+          <div className="max-w-md w-full p-6 rounded-2xl bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-xl text-center space-y-4">
             <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
               </svg>
             </div>
-            <h2 className="text-base font-bold text-[#1D1D1F]">界面遇到了一个小问题</h2>
-            <p className="text-xs text-[#86868B] leading-relaxed">
+            <h2 className="text-base font-bold text-[#0F2322]">界面遇到了一个小问题</h2>
+            <p className="text-xs text-[#647674] leading-relaxed">
               系统已安全保护您的所有待办、日程与笔记数据。点击下方按钮即可一键恢复工作台。
             </p>
             <button
               type="button"
               onClick={this.handleReset}
-              className="px-5 py-2.5 rounded-xl bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-[#176C6B] hover:bg-[#176C6B] text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
             >
               重新恢复工作台
             </button>

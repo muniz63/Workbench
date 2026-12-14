@@ -164,9 +164,9 @@ export const AuthLockModal: React.FC<AuthLockModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-2xl animate-fade-in select-none">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#10201F] animate-fade-in select-none">
       <div
-        className={`w-full max-w-[400px] bg-white/95 backdrop-blur-2xl border border-white/80 rounded-[32px] shadow-2xl p-8 sm:p-9 transition-all duration-300 ${
+        className={`w-full max-w-[400px] bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] rounded-2xl shadow-2xl p-8 sm:p-9 transition-all duration-300 ${
           shake ? 'animate-shake' : ''
         }`}
         style={{
@@ -179,7 +179,7 @@ export const AuthLockModal: React.FC<AuthLockModalProps> = ({
             <div className="flex flex-col items-center text-center">
               {/* User Avatar with lock indicator */}
               <div className="relative mb-3.5">
-                <div className="w-20 h-20 rounded-3xl overflow-hidden shadow-lg border-2 border-white bg-slate-100 flex items-center justify-center">
+                <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-lg border-2 border-white bg-slate-100 flex items-center justify-center">
                   {currentUser.avatar_url ? (
                     <img
                       src={currentUser.avatar_url}
@@ -187,20 +187,20 @@ export const AuthLockModal: React.FC<AuthLockModalProps> = ({
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <span className="text-2xl font-bold text-slate-700">
+                    <span className="text-2xl font-bold text-[#3A4B4A]">
                       {currentUser.username.slice(0, 1).toUpperCase()}
                     </span>
                   )}
                 </div>
-                <div className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#0071E3] text-white flex items-center justify-center shadow-md border-2 border-white">
+                <div className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#176C6B] text-white flex items-center justify-center shadow-md border-2 border-white">
                   <Lock size={13} strokeWidth={2.5} />
                 </div>
               </div>
 
-              <h2 className="text-[22px] font-semibold text-[#1D2129] tracking-tight">
+              <h2 className="text-[22px] font-semibold text-[#0F2322] tracking-tight">
                 {currentUser.username}
               </h2>
-              <p className="text-[13px] text-[#4E5969] mt-1 font-normal">
+              <p className="text-[13px] text-[#3A4B4A] mt-1 font-normal">
                 工作台已锁定 · 输入密码即可恢复
               </p>
             </div>
@@ -224,7 +224,7 @@ export const AuthLockModal: React.FC<AuthLockModalProps> = ({
             {/* Single Password Form */}
             <form onSubmit={handleQuickUnlock} className="mt-5 flex flex-col gap-3.5">
               <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#647674]">
                   <Lock size={16} />
                 </span>
                 <input
@@ -233,12 +233,12 @@ export const AuthLockModal: React.FC<AuthLockModalProps> = ({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="请输入密码恢复解锁"
-                  className="w-full pl-10 pr-11 py-3 text-[15px] rounded-2xl bg-slate-100/80 border border-slate-200/80 focus:bg-white focus:border-[#1677FF] focus:ring-4 focus:ring-[#1677FF]/15 transition-all outline-none text-[#1D2129] placeholder:text-[#86909C] font-normal"
+                  className="w-full pl-10 pr-11 py-3 text-[15px] rounded-2xl bg-slate-100/80 border border-[rgba(16,38,38,0.08)] focus:bg-[#FDFEFE] focus:border-[#176C6B] focus:ring-4 focus:ring-[#176C6B]/15 transition-all outline-none text-[#0F2322] placeholder:text-[#647674] font-normal"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors p-1 cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#647674] hover:text-[#3A4B4A] transition-colors p-1 cursor-pointer"
                   title={showPassword ? '隐藏密码' : '显示密码'}
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -248,14 +248,14 @@ export const AuthLockModal: React.FC<AuthLockModalProps> = ({
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full mt-2 py-3 rounded-2xl bg-[#1677FF] hover:bg-blue-600 active:scale-[0.98] text-white font-medium text-[15px] shadow-md shadow-blue-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="w-full mt-2 py-3 rounded-2xl bg-[#176C6B] hover:bg-teal-700 active:scale-[0.98] text-white font-medium text-[15px] shadow-md shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 <ShieldCheck size={18} />
                 <span>{isLoading ? '验证中...' : '解锁恢复'}</span>
               </button>
 
               {/* Switch Account link */}
-              <div className="flex items-center justify-center mt-2 pt-2 border-t border-slate-200/60">
+              <div className="flex items-center justify-center mt-2 pt-2 border-t border-[rgba(16,38,38,0.08)]">
                 <button
                   type="button"
                   onClick={() => {
@@ -265,7 +265,7 @@ export const AuthLockModal: React.FC<AuthLockModalProps> = ({
                       switchMode('login');
                     }
                   }}
-                  className="text-[13px] text-[#4E5969] hover:text-[#1677FF] hover:underline cursor-pointer font-medium transition-colors flex items-center gap-1"
+                  className="text-[13px] text-[#3A4B4A] hover:text-[#176C6B] hover:underline cursor-pointer font-medium transition-colors flex items-center gap-1"
                 >
                   <span>切换账号登录</span>
                   <ArrowRight size={13} />
@@ -277,7 +277,7 @@ export const AuthLockModal: React.FC<AuthLockModalProps> = ({
           /* ==================== 2. LOGIN / REGISTER MODE ==================== */
           <div>
             <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#1677FF] via-[#409CFF] to-indigo-500 text-white flex items-center justify-center shadow-lg shadow-blue-500/25 mb-4 animate-bounce-subtle">
+              <div className="w-16 h-16 rounded-2xl bg-[#176C6B] text-white flex items-center justify-center shadow-lg shadow-sm mb-4">
                 {mode === 'login' ? (
                   <Lock size={28} strokeWidth={2.2} />
                 ) : (
@@ -285,10 +285,10 @@ export const AuthLockModal: React.FC<AuthLockModalProps> = ({
                 )}
               </div>
 
-              <h2 className="text-[26px] font-semibold text-[#1D2129] tracking-tight leading-[1.3]">
+              <h2 className="text-[20px] font-bold tracking-tight text-[#0F2322] tracking-tight leading-[1.3]">
                 {mode === 'login' ? '欢迎回来' : '新用户注册'}
               </h2>
-              <p className="text-[14px] text-[#4E5969] mt-1.5 max-w-xs font-normal">
+              <p className="text-[14px] text-[#3A4B4A] mt-1.5 max-w-xs font-normal">
                 {mode === 'login'
                   ? '请输入您的用户名与密码登录工作台'
                   : '创建属于您的个人工作空间（无需手机邮箱）'}
@@ -315,11 +315,11 @@ export const AuthLockModal: React.FC<AuthLockModalProps> = ({
             <form onSubmit={mode === 'login' ? handleLogin : handleRegister} className="mt-6 flex flex-col gap-3.5">
               {/* Username */}
               <div>
-                <label className="block text-[13px] font-medium text-[#4E5969] mb-1.5 uppercase tracking-wider">
+                <label className="block text-[13px] font-medium text-[#3A4B4A] mb-1.5 uppercase tracking-wider">
                   用户名
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#647674]">
                     <User size={16} />
                   </span>
                   <input
@@ -328,18 +328,18 @@ export const AuthLockModal: React.FC<AuthLockModalProps> = ({
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder={mode === 'login' ? '请输入用户名' : '请输入用户名 (2~16位)'}
-                    className="w-full pl-10 pr-4 py-3 text-[15px] leading-[24px] rounded-2xl bg-slate-100/80 border border-slate-200/80 focus:bg-white focus:border-[#1677FF] focus:ring-4 focus:ring-[#1677FF]/15 transition-all outline-none text-[#1D2129] placeholder:text-[#86909C] font-normal"
+                    className="w-full pl-10 pr-4 py-3 text-[15px] leading-[24px] rounded-2xl bg-slate-100/80 border border-[rgba(16,38,38,0.08)] focus:bg-[#FDFEFE] focus:border-[#176C6B] focus:ring-4 focus:ring-[#176C6B]/15 transition-all outline-none text-[#0F2322] placeholder:text-[#647674] font-normal"
                   />
                 </div>
               </div>
 
               {/* Password */}
               <div>
-                <label className="block text-[13px] font-medium text-[#4E5969] mb-1.5 uppercase tracking-wider">
+                <label className="block text-[13px] font-medium text-[#3A4B4A] mb-1.5 uppercase tracking-wider">
                   密码
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#647674]">
                     <Lock size={16} />
                   </span>
                   <input
@@ -347,12 +347,12 @@ export const AuthLockModal: React.FC<AuthLockModalProps> = ({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder={mode === 'login' ? '请输入密码' : '请设置密码 (至少6位)'}
-                    className="w-full pl-10 pr-11 py-3 text-[15px] leading-[24px] rounded-2xl bg-slate-100/80 border border-slate-200/80 focus:bg-white focus:border-[#1677FF] focus:ring-4 focus:ring-[#1677FF]/15 transition-all outline-none text-[#1D2129] placeholder:text-[#86909C] font-normal"
+                    className="w-full pl-10 pr-11 py-3 text-[15px] leading-[24px] rounded-2xl bg-slate-100/80 border border-[rgba(16,38,38,0.08)] focus:bg-[#FDFEFE] focus:border-[#176C6B] focus:ring-4 focus:ring-[#176C6B]/15 transition-all outline-none text-[#0F2322] placeholder:text-[#647674] font-normal"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors p-1 cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#647674] hover:text-[#3A4B4A] transition-colors p-1 cursor-pointer"
                     title={showPassword ? '隐藏密码' : '显示密码'}
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -363,11 +363,11 @@ export const AuthLockModal: React.FC<AuthLockModalProps> = ({
               {/* Confirm Password (Register mode only) */}
               {mode === 'register' && (
                 <div className="animate-fade-in">
-                  <label className="block text-[13px] font-medium text-[#4E5969] mb-1.5 uppercase tracking-wider">
+                  <label className="block text-[13px] font-medium text-[#3A4B4A] mb-1.5 uppercase tracking-wider">
                     确认密码
                   </label>
                   <div className="relative">
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#647674]">
                       <ShieldCheck size={16} />
                     </span>
                     <input
@@ -375,7 +375,7 @@ export const AuthLockModal: React.FC<AuthLockModalProps> = ({
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="请再次输入密码以防手抖"
-                      className="w-full pl-10 pr-4 py-3 text-[15px] leading-[24px] rounded-2xl bg-slate-100/80 border border-slate-200/80 focus:bg-white focus:border-[#1677FF] focus:ring-4 focus:ring-[#1677FF]/15 transition-all outline-none text-[#1D2129] placeholder:text-[#86909C] font-normal"
+                      className="w-full pl-10 pr-4 py-3 text-[15px] leading-[24px] rounded-2xl bg-slate-100/80 border border-[rgba(16,38,38,0.08)] focus:bg-[#FDFEFE] focus:border-[#176C6B] focus:ring-4 focus:ring-[#176C6B]/15 transition-all outline-none text-[#0F2322] placeholder:text-[#647674] font-normal"
                     />
                   </div>
                 </div>
@@ -384,12 +384,12 @@ export const AuthLockModal: React.FC<AuthLockModalProps> = ({
               {/* Remember Me checkbox (Login mode only) */}
               {mode === 'login' && (
                 <div className="flex items-center justify-between mt-1 px-1">
-                  <label className="flex items-center gap-2 text-[13px] text-[#4E5969] cursor-pointer hover:text-[#1D2129] transition-colors">
+                  <label className="flex items-center gap-2 text-[13px] text-[#3A4B4A] cursor-pointer hover:text-[#0F2322] transition-colors">
                     <input
                       type="checkbox"
                       checked={rememberMe}
                       onChange={(e) => setRememberMe(e.target.checked)}
-                      className="w-4 h-4 rounded border-slate-300 text-[#1677FF] focus:ring-[#1677FF] cursor-pointer accent-[#1677FF]"
+                      className="w-4 h-4 rounded border-[rgba(16,38,38,0.14)] text-[#176C6B] focus:ring-[#176C6B] cursor-pointer accent-[#176C6B]"
                     />
                     <span className="font-normal">记住我（保持登录 30 天）</span>
                   </label>
@@ -400,7 +400,7 @@ export const AuthLockModal: React.FC<AuthLockModalProps> = ({
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full mt-3 py-3.5 rounded-2xl bg-[#1677FF] hover:bg-blue-600 active:scale-[0.98] text-white font-medium text-[15px] shadow-md shadow-blue-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="w-full mt-3 py-3.5 rounded-2xl bg-[#176C6B] hover:bg-teal-700 active:scale-[0.98] text-white font-medium text-[15px] shadow-md shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 {mode === 'login' ? (
                   <>
@@ -416,12 +416,12 @@ export const AuthLockModal: React.FC<AuthLockModalProps> = ({
               </button>
 
               {/* Toggle Login / Register Switch */}
-              <div className="flex items-center justify-center mt-3 pt-3 border-t border-slate-200/60">
+              <div className="flex items-center justify-center mt-3 pt-3 border-t border-[rgba(16,38,38,0.08)]">
                 {mode === 'login' ? (
                   <button
                     type="button"
                     onClick={() => switchMode('register')}
-                    className="text-[13px] text-[#1677FF] hover:underline cursor-pointer font-medium transition-colors"
+                    className="text-[13px] text-[#176C6B] hover:underline cursor-pointer font-medium transition-colors"
                   >
                     没有账号？<span className="font-semibold">新用户注册</span>
                   </button>
@@ -429,7 +429,7 @@ export const AuthLockModal: React.FC<AuthLockModalProps> = ({
                   <button
                     type="button"
                     onClick={() => switchMode('login')}
-                    className="text-[13px] text-[#1677FF] hover:underline cursor-pointer font-medium transition-colors"
+                    className="text-[13px] text-[#176C6B] hover:underline cursor-pointer font-medium transition-colors"
                   >
                     已有账号？<span className="font-semibold">直接登录</span>
                   </button>

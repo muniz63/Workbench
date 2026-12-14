@@ -39,8 +39,8 @@ export const FloatingTimerWidget: React.FC<FloatingTimerWidgetProps> = ({
     <div className="fixed bottom-6 right-8 z-50 animate-scaleUp select-none">
       <div className={`flex items-center gap-3.5 px-4 py-2.5 rounded-2xl ${
         isOledTheme
-          ? 'bg-[#080A0C]/95 backdrop-blur-2xl border border-white/[0.1] shadow-[0_12px_36px_rgba(0,0,0,0.6),0_0_20px_rgba(0,229,255,0.08)]'
-          : 'bg-white/90 backdrop-blur-2xl border border-white/95 shadow-[0_12px_36px_rgba(0,0,0,0.12),inset_0_1px_1px_rgba(255,255,255,0.9)]'
+          ? 'bg-[#080A0C]/95 border border-white/[0.1] shadow-[0_12px_36px_rgba(0,0,0,0.6),0_0_20px_rgba(0,229,255,0.08)]'
+          : 'bg-[#FDFEFE] border border-[rgba(16,38,38,0.08)] shadow-[0_12px_36px_rgba(0,0,0,0.12),inset_0_1px_1px_rgba(255,255,255,0.9)]'
       } hover:shadow-[0_16px_44px_rgba(0,0,0,0.16)] transition-all`}>
         {/* Pulsing indicator & icon */}
         <div
@@ -49,46 +49,46 @@ export const FloatingTimerWidget: React.FC<FloatingTimerWidgetProps> = ({
           title="点击进入时钟与工具页面"
         >
           <div className={`relative flex items-center justify-center w-7 h-7 rounded-xl ${
-            isOledTheme ? 'bg-[#00E5FF]/10 text-[#00E5FF] border border-[#00E5FF]/30' : 'bg-blue-50 text-[#0071E3] border border-blue-100/60'
+            isOledTheme ? 'bg-[#5FC4BE]/10 text-[#5FC4BE] border border-[#5FC4BE]/30' : 'bg-teal-50 text-[#176C6B] border border-teal-100/60'
           }`}>
             {isRunning && !isPaused && (
-              <span className={`animate-ping absolute inline-flex h-full w-full rounded-xl ${isOledTheme ? 'bg-[#00E5FF]' : 'bg-blue-400'} opacity-30`}></span>
+              <span className={`animate-ping absolute inline-flex h-full w-full rounded-xl ${isOledTheme ? 'bg-[#5FC4BE]' : 'bg-teal-500'} opacity-30`}></span>
             )}
             <Clock size={15} strokeWidth={2.2} />
           </div>
 
           <div className="flex flex-col">
             <div className="flex items-center gap-1.5">
-              <span className={`text-base font-bold font-mono tracking-tight ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#1D1D1F]'}`}>
+              <span className={`text-base font-bold font-mono tracking-tight ${isOledTheme ? 'text-[#F2F5F5]' : 'text-[#0F2322]'}`}>
                 {timeFormatted}
               </span>
-              <Maximize2 size={12} className={`opacity-0 group-hover:opacity-100 transition-opacity ${isOledTheme ? 'text-[#7D858A]' : 'text-slate-400'}`} />
+              <Maximize2 size={12} className={`opacity-0 group-hover:opacity-100 transition-opacity ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#647674]'}`} />
             </div>
-            <span className={`text-[10px] truncate max-w-[90px] ${isOledTheme ? 'text-[#7D858A]' : 'text-[#86868B]'}`}>
+            <span className={`text-[10px] truncate max-w-[90px] ${isOledTheme ? 'text-[#8FA8A4]' : 'text-[#647674]'}`}>
               {timerTitle || '倒计时进行中'}
             </span>
           </div>
         </div>
 
         {/* Mini progress bar */}
-        <div className={`w-12 h-1.5 rounded-full overflow-hidden ${isOledTheme ? 'bg-white/10' : 'bg-slate-100'}`}>
+        <div className={`w-12 h-1.5 rounded-full overflow-hidden ${isOledTheme ? 'bg-[#FDFEFE]' : 'bg-slate-100'}`}>
           <div
             className={`h-full rounded-full transition-all duration-300 ${
-              isOledTheme ? 'bg-[#00E5FF] shadow-[0_0_8px_rgba(0,229,255,0.8)]' : 'bg-[#0071E3]'
+              isOledTheme ? 'bg-[#5FC4BE] shadow-[0_0_8px_rgba(0,229,255,0.8)]' : 'bg-[#176C6B]'
             }`}
             style={{ width: `${progressPercent}%` }}
           />
         </div>
 
         {/* Quick Actions */}
-        <div className={`flex items-center gap-1 pl-1 border-l ${isOledTheme ? 'border-white/[0.08]' : 'border-slate-200/60'}`}>
+        <div className={`flex items-center gap-1 pl-1 border-l ${isOledTheme ? 'border-white/[0.08]' : 'border-[rgba(16,38,38,0.08)]'}`}>
           {isRunning && !isPaused ? (
             <button
               type="button"
               onClick={pauseTimer}
               title="暂停计时"
               className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                isOledTheme ? 'text-[#00E5FF] hover:bg-[#00E5FF]/10' : 'text-slate-600 hover:text-[#0071E3] hover:bg-blue-50'
+                isOledTheme ? 'text-[#5FC4BE] hover:bg-[#5FC4BE]/10' : 'text-[#3A4B4A] hover:text-[#176C6B] hover:bg-teal-50'
               }`}
             >
               <Pause size={14} fill="currentColor" />
@@ -99,7 +99,7 @@ export const FloatingTimerWidget: React.FC<FloatingTimerWidgetProps> = ({
               onClick={resumeTimer}
               title="继续计时"
               className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                isOledTheme ? 'text-[#00E5FF] hover:bg-[#00E5FF]/10' : 'text-[#0071E3] hover:bg-blue-50'
+                isOledTheme ? 'text-[#5FC4BE] hover:bg-[#5FC4BE]/10' : 'text-[#176C6B] hover:bg-teal-50'
               }`}
             >
               <Play size={14} fill="currentColor" />
@@ -111,7 +111,7 @@ export const FloatingTimerWidget: React.FC<FloatingTimerWidgetProps> = ({
             onClick={resetTimer}
             title="重置计时"
             className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-              isOledTheme ? 'text-white/40 hover:text-white hover:bg-white/5' : 'text-slate-400 hover:text-slate-700 hover:bg-slate-100'
+              isOledTheme ? 'text-white/40 hover:text-white hover:bg-[#FDFEFE]' : 'text-[#647674] hover:text-[#3A4B4A] hover:bg-slate-100'
             }`}
           >
             <RotateCcw size={13} />

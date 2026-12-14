@@ -8,15 +8,15 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          'border-transparent bg-[#0071E3] text-white shadow-sm dark:bg-[#00E5FF] dark:text-black dark:font-bold',
+          'border-transparent bg-[#176C6B] text-white shadow-sm dark:bg-[#5FC4BE] dark:text-black dark:font-bold',
         secondary:
-          'border-transparent bg-black/[0.05] text-[#1D1D1F] dark:bg-white/[0.1] dark:text-[#F2F5F5]',
+          'border-transparent bg-black/[0.05] text-[#0F2322] dark:bg-white/[0.1] dark:text-[#F2F5F5]',
         destructive:
           'border-transparent bg-[#FF3B30] text-white shadow-sm dark:bg-[#FF453A]',
         outline:
-          'border-black/[0.12] text-[#1D1D1F] dark:border-white/[0.15] dark:text-[#F2F5F5]',
+          'border-black/[0.12] text-[#0F2322] dark:border-white/[0.15] dark:text-[#F2F5F5]',
         glass:
-          'border-white/80 bg-white/70 text-[#0071E3] backdrop-blur-md shadow-xs dark:border-white/10 dark:bg-[#111417] dark:text-[#00E5FF]',
+          'border-[rgba(16,38,38,0.08)] bg-[#FDFEFE] text-[#176C6B] shadow-xs dark:border-white/10 dark:bg-[#111417] dark:text-[#5FC4BE]',
         success:
           'border-transparent bg-[#34C759] text-white dark:bg-[#30D158] dark:text-black',
         warning:

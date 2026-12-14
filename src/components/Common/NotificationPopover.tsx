@@ -393,10 +393,10 @@ export const NotificationPopover: React.FC<NotificationPopoverProps> = ({
       case '12hours':
         return 'bg-amber-50 text-amber-600 border-amber-200/80 font-semibold';
       case '1day':
-        return 'bg-blue-50 text-blue-600 border-blue-200/80 font-medium';
+        return 'bg-teal-50 text-teal-700 border-teal-200/80 font-medium';
       case '3days':
       default:
-        return 'bg-slate-100 text-slate-600 border-slate-200/80 font-medium';
+        return 'bg-slate-100 text-[#3A4B4A] border-[rgba(16,38,38,0.08)] font-medium';
     }
   };
 
@@ -411,10 +411,10 @@ export const NotificationPopover: React.FC<NotificationPopoverProps> = ({
         }}
         className={`relative h-10 w-10 rounded-2xl border transition-all cursor-pointer select-none flex items-center justify-center ${
           isOpen
-            ? (isOledTheme ? 'bg-[#00E5FF]/20 text-[#00E5FF] border-[#00E5FF]/40' : 'bg-blue-50 text-[#0071E3] border-blue-200/70')
+            ? (isOledTheme ? 'bg-[#5FC4BE]/20 text-[#5FC4BE] border-[#5FC4BE]/40' : 'bg-teal-50 text-[#176C6B] border-teal-200/70')
             : (isOledTheme 
-                ? 'bg-white/[0.04] text-[#F2F5F5] hover:text-[#00E5FF] border-white/[0.08] hover:bg-white/[0.08]' 
-                : 'bg-white text-[#48484A] hover:text-[#0071E3] border-black/[0.06] hover:border-[#0071E3]/30 shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-xs active:scale-95')
+                ? 'bg-white/[0.04] text-[#F2F5F5] hover:text-[#5FC4BE] border-white/[0.08] hover:bg-white/[0.08]' 
+                : 'bg-[#FDFEFE] text-[#48484A] hover:text-[#176C6B] border-black/[0.06] hover:border-[#176C6B]/30 shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-xs active:scale-95')
         }`}
         title="查看临近到期待办与日程"
       >
@@ -430,7 +430,7 @@ export const NotificationPopover: React.FC<NotificationPopoverProps> = ({
                 ? 'bg-orange-500'
                 : highestUrgency === 'warning'
                 ? 'bg-amber-500'
-                : 'bg-[#0071E3]'
+                : 'bg-[#176C6B]'
             }`}
           >
             {unreadCount > 99 ? '99+' : unreadCount}
@@ -453,8 +453,8 @@ export const NotificationPopover: React.FC<NotificationPopoverProps> = ({
             className={`absolute right-0 top-full mt-2 w-[360px] sm:w-[390px] max-h-[540px] ${
               isOledTheme 
                 ? 'bg-[#0C0F11]/95 border-white/[0.08] text-[#F2F5F5] shadow-[0_25px_50px_rgba(0,0,0,0.85)]' 
-                : 'bg-white/95 border-white/80 shadow-2xl text-[#1D1D1F]'
-            } backdrop-blur-2xl border rounded-3xl p-4 z-50 flex flex-col animate-fade-in text-left select-none`}
+                : 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] shadow-2xl text-[#0F2322]'
+            } border rounded-2xl p-4 z-50 flex flex-col animate-fade-in text-left select-none`}
             style={{
               boxShadow: isOledTheme
                 ? '0 25px 50px -12px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08) inset'
@@ -462,13 +462,13 @@ export const NotificationPopover: React.FC<NotificationPopoverProps> = ({
             }}
           >
           {/* Header */}
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="flex items-center justify-between pb-3 border-b border-[rgba(16,38,38,0.08)]">
             <div className="flex items-center gap-2">
-              <h3 className="text-sm font-bold text-[#1D1D1F] tracking-tight">
+              <h3 className="text-sm font-bold text-[#0F2322] tracking-tight">
                 提醒与通知
               </h3>
               {alerts.length > 0 && (
-                <span className="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-slate-100 text-slate-600 border border-slate-200/60">
+                <span className="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-slate-100 text-[#3A4B4A] border border-[rgba(16,38,38,0.08)]">
                   {unreadCount > 0 ? `${unreadCount} 项待处理` : '已全部标为已读'}
                 </span>
               )}
@@ -478,7 +478,7 @@ export const NotificationPopover: React.FC<NotificationPopoverProps> = ({
               <button
                 type="button"
                 onClick={handleMarkAllRead}
-                className="text-[11px] font-medium text-[#0071E3] hover:text-[#005bb5] hover:underline flex items-center gap-1 cursor-pointer transition-colors"
+                className="text-[11px] font-medium text-[#176C6B] hover:text-[#005bb5] hover:underline flex items-center gap-1 cursor-pointer transition-colors"
                 title="将所有当前提醒设为已读"
               >
                 <CheckCheck size={13} />
@@ -494,8 +494,8 @@ export const NotificationPopover: React.FC<NotificationPopoverProps> = ({
               onClick={() => setActiveFilter('all')}
               className={`px-2.5 py-1 rounded-xl text-xs transition-all cursor-pointer ${
                 activeFilter === 'all'
-                  ? 'bg-[#0071E3] text-white font-semibold shadow-2xs'
-                  : 'text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-slate-100'
+                  ? 'bg-[#176C6B] text-white font-semibold shadow-2xs'
+                  : 'text-[#647674] hover:text-[#0F2322] hover:bg-slate-100'
               }`}
             >
               全部 ({alerts.length})
@@ -505,8 +505,8 @@ export const NotificationPopover: React.FC<NotificationPopoverProps> = ({
               onClick={() => setActiveFilter('task')}
               className={`px-2.5 py-1 rounded-xl text-xs transition-all cursor-pointer flex items-center gap-1 ${
                 activeFilter === 'task'
-                  ? 'bg-[#0071E3] text-white font-semibold shadow-2xs'
-                  : 'text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-slate-100'
+                  ? 'bg-[#176C6B] text-white font-semibold shadow-2xs'
+                  : 'text-[#647674] hover:text-[#0F2322] hover:bg-slate-100'
               }`}
             >
               <CheckSquare size={12} />
@@ -517,8 +517,8 @@ export const NotificationPopover: React.FC<NotificationPopoverProps> = ({
               onClick={() => setActiveFilter('memo')}
               className={`px-2.5 py-1 rounded-xl text-xs transition-all cursor-pointer flex items-center gap-1 ${
                 activeFilter === 'memo'
-                  ? 'bg-[#0071E3] text-white font-semibold shadow-2xs'
-                  : 'text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-slate-100'
+                  ? 'bg-[#176C6B] text-white font-semibold shadow-2xs'
+                  : 'text-[#647674] hover:text-[#0F2322] hover:bg-slate-100'
               }`}
             >
               <CalendarIcon size={12} />
@@ -533,10 +533,10 @@ export const NotificationPopover: React.FC<NotificationPopoverProps> = ({
                 <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-500 flex items-center justify-center mb-3 shadow-2xs border border-emerald-100/60">
                   <Sparkles size={22} />
                 </div>
-                <div className="text-xs font-bold text-[#1D1D1F]">
+                <div className="text-xs font-bold text-[#0F2322]">
                   暂无临近待办或日程
                 </div>
-                <p className="text-[11px] text-[#86868B] mt-1 max-w-[220px]">
+                <p className="text-[11px] text-[#647674] mt-1 max-w-[220px]">
                   未来 3 天内没有即将到期的任务，放松一下吧 ☕️
                 </p>
               </div>
@@ -547,14 +547,14 @@ export const NotificationPopover: React.FC<NotificationPopoverProps> = ({
                   onClick={() => handleItemClick(alert)}
                   className={`group relative p-3 rounded-2xl border transition-all cursor-pointer flex items-start gap-2.5 select-none ${
                     alert.isRead
-                      ? 'bg-white/60 border-slate-200/50 hover:bg-white/90 hover:border-slate-300/80 opacity-75 hover:opacity-100'
+                      ? 'bg-[#FDFEFE] border-[rgba(16,38,38,0.08)] hover:bg-[#FDFEFE] hover:border-[rgba(16,38,38,0.14)] opacity-75 hover:opacity-100'
                       : alert.urgencyLevel === 'critical'
                       ? 'bg-rose-50/70 border-rose-200/80 hover:bg-rose-50 shadow-2xs'
                       : alert.urgencyLevel === 'urgent'
                       ? 'bg-orange-50/70 border-orange-200/80 hover:bg-orange-50 shadow-2xs'
                       : alert.urgencyLevel === 'warning'
                       ? 'bg-amber-50/70 border-amber-200/80 hover:bg-amber-50 shadow-2xs'
-                      : 'bg-blue-50/40 border-blue-200/60 hover:bg-blue-50/70 shadow-2xs'
+                      : 'bg-teal-50/40 border-teal-200/60 hover:bg-teal-50/70 shadow-2xs'
                   }`}
                 >
                   {/* Left Type Icon */}
@@ -562,8 +562,8 @@ export const NotificationPopover: React.FC<NotificationPopoverProps> = ({
                     <div
                       className={`w-7 h-7 rounded-xl flex items-center justify-center shadow-2xs border ${
                         alert.type === 'task'
-                          ? 'bg-blue-100/80 text-[#0071E3] border-blue-200/80'
-                          : 'bg-purple-100/80 text-purple-600 border-purple-200/80'
+                          ? 'bg-teal-100/80 text-[#176C6B] border-teal-200/80'
+                          : 'bg-purple-100/80 text-[#3A4B4A] border-purple-200/80'
                       }`}
                     >
                       {alert.type === 'task' ? (
@@ -577,7 +577,7 @@ export const NotificationPopover: React.FC<NotificationPopoverProps> = ({
                   {/* Center Content */}
                   <div className="flex-1 min-w-0 pr-1">
                     <div className="flex items-center gap-1.5 mb-1 flex-wrap">
-                      <span className="text-[10px] font-semibold text-[#86868B]">
+                      <span className="text-[10px] font-semibold text-[#647674]">
                         {alert.type === 'task' ? '待办任务' : '日程备忘'}
                       </span>
 
@@ -591,16 +591,16 @@ export const NotificationPopover: React.FC<NotificationPopoverProps> = ({
                       </span>
 
                       {/* Time Remaining Pill */}
-                      <span className="text-[10px] font-mono text-slate-500 bg-black/5 px-1.5 py-0.2 rounded-md">
+                      <span className="text-[10px] font-mono text-[#647674] bg-black/5 px-1.5 py-0.2 rounded-md">
                         {alert.timeRemainingText}
                       </span>
                     </div>
 
-                    <div className="text-xs font-bold text-[#1D1D1F] line-clamp-2 group-hover:text-[#0071E3] transition-colors">
+                    <div className="text-xs font-bold text-[#0F2322] line-clamp-2 group-hover:text-[#176C6B] transition-colors">
                       {alert.title}
                     </div>
 
-                    <div className="text-[10px] text-[#86868B] mt-1 flex items-center gap-1">
+                    <div className="text-[10px] text-[#647674] mt-1 flex items-center gap-1">
                       <Clock size={11} className="flex-shrink-0" />
                       <span>截止时间：{alert.formattedTarget}</span>
                     </div>
@@ -611,14 +611,14 @@ export const NotificationPopover: React.FC<NotificationPopoverProps> = ({
                     <button
                       type="button"
                       onClick={(e) => handleQuickComplete(e, alert)}
-                      className="p-1.5 rounded-xl bg-white hover:bg-emerald-500 text-slate-400 hover:text-white border border-slate-200/80 shadow-2xs hover:shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer"
+                      className="p-1.5 rounded-xl bg-[#FDFEFE] hover:bg-emerald-500 text-[#647674] hover:text-white border border-[rgba(16,38,38,0.08)] shadow-2xs hover:shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer"
                       title="快速标记为已完成"
                     >
                       <Check size={13} strokeWidth={2.5} />
                     </button>
                     <ChevronRight
                       size={13}
-                      className="text-slate-300 group-hover:text-[#0071E3] transition-colors mt-0.5"
+                      className="text-[#8FA8A4] group-hover:text-[#176C6B] transition-colors mt-0.5"
                     />
                   </div>
                 </div>
@@ -627,7 +627,7 @@ export const NotificationPopover: React.FC<NotificationPopoverProps> = ({
           </div>
 
           {/* Footer Explanation */}
-          <div className="pt-2.5 mt-1 border-t border-slate-100 dark:border-white/[0.08] flex items-center justify-between text-[10px] text-[#86868B]">
+          <div className="pt-2.5 mt-1 border-t border-[rgba(16,38,38,0.08)] dark:border-white/[0.08] flex items-center justify-between text-[10px] text-[#647674]">
             <span>智能梯级：到期前 3天 / 1天 / 12h / 5h / 1h</span>
             <span>点击直达详情</span>
           </div>

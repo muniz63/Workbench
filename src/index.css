@@ -1,45 +1,101 @@
 @import "tailwindcss";
 
+/* =========================================================
+   个人工作台 · 深青仪器台
+   finesse-ui 定方向配色 (Teal & Clay) / design-system 三层 token
+   motion-design Corporate: 120/200/320ms, cubic-bezier(.2,0,0,1)
+========================================================= */
 :root {
-  /* MiSans Typography Stack */
+  /* ---- Layer 1: 原始值 ---- */
+  --teal-900: #10201F;
+  --teal-800: #125856;
+  --teal-700: #176C6B;
+  --teal-500: #2E8B87;
+  --teal-300: #5FC4BE;
+  --teal-100: #E3EFEE;
+  --clay-600: #C4633F;
+  --clay-100: #F7E8E1;
+  --paper-100: #E9EEED;
+  --paper-50: #F1F5F4;
+  --paper-0: #FDFEFE;
+  --ink-900: #0F2322;
+  --ink-700: #3A4B4A;
+  --ink-500: #647674;
+  --ink-300: #8FA8A4;
+  --green-600: #2C7A62;
+  --red-600: #C0453C;
+  --amber-700: #A66E10;
+
+  /* ---- Layer 2: 语义 ---- */
+  --color-page: var(--paper-100);
+  --color-surface: var(--paper-0);
+  --color-surface-2: var(--paper-50);
+  --color-rail: var(--teal-900);
+  --color-border: rgba(16, 38, 38, 0.08);
+  --color-border-strong: rgba(16, 38, 38, 0.14);
+  --color-text: var(--ink-900);
+  --color-text-2: var(--ink-700);
+  --color-text-3: var(--ink-500);
+  --color-accent: var(--teal-700);
+  --color-accent-hover: var(--teal-800);
+  --color-accent-soft: var(--teal-100);
+  --color-today: var(--clay-600);
+  --color-success: var(--green-600);
+  --color-danger: var(--red-600);
+  --color-warn: var(--amber-700);
+  --shadow-card: 0 1px 3px rgba(19, 61, 74, 0.05);
+  --shadow-pop: 0 16px 44px -12px rgba(16, 38, 38, 0.22);
+
+  /* ---- Layer 3: 组件 ---- */
+  --card-bg: var(--color-surface);
+  --card-border: var(--color-border);
+  --card-radius: 16px;
+  --control-radius: 10px;
+  --btn-primary-bg: var(--color-accent);
+  --btn-primary-bg-hover: var(--color-accent-hover);
+  --input-border: var(--color-border-strong);
+  --focus-ring: 0 0 0 2px var(--color-page), 0 0 0 4px var(--color-accent);
+
+  /* 旧变量名兼容 */
+  --color-primary: var(--color-accent);
+  --color-primary-light: var(--color-accent-soft);
+  --color-bg: var(--color-page);
+  --color-text-title: var(--color-text);
+  --color-text-body: var(--color-text);
+  --color-text-muted: var(--color-text-2);
+  --theme-card-radius: var(--card-radius);
+  --theme-pill-radius: var(--control-radius);
+
+  /* 动效: Corporate 三档 */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-press: 120ms;
+  --dur-state: 200ms;
+  --dur-page: 320ms;
+  --ios-ease: var(--ease);
+  --ios-ease-out: var(--ease);
+  --ios-ease-spring: var(--ease);
+
   font-family: "MiSans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   color-scheme: light;
-  --color-primary: #0071E3;
-  --color-primary-light: #F0F6FF;
-  --color-bg: #F7F8FA;
-  --color-surface: #FFFFFF;
-  --color-border: rgba(255, 255, 255, 0.85);
-  --color-text-title: #1D2129;
-  --color-text-body: #1D2129;
-  --color-text-muted: #4E5969;
-  --theme-card-radius: 24px;
-  --theme-pill-radius: 14px;
-  /* Apple iOS Motion System Easing Curves */
-  --ios-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ios-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ios-ease-spring: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 html {
   font-family: "MiSans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  font-size: 15px; /* 全局基准字号整体适度放大 */
+  font-size: 15px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 body {
   margin: 0;
   padding: 0;
-  background-color: #F4F6FB;
-  color: #1D2129;
+  background-color: var(--color-page);
+  color: var(--color-text);
   min-height: 100vh;
   overflow: hidden;
-  font-family: "MiSans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  letter-spacing: -0.01em;
+  font-family: inherit;
+  letter-spacing: -0.005em;
 }
 
 #root {
@@ -47,466 +103,138 @@ body {
   display: flex;
 }
 
-/* Mono / Numbers with tabular-nums alignment */
 .font-mono {
   font-family: "SF Mono", Menlo, Monaco, Consolas, "MiSans", monospace !important;
-  font-feature-settings: "tnum" 1;
   font-variant-numeric: tabular-nums;
 }
 
-/* =========================================================
-   Acrylic Frosted Glass + Solid White Bento Architecture
-   Reference: Semi-transparent blurred acrylic sidebar + Solid pure white cards
-========================================================= */
+/* 焦点可见 (ui-ux-pro-max: 2px 描边) */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* 旧材质类名 -> 新材质 (实底卡片, 无玻璃模糊) */
 .acrylic-sidebar,
 .liquid-glass-sidebar {
-  background: rgba(255, 255, 255, 0.65) !important;
-  backdrop-filter: blur(30px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(190%) !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.6) !important;
-  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.4), 0 8px 32px rgba(0, 0, 0, 0.03) !important;
+  background: var(--color-rail) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
-
 .acrylic-pill-active,
 .liquid-glass-capsule-active {
-  background: #FFFFFF !important;
-  color: #1D1D1F !important;
-  border: 1px solid rgba(0, 0, 0, 0.04) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  color: #FFFFFF !important;
 }
-
 .bento-card,
 .solid-card,
 .liquid-glass-card,
-.liquid-glass {
-  background: #FFFFFF !important;
-  border: 1px solid rgba(0, 0, 0, 0.05) !important;
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02) !important;
-}
-
+.liquid-glass,
 .liquid-glass-hero {
-  background: #FFFFFF !important;
-  border: 1px solid rgba(0, 0, 0, 0.05) !important;
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.035), 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  box-shadow: var(--shadow-card) !important;
 }
 
-/* Custom scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+/* 滚动条 */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.12);
+  background: rgba(16, 38, 38, 0.16);
   border-radius: 9999px;
   border: 1px solid transparent;
   background-clip: padding-box;
-  transition: background 0.2s ease;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.28);
-}
+::-webkit-scrollbar-thumb:hover { background: rgba(16, 38, 38, 0.32); }
+.custom-scrollbar { scrollbar-width: thin; scrollbar-color: rgba(16, 38, 38, 0.18) transparent; }
+.custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; margin: 8px 0; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(16, 38, 38, 0.16); border-radius: 9999px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(16, 38, 38, 0.32); }
 
-.custom-scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
-}
-.custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-  margin: 8px 0;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.14);
-  border-radius: 9999px;
-  transition: background 0.2s ease;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.32);
-}
+.preload * { transition: none !important; }
 
-/* Smooth transitions globally (optimized) */
-* {
-  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow;
-  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
-  transition-duration: 180ms;
-}
-
-.preload * {
-  transition: none !important;
-}
-
-/* =========================================================
-   Apple / iOS Liquid Glass Motion Design System
-========================================================= */
-
-/* 1. Global Button Micro-interactions (Apple Scale-on-Press) */
+/* 按钮按压反馈 120ms */
 button:not(:disabled),
 .ios-btn {
-  transition: transform 150ms var(--ios-ease), filter 150ms var(--ios-ease), background-color 150ms ease, opacity 150ms ease !important;
-}
-button:not(:disabled):hover,
-.ios-btn:hover {
-  filter: brightness(1.02);
+  transition: transform var(--dur-press) var(--ease), background-color var(--dur-state) var(--ease),
+    border-color var(--dur-state) var(--ease), color var(--dur-state) var(--ease), opacity var(--dur-state) var(--ease);
 }
 button:not(:disabled):active,
-.ios-btn:active {
-  transform: scale(0.98) !important;
-  transition-duration: 90ms !important;
-}
+.ios-btn:active { transform: scale(0.98); }
 
-/* 2. Page Initial Load Stagger Animations */
-@keyframes iosSidebarEntrance {
-  0% {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
+/* 入场: 错峰 50ms, 只做反馈 */
+@keyframes wbEntrance {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
+.ios-sidebar-entrance { animation: wbEntrance var(--dur-page) var(--ease) both; }
+.ios-header-entrance { animation: wbEntrance var(--dur-page) var(--ease) 50ms both; }
+.ios-hero-entrance { animation: wbEntrance var(--dur-page) var(--ease) 100ms both; }
+.ios-stagger-card-1 { animation: wbEntrance var(--dur-page) var(--ease) 100ms both; }
+.ios-stagger-card-2 { animation: wbEntrance var(--dur-page) var(--ease) 150ms both; }
+.ios-stagger-card-3 { animation: wbEntrance var(--dur-page) var(--ease) 200ms both; }
+.ios-stagger-card-4 { animation: wbEntrance var(--dur-page) var(--ease) 250ms both; }
+.ios-stagger-card-5 { animation: wbEntrance var(--dur-page) var(--ease) 300ms both; }
+.ios-view-entrance { animation: wbEntrance var(--dur-page) var(--ease) both; }
 
-@keyframes iosHeaderEntrance {
-  0% {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* 当前时刻指示点: 呼吸 */
+@keyframes wbPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
 }
+.ios-time-pulse { animation: wbPulse 2.4s var(--ease) infinite; }
 
-@keyframes iosHeroEntrance {
-  0% {
-    opacity: 0;
-    transform: scale(0.985);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes iosCardEntrance {
-  0% {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.ios-sidebar-entrance {
-  animation: iosSidebarEntrance 400ms var(--ios-ease-out) both;
-}
-
-.ios-header-entrance {
-  animation: iosHeaderEntrance 350ms var(--ios-ease-out) 60ms both;
-}
-
-.ios-hero-entrance {
-  animation: iosHeroEntrance 500ms var(--ios-ease-out) 120ms both;
-}
-
-.ios-stagger-card-1 {
-  animation: iosCardEntrance 400ms var(--ios-ease-out) 180ms both;
-}
-.ios-stagger-card-2 {
-  animation: iosCardEntrance 400ms var(--ios-ease-out) 240ms both;
-}
-.ios-stagger-card-3 {
-  animation: iosCardEntrance 400ms var(--ios-ease-out) 300ms both;
-}
-.ios-stagger-card-4 {
-  animation: iosCardEntrance 400ms var(--ios-ease-out) 360ms both;
-}
-.ios-stagger-card-5 {
-  animation: iosCardEntrance 400ms var(--ios-ease-out) 420ms both;
-}
-
-/* 3. Hero Liquid Glass Ambient Motion */
-@keyframes iosHeroOrbFloat {
-  0%, 100% {
-    transform: translateY(0) scale(1);
-  }
-  50% {
-    transform: translateY(-5px) scale(1.025);
-  }
-}
-
-.ios-hero-orb-float {
-  animation: iosHeroOrbFloat 12s ease-in-out infinite;
-  will-change: transform;
-}
-
-@keyframes iosHeroSpecular {
-  0% {
-    transform: translateX(-100%) rotate(25deg);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.05;
-  }
-  50% {
-    transform: translateX(180%) rotate(25deg);
-    opacity: 0.05;
-  }
-  51%, 100% {
-    transform: translateX(180%) rotate(25deg);
-    opacity: 0;
-  }
-}
-
-.ios-hero-specular-beam {
-  animation: iosHeroSpecular 10s ease-in-out infinite;
-  will-change: transform, opacity;
-  pointer-events: none;
-}
-
-/* 4. Schedule Current Time Indicator Pulse */
-@keyframes iosTimePulse {
-  0%, 100% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.82;
-    transform: scale(1.08);
-  }
-}
-
-.ios-time-pulse {
-  animation: iosTimePulse 2.5s ease-in-out infinite;
-  will-change: opacity, transform;
-}
-
-/* 5. Checkbox Checked Stroke Animation */
-@keyframes iosCheckDraw {
-  from {
-    stroke-dashoffset: 24;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
+/* 勾选描边 */
+@keyframes wbCheckDraw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
 .ios-check-draw {
   stroke-dasharray: 24;
   stroke-dashoffset: 24;
-  animation: iosCheckDraw 240ms var(--ios-ease-out) forwards;
+  animation: wbCheckDraw var(--dur-state) var(--ease) forwards;
 }
 
-/* 6. Page View Transitions (Spatial Continuity) */
-::view-transition-old(root) {
-  animation: 240ms var(--ios-ease) both iosViewTransitionFadeOut;
-}
+/* 本周专注柱生长 */
+@keyframes wbBarGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.wb-bar-grow { transform-origin: bottom; animation: wbBarGrow var(--dur-page) var(--ease) both; }
 
-::view-transition-new(root) {
-  animation: 280ms var(--ios-ease) both iosViewTransitionSlideIn;
-}
+/* 弹窗/淡入 (旧类名兼容) */
+@keyframes wbFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wbScaleUp { from { opacity: 0; transform: scale(0.98) translateY(4px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.animate-fade-in { animation: wbFadeIn var(--dur-state) var(--ease) both; }
+.animate-scale-up { animation: wbScaleUp var(--dur-page) var(--ease) both; }
 
-@keyframes iosViewTransitionFadeOut {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-}
-
-@keyframes iosViewTransitionSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* 7. Aurora Shimmer & Pulse Ring Animations */
-@keyframes auroraGlow {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-.animate-aurora-glow {
-  background-size: 200% auto;
-  animation: auroraGlow 5s ease infinite;
-}
-
-@keyframes pulseSubtleRing {
-  0% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(0, 113, 227, 0.4);
-  }
-  70% {
-    transform: scale(1);
-    box-shadow: 0 0 0 8px rgba(0, 113, 227, 0);
-  }
-  100% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(0, 113, 227, 0);
-  }
-}
-
-.animate-pulse-ring {
-  animation: pulseSubtleRing 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
-}
-
-/* Dynamic Colorful Rotating Text Animation */
-@keyframes dynamicColorFlow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.dynamic-gradient-text {
-  background: linear-gradient(
-    120deg,
-    #0071E3 0%,
-    #5E5CE6 22%,
-    #AF52DE 45%,
-    #FF2D55 68%,
-    #FF9500 85%,
-    #0071E3 100%
-  );
-  background-size: 260% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: dynamicColorFlow 6s ease-in-out infinite;
-}
-
-/* Ambient Floating Micro-Particles around Text */
-@keyframes particleFloatSlow {
-  0%, 100% {
-    transform: translateY(0px) scale(0.85);
-    opacity: 0.35;
-  }
-  50% {
-    transform: translateY(-5px) scale(1.2);
-    opacity: 0.9;
-  }
-}
-
-@keyframes particleFloatFast {
-  0%, 100% {
-    transform: translateY(0px) scale(1);
-    opacity: 0.6;
-  }
-  50% {
-    transform: translateY(-7px) scale(0.75);
-    opacity: 0.25;
-  }
-}
-
-.animate-particle-float-1 {
-  animation: particleFloatSlow 3.2s ease-in-out infinite;
-}
-
-.animate-particle-float-2 {
-  animation: particleFloatFast 2.4s ease-in-out infinite 0.6s;
-}
-
-.animate-particle-float-3 {
-  animation: particleFloatSlow 4s ease-in-out infinite 1.2s;
-}
-
-/* 8. Accessibility: prefers-reduced-motion */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  ::before,
-  ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  .ios-hero-orb-float,
-  .ios-hero-specular-beam,
-  .ios-time-pulse {
-    animation: none !important;
-  }
-}
-
-/* 9. BoardUI Agent Thinking Animations */
+/* AI 思考指示 (功能性加载, 非装饰) */
 @keyframes bui-agent-thinking-star {
-  0%, 100% {
-    transform: scale(0);
-    opacity: 0;
-  }
-  40% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  60% {
-    transform: scale(0.8);
-    opacity: 0.9;
-  }
+  0%, 100% { transform: scale(0); opacity: 0; }
+  40% { transform: scale(1); opacity: 1; }
+  60% { transform: scale(0.8); opacity: 0.9; }
 }
-
 .bui-agent-thinking-star {
   transform: scale(0);
   animation-name: bui-agent-thinking-star;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
 }
-
-@keyframes bui-agent-thinking-dash {
-  to {
-    stroke-dashoffset: -100;
-  }
-}
-
+@keyframes bui-agent-thinking-dash { to { stroke-dashoffset: -100; } }
 .bui-agent-thinking-comet {
   animation-name: bui-agent-thinking-dash;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
+.bui-agent-thinking-label { color: var(--color-accent); }
 
-@keyframes bui-text-shimmer {
-  from {
-    background-position: 200% center;
-  }
-  to {
-    background-position: -100% center;
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
-
-.bui-agent-thinking-label {
-  color: transparent;
-  background-image: linear-gradient(
-    100deg,
-    color-mix(in srgb, var(--bui-agent-thinking-tone, #1677FF) 60%, transparent) 30%,
-    var(--bui-agent-thinking-tone, #1677FF) 50%,
-    color-mix(in srgb, var(--bui-agent-thinking-tone, #1677FF) 60%, transparent) 70%
-  );
-  background-position: 200% center;
-  background-size: 300% 100%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  animation: bui-text-shimmer 2.8s linear infinite;
-  will-change: background-position;
+@keyframes wbShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
 }
+.animate-shake { animation: wbShake 240ms var(--ease); }
+.animate-fadeIn { animation: wbFadeIn var(--dur-state) var(--ease) both; }
+.animate-scaleUp { animation: wbScaleUp var(--dur-page) var(--ease) both; }

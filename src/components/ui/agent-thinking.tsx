@@ -20,10 +20,10 @@ export interface AgentThinkingProps {
 }
 
 const TONE_COLORS: Record<AgentThinkingTone, string> = {
-  subtle: "#86868B",
+  subtle: "#647674",
   default: "#48484A",
-  primary: "#1D1D1F",
-  accent: "#1677FF",
+  primary: "#0F2322",
+  accent: "#176C6B",
 };
 
 const VARIANT_TONE: Record<AgentThinkingVariant, AgentThinkingTone> = {
@@ -203,7 +203,7 @@ function ElapsedTimer() {
   }, []);
 
   return (
-    <span className="font-mono text-[10px] text-slate-400 tabular-nums">
+    <span className="font-mono text-[10px] text-[#647674] tabular-nums">
       {elapsed.toFixed(1)}s
     </span>
   );
