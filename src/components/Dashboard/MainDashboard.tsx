@@ -206,27 +206,24 @@ export const MainDashboard: FC<MainDashboardProps> = ({
   const isNotesMasked = true;
   const revealedNoteIds = useMemo(() => new Set<string>(), []);
   const [selectedWeekDay, setSelectedWeekDay] = useState<string | null>(null);
-  const [weekFocus, setWeekFocus] = useState<Array<{ label: string; hours: number; isToday: boolean }>>([]);
-  useEffect(() => {
-    let cancelled = false;
-    api.getFocusLogs().then((logs) => {
-      if (cancelled) return;
-      const now = new Date();
-      const day = now.getDay();
-      const monday = new Date(now);
-      monday.setDate(now.getDate() + (day === 0 ? -6 : 1 - day));
-      const labels = ['一', '二', '三', '四', '五', '六', '日'];
-      const days = labels.map((label, i) => {
-        const d = new Date(monday);
-        d.setDate(monday.getDate() + i);
-        const ds = formatLocalDate(d);
-        const minutes = logs.filter((l) => l.date === ds).reduce((sum, l) => sum + (l.durationMinutes || 0), 0);
-        return { label, hours: Math.round((minutes / 60) * 10) / 10, isToday: ds === todayStr };
-      });
-      setWeekFocus(days);
-    }).catch(() => { /* 专注记录读取失败时柱状图留空 */ });
-    return () => { cancelled = true; };
-  }, [todayStr]);
+  // 本周专注按每天完成任务的耗时（actualMinutes）汇总，与首页专注时长同一口径；
+  // focus_logs 前端没有任何写入方，读它柱状图永远是空的
+  const weekFocus = useMemo(() => {
+    const now = new Date();
+    const day = now.getDay();
+    const monday = new Date(now);
+    monday.setDate(now.getDate() + (day === 0 ? -6 : 1 - day));
+    const labels = ['一', '二', '三', '四', '五', '六', '日'];
+    return labels.map((label, i) => {
+      const d = new Date(monday);
+      d.setDate(monday.getDate() + i);
+      const ds = formatLocalDate(d);
+      const minutes = tasks
+        .filter((t) => t.completed && t.completedAt && formatLocalDate(new Date(t.completedAt)) === ds)
+        .reduce((sum, t) => sum + (t.actualMinutes || 0), 0);
+      return { label, hours: Math.round((minutes / 60) * 10) / 10, isToday: ds === todayStr };
+    });
+  }, [tasks, todayStr]);
 
   // Custom Visible Tools in Dashboard State (支持用户自定义在首页显示哪些工具)
   const [visibleToolIds, setVisibleToolIds] = useState<string[]>(() => {
@@ -895,7 +892,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
           <div className="text-[12.5px] text-[#43474F] mt-0.5">完成率 <b style={{ fontVariantNumeric: 'tabular-nums' }}>{progressPercent}%</b></div>
         </div>
         <div className="px-5 py-4 lg:border-r border-[rgba(28,29,33,0.08)]">
-          <div className="text-[12.5px] text-[#6B7280]">专注时长</div>
+          <div className="text-[12.5px] text-[#6B7280]">今日专注</div>
           <div className="text-[23px] font-bold mt-1 tracking-tight" style={{ fontVariantNumeric: 'tabular-nums' }}>
             {focusHours}<span className="text-[12.5px] font-medium text-[#6B7280]"> 小时</span>
           </div>
@@ -1723,7 +1720,7 @@ export const MainDashboard: FC<MainDashboardProps> = ({
                 <span className="text-[12px] text-[#6B7280]">{d.label}</span>
               </div>
             ))}
-            {weekFocus.length === 0 && <p className="text-[13px] text-[#6B7280] pb-6">暂无专注记录，用工具里的计时器开始第一次专注。</p>}
+            {weekFocus.every((d) => d.hours === 0) && <p className="text-[13px] text-[#6B7280] pb-6">本周还没有记录，完成任务时填上耗时就会出现在这里。</p>}
           </div>
         </section>
         <section className="rounded-2xl bg-[#FFFFFF] border border-[rgba(28,29,33,0.08)] shadow-[0_1px_3px_rgba(28,29,33,0.05)] p-5 flex flex-col">

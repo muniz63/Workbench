@@ -356,7 +356,10 @@ const WorkbenchContent: React.FC = () => {
 
   // Computed values
   const completedCount = tasks.filter((t) => t.completed).length;
-  const totalFocusMinutes = tasks.reduce((sum, t) => sum + (t.actualMinutes || 0), 0);
+  // 专注时长只算今天完成的任务耗时（完成时填写的 actualMinutes），不是历史累计
+  const totalFocusMinutes = tasks
+    .filter((t) => t.completed && t.completedAt && formatLocalDate(new Date(t.completedAt)) === todayStr)
+    .reduce((sum, t) => sum + (t.actualMinutes || 0), 0);
   const focusHours = Number((totalFocusMinutes / 60).toFixed(1));
 
   return (
