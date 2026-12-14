@@ -103,7 +103,6 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
         </div>
         <div className="min-w-0">
           <div className="text-[15px] font-semibold tracking-tight text-white truncate leading-tight">个人工作台</div>
-          <div className="text-[11.5px] text-[#8FA8A4] truncate">两江网优</div>
         </div>
       </div>
 
@@ -194,14 +193,13 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
               {currentUser?.avatar_url ? (
                 <img src={currentUser.avatar_url} alt={currentUser.username} className="w-full h-full object-cover" />
               ) : (
-                <span>{currentUser?.username ? currentUser.username.slice(0, 1) : '邬'}</span>
+                <span>{currentUser?.username ? currentUser.username.slice(0, 1) : '用'}</span>
               )}
             </div>
             <div className="min-w-0 flex-1">
               <div className="text-[13px] font-semibold text-white truncate leading-tight">
-                {currentUser?.username || '邬文雄'}
+                {currentUser?.username || '用户'}
               </div>
-              <div className="text-[11.5px] text-[#8FA8A4] truncate">中兴区域优化项目组</div>
             </div>
             <ChevronDown
               size={13}
